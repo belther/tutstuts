@@ -1,0 +1,99 @@
+{{- /*
+  Cria uma página para cada evento de data/eventos.yaml
+  e para o build com erro quando uma entrada está errada (plano, seção 2.2).
+*/ -}}
+{{- $obrigatorios := slice "id" "nome" "data" "inicio" "local" "lineup" "fontes" "verificado_em" "status" -}}
+{{- $statusValidos := slice "confirmado" "esgotado" "cancelado" "adiado" -}}
+{{- $reData := `^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$` -}}
+{{- $reHora := `^([01]\d|2[0-3]):[0-5]\d$` -}}
+{{- $reId := `^[a-z0-9]+(-[a-z0-9]+)*$` -}}
+{{- $vistos := newScratch -}}
+{{- $eventos := hugo.Data.eventos | default slice -}}
+
+{{- range $i, $e := $eventos -}}
+  {{- $n := add $i 1 -}}
+  {{- $ref := printf "data/eventos.yaml, entrada %d (id: %v)" $n (index $e "id") -}}
+  {{- $ok := true -}}
+
+  {{- range $campo := $obrigatorios -}}
+    {{- if not (index $e $campo) -}}
+      {{- errorf "%s: falta o campo obrigatório %q." $ref $campo -}}
+      {{- $ok = false -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if $ok -}}
+    {{- $id := printf "%v" $e.id -}}
+    {{- if not (findRE $reId $id) -}}
+      {{- errorf "%s: id inválido. Use letras minúsculas, números e hífens." $ref -}}
+      {{- $ok = false -}}
+    {{- end -}}
+    {{- if $vistos.Get $id -}}
+      {{- errorf "%s: id repetido. Já usado na entrada %d." $ref ($vistos.Get $id) -}}
+      {{- $ok = false -}}
+    {{- end -}}
+    {{- $vistos.Set $id $n -}}
+
+    {{- range $campo := slice "data" "verificado_em" -}}
+      {{- $v := printf "%v" (index $e $campo) -}}
+      {{- if not (findRE $reData $v) -}}
+        {{- errorf "%s: %s inválida (%s). Use \"AAAA-MM-DD\", entre aspas." $ref $campo $v -}}
+        {{- $ok = false -}}
+      {{- else -}}
+        {{- /* Dia maior que o último dia do mês (ex.: 2026-02-30). */ -}}
+        {{- $ultimoDia := ((time.AsTime (printf "%s-01" (substr $v 0 7))).AddDate 0 1 -1).Day -}}
+        {{- if gt (int (strings.TrimLeft "0" (substr $v 8 2))) $ultimoDia -}}
+          {{- errorf "%s: %s não existe no calendário (%s)." $ref $campo $v -}}
+          {{- $ok = false -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- range $campo := slice "inicio" "fim" -}}
+      {{- with index $e $campo -}}
+        {{- if not (findRE $reHora (printf "%v" .)) -}}
+          {{- errorf "%s: %s inválido (%v). Use \"HH:MM\", entre aspas." $ref $campo . -}}
+          {{- $ok = false -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if not (in $statusValidos (printf "%v" $e.status)) -}}
+      {{- errorf "%s: status inválido (%v). Use confirmado, esgotado, cancelado ou adiado." $ref $e.status -}}
+      {{- $ok = false -}}
+    {{- end -}}
+
+    {{- range $campo := slice "lineup" "fontes" -}}
+      {{- if not (reflect.IsSlice (index $e $campo)) -}}
+        {{- errorf "%s: %s deve ser uma lista (linhas que começam com \"- \")." $ref $campo -}}
+        {{- $ok = false -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if reflect.IsSlice $e.fontes -}}
+      {{- range $e.fontes -}}
+        {{- if not (hasPrefix (printf "%v" .) "https://") -}}
+          {{- errorf "%s: fonte deve ser um link https:// (%v)." $ref . -}}
+          {{- $ok = false -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $e.ingressos -}}
+      {{- if not (hasPrefix (printf "%v" .) "https://") -}}
+        {{- errorf "%s: ingressos deve ser um link https:// (%v)." $ref . -}}
+        {{- $ok = false -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* No modo "em breve" nenhuma página de evento é publicada. */ -}}
+  {{- if and $ok (not $.Site.Params.emBreve) -}}
+    {{- $.AddPage (dict
+      "kind" "page"
+      "path" $e.id
+      "title" $e.nome
+      "date" (time.AsTime $e.data)
+      "params" (dict "evento" $e)
+    ) -}}
+  {{- end -}}
+{{- end -}}

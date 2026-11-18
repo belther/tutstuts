@@ -1,0 +1,10 @@
+public/
+resources/
+.hugo_build.lock
+
+# Local and planning files: kept out of the public repository (owner decision pending)
+.claude/
+SPEC.md
+BUILD-PLAN.md
+PRODUCT.md
+anvil.yaml

@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- if site.Params.emBreve }}
+<section class="em-breve">
+  <h1>Em breve</h1>
+  <p>Uma agenda de música eletrônica em São Paulo: festas, clubes e festivais dos próximos 14 dias.</p>
+</section>
+{{- else }}
+{{- $hoje := partial "hoje.html" . -}}
+{{- $amanha := ((time.AsTime $hoje).AddDate 0 0 1).Format "2006-01-02" -}}
+{{- $fim := ((time.AsTime $hoje).AddDate 0 0 (sub site.Params.janelaDias 1)).Format "2006-01-02" -}}
+{{- $eventos := slice -}}
+{{- $datas := slice -}}
+{{- range where site.RegularPages "Section" "eventos" -}}
+  {{- $d := .Params.evento.data -}}
+  {{- if and (ge $d $hoje) (le $d $fim) -}}
+    {{- $eventos = $eventos | append . -}}
+    {{- $datas = $datas | append $d -}}
+  {{- end -}}
+{{- end -}}
+
+<h1 class="titulo-lista">São Paulo, próximos {{ site.Params.janelaDias }} dias</h1>
+<p class="resumo">{{ len $eventos }} {{ cond (eq (len $eventos) 1) "evento" "eventos" }} de {{ time.Format "2 de January" (time.AsTime $hoje) }} a {{ time.Format "2 de January" (time.AsTime $fim) }}.</p>
+
+{{- if not $eventos }}
+<p>Nenhum evento na agenda para os próximos {{ site.Params.janelaDias }} dias.</p>
+{{- end }}
+
+{{- range $d := $datas | uniq | sort }}
+{{- $t := time.AsTime $d }}
+<section class="dia" aria-labelledby="dia-{{ $d }}">
+  <h2 id="dia-{{ $d }}">
+    {{- if eq $d $hoje }}<span class="rel">Hoje</span> {{ else if eq $d $amanha }}<span class="rel">Amanhã</span> {{ end -}}
+    {{ time.Format "Monday, 2 de January" $t }}
+  </h2>
+  <ul class="eventos">
+    {{- range sort (where $eventos "Params.evento.data" $d) "Params.evento.inicio" }}
+    {{- $e := .Params.evento }}
+    <li class="evento{{ if eq $e.status "cancelado" }} cancelado{{ end }}">
+      <span class="hora">{{ $e.inicio }}</span>
+      <div class="info">
+        <a class="nome" href="{{ .RelPermalink }}">{{ $e.nome }}</a> {{ partial "status.html" $e.status }}
+        <span class="local">{{ $e.local }}{{ with $e.bairro }} · {{ . }}{{ end }}</span>
+        <span class="lineup">{{ delimit (first 3 $e.lineup) ", " }}{{ if gt (len $e.lineup) 3 }} e mais {{ sub (len $e.lineup) 3 }}{{ end }}</span>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+{{ end }}

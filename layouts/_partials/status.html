@@ -1,0 +1,4 @@
+{{- $s := printf "%v" . -}}
+{{- if ne $s "confirmado" -}}
+<span class="status status-{{ $s }}">{{ index (dict "esgotado" "Esgotado" "cancelado" "Cancelado" "adiado" "Adiado") $s }}</span>
+{{- end -}}

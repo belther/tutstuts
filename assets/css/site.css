@@ -1,0 +1,101 @@
+/* Tuts Tuts: sem imagens. A identidade vem de tipo, cor e layout. */
+:root {
+  --fundo: #101012;
+  --superficie: #1a1a1e;
+  --texto: #f2efe8;
+  --suave: #b9b5ad;
+  --destaque: #ff6a3d;
+  --linha: #2e2e34;
+  --largura: 46rem;
+  --titulo: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --corpo: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1.0625rem/1.55 var(--corpo);
+}
+
+a { color: var(--texto); text-decoration-color: var(--destaque); text-underline-offset: 0.18em; }
+a:hover, a:focus-visible { color: var(--destaque); }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--destaque); color: #000; padding: 0.5rem 0.75rem; z-index: 10; }
+
+.topo, main, .rodape { max-width: var(--largura); margin: 0 auto; padding: 0 1rem; }
+
+.topo {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem;
+  padding-top: 1.25rem; padding-bottom: 1rem; border-bottom: 2px solid var(--destaque);
+}
+.marca {
+  font: 700 2rem/1 var(--titulo); text-transform: uppercase; letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.marca::after { content: "///"; color: var(--destaque); margin-left: 0.35rem; letter-spacing: -0.1em; }
+.topo nav { display: flex; gap: 1.25rem; }
+.topo nav a { text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; }
+.topo nav a[aria-current="page"] { color: var(--destaque); }
+
+h1, h2 { font-family: var(--titulo); line-height: 1.1; }
+h1 { font-size: 2.2rem; margin: 2rem 0 0.5rem; text-transform: uppercase; }
+h2 { font-size: 1.4rem; margin: 2rem 0 0.75rem; }
+
+.resumo { color: var(--suave); margin-top: 0; }
+
+.dia h2 {
+  border-bottom: 1px solid var(--linha); padding-bottom: 0.4rem;
+  position: sticky; top: 0; background: var(--fundo); z-index: 1; padding-top: 0.5rem;
+}
+.dia h2::first-letter { text-transform: uppercase; }
+.dia h2 .rel { color: var(--destaque); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.eventos { list-style: none; margin: 0; padding: 0; }
+.evento { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid var(--linha); }
+.evento:last-child { border-bottom: 0; }
+.hora { font: 700 1.1rem/1.4 var(--titulo); color: var(--destaque); font-variant-numeric: tabular-nums; }
+.info { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.nome { font-weight: 700; font-size: 1.15rem; }
+.local, .lineup { color: var(--suave); font-size: 0.95rem; }
+.cancelado .nome { text-decoration: line-through; }
+
+.status {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.1rem 0.45rem; border: 1px solid currentColor; border-radius: 3px; vertical-align: middle;
+}
+.info .status { align-self: flex-start; }
+.status-esgotado { color: #ffd166; }
+.status-cancelado { color: #ff8a8a; }
+.status-adiado { color: #9ecbff; }
+
+.voltar { margin: 1.5rem 0 0; font-size: 0.95rem; }
+.pagina-evento h1 { margin-top: 0.75rem; }
+.aviso { background: var(--superficie); border-left: 4px solid var(--destaque); padding: 0.6rem 0.9rem; }
+.fatos { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem 1rem; margin: 1.5rem 0; }
+.fatos dt { color: var(--suave); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; padding-top: 0.15rem; }
+.fatos dd { margin: 0; }
+.fatos dd:first-of-type::first-letter { text-transform: uppercase; }
+.lineup-lista { padding-left: 1.2rem; }
+.lineup-lista li:first-child { font-weight: 700; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 0.4rem 0; }
+.verificado { color: var(--suave); font-size: 0.9rem; border-top: 1px solid var(--linha); padding-top: 1rem; margin-top: 2rem; }
+
+.texto h2 { color: var(--destaque); }
+.em-breve { padding: 3rem 0; }
+.em-breve h1 { font-size: 3rem; color: var(--destaque); }
+
+.rodape { color: var(--suave); font-size: 0.85rem; border-top: 1px solid var(--linha); margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; }
+
+@media (max-width: 30rem) {
+  h1 { font-size: 1.8rem; }
+  .fatos { grid-template-columns: 1fr; gap: 0.15rem; }
+  .fatos dd { margin-bottom: 0.6rem; }
+}

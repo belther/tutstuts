@@ -1,0 +1,69 @@
+# Eventos da agenda Tuts Tuts. Uma entrada = um evento em uma data.
+# Noites recorrentes: uma entrada para cada data.
+#
+# Campos obrigatórios: id, nome, data, inicio, local, lineup, fontes, verificado_em, status
+# Campos opcionais: fim, bairro, endereco, preco, ingressos, notas
+#
+# Formatos:
+#   id            letras minúsculas, números e hífens. Ex.: "dedge-2026-11-28"
+#   data          "AAAA-MM-DD", entre aspas
+#   inicio, fim   "HH:MM", entre aspas (24 horas)
+#   verificado_em "AAAA-MM-DD", entre aspas
+#   status        confirmado | esgotado | cancelado | adiado
+#   lineup        lista; atrações principais primeiro
+#   fontes        lista de links (organizador, local, post)
+#
+# Regras: só fatos, escritos pelo Tuts Tuts. Nada copiado. Nenhuma imagem.
+
+# --- EXEMPLOS INVENTADOS (passo 1). Serão apagados no passo 4. ---
+
+- id: exemplo-clube-2026-11-27
+  nome: "Noite Exemplo"
+  data: "2026-11-27"
+  inicio: "23:00"
+  fim: "06:00"
+  local: "Clube Exemplo"
+  bairro: "Barra Funda"
+  endereco: "Rua Exemplo, 100"
+  lineup:
+    - "DJ Exemplo A"
+    - "DJ Exemplo B"
+    - "DJ Exemplo C"
+    - "DJ Exemplo D"
+  preco: "R$ 60 a R$ 120"
+  fontes:
+    - "https://example.com/noite-exemplo"
+  ingressos: "https://example.org/ingressos/noite-exemplo"
+  verificado_em: "2026-11-18"
+  status: confirmado
+  notas: "18+. Evento inventado para teste."
+
+- id: exemplo-festival-2026-11-28
+  nome: "Festival Exemplo"
+  data: "2026-11-28"
+  inicio: "14:00"
+  fim: "23:59"
+  local: "Parque Exemplo"
+  bairro: "Mooca"
+  lineup:
+    - "Artista Exemplo"
+    - "Coletivo Exemplo"
+  fontes:
+    - "https://example.com/festival-exemplo"
+    - "https://example.net/post-festival"
+  verificado_em: "2026-11-18"
+  status: esgotado
+
+- id: exemplo-bar-2026-11-28
+  nome: "Sessão Exemplo no Bar"
+  data: "2026-11-28"
+  inicio: "20:00"
+  local: "Bar Exemplo"
+  bairro: "Pinheiros"
+  lineup:
+    - "DJ Exemplo E"
+  preco: "gratuito"
+  fontes:
+    - "https://example.com/bar-exemplo"
+  verificado_em: "2026-11-18"
+  status: confirmado

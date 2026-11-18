@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} · Agenda eletrônica de São Paulo{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.descricao }}{{ end }}">
+  <meta name="color-scheme" content="dark">
+  {{- with resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="{{ site.Home.RelPermalink }}">Tuts Tuts</a>
+    <nav aria-label="Principal">
+      <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Agenda</a>
+      {{- with site.GetPage "/sobre" }}
+      <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Sobre</a>
+      {{- end }}
+    </nav>
+  </header>
+  <main id="conteudo">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="rodape">
+    <p>Fatos escritos pelo Tuts Tuts, com link para cada fonte. Confirme os detalhes na fonte antes de sair.</p>
+    <p>Atualizado em {{ time.Format "2 de January de 2006" (time.AsTime (partial "hoje.html" .)) }}.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{{- /* A data de hoje em Brasília (UTC-3; o Brasil não tem horário de verão desde 2019), como "AAAA-MM-DD". */ -}}
+{{- return ((now.UTC.Add (time.ParseDuration "-3h")).Format "2006-01-02") -}}

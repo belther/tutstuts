@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $e := .Params.evento -}}
+{{- $hoje := partial "hoje.html" . -}}
+<article class="pagina-evento">
+  <p class="voltar"><a href="{{ site.Home.RelPermalink }}">← Voltar para a agenda</a></p>
+  <h1>{{ $e.nome }}</h1>
+  {{ partial "status.html" $e.status }}
+  {{- if lt $e.data $hoje }}
+  <p class="aviso">Este evento já aconteceu.</p>
+  {{- else if eq $e.status "cancelado" }}
+  <p class="aviso">O organizador cancelou este evento.</p>
+  {{- else if eq $e.status "adiado" }}
+  <p class="aviso">O organizador adiou este evento. Veja a nova data na fonte.</p>
+  {{- end }}
+
+  <dl class="fatos">
+    <dt>Quando</dt>
+    <dd>{{ time.Format "Monday, 2 de January de 2006" (time.AsTime $e.data) }}, das {{ $e.inicio }}{{ with $e.fim }} às {{ . }}{{ else }} em diante{{ end }}</dd>
+
+    <dt>Onde</dt>
+    <dd>{{ $e.local }}{{ with $e.bairro }}, {{ . }}{{ end }}{{ with $e.endereco }}<br>{{ . }}{{ end }}<br>São Paulo</dd>
+
+    {{- with $e.preco }}
+    <dt>Preço</dt>
+    <dd>{{ . }}</dd>
+    {{- end }}
+
+    {{- with $e.notas }}
+    <dt>Observações</dt>
+    <dd>{{ . }}</dd>
+    {{- end }}
+  </dl>
+
+  <h2>Line-up</h2>
+  <ul class="lineup-lista">
+    {{- range $e.lineup }}
+    <li>{{ . }}</li>
+    {{- end }}
+  </ul>
+
+  <h2>Confirme e compre</h2>
+  <ul class="links">
+    {{- with $e.ingressos }}
+    <li><a href="{{ . }}" rel="noopener">Ingressos em {{ strings.TrimPrefix "www." (urls.Parse .).Host }}</a></li>
+    {{- end }}
+    {{- range $e.fontes }}
+    <li><a href="{{ . }}" rel="noopener">Fonte: {{ strings.TrimPrefix "www." (urls.Parse .).Host }}</a></li>
+    {{- end }}
+  </ul>
+
+  <p class="verificado">Última verificação: {{ time.Format "2 de January de 2006" (time.AsTime $e.verificado_em) }}. Detalhes podem mudar. Confirme na fonte antes de sair.</p>
+</article>
+{{ end }}

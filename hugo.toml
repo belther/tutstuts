@@ -1,0 +1,21 @@
+baseURL = "https://belther.github.io/tutstuts/"
+locale = "pt-BR"
+defaultContentLanguage = "pt"
+title = "Tuts Tuts"
+timeZone = "America/Sao_Paulo"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  descricao = "Agenda de música eletrônica em São Paulo: festas, clubes e festivais dos próximos 14 dias."
+  # Dias mostrados na lista, contando hoje.
+  janelaDias = 14
+  # true: o site mostra só a página "em breve" (antes do lançamento).
+  emBreve = false
+
+[languages.pt]
+  label = "Português"
+  weight = 1
+
+[markup.goldmark.renderer]
+  unsafe = false

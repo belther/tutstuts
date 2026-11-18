@@ -1,0 +1,6 @@
+# Registro de tempo
+
+Uma linha por sessão. O Nabo diz os minutos; o Claude escreve. A semana 1 conta à parte da prova P1 (decisão D6).
+
+| Data | Sessão | Minutos | Eventos novos | Eventos alterados | Eventos na janela de 14 dias |
+|---|---|---|---|---|---|
