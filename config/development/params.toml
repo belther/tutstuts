@@ -1,0 +1,2 @@
+# Só na pré-visualização local (hugo server): mostra os eventos mesmo com emBreve = true.
+emBreve = false
