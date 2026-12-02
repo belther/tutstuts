@@ -1,6 +1,6 @@
 # Tuts Tuts
 
-Agenda de música eletrônica em São Paulo. Site estático feito com [Hugo](https://gohugo.io/).
+Agenda de música eletrônica em Florianópolis e região. Site estático feito com [Hugo](https://gohugo.io/).
 
 - Os eventos ficam em `data/eventos.yaml`. O formato está no topo do arquivo.
 - `hugo server` mostra o site no computador, com os eventos.

@@ -3,7 +3,7 @@ title: "Sobre"
 description: "O que é o Tuts Tuts e como a agenda é feita."
 ---
 
-O **Tuts Tuts** é uma agenda de música eletrônica em São Paulo. Ela mostra festas, noites de clube, festivais e sets de DJ em bares nos próximos 14 dias.
+O **Tuts Tuts** é uma agenda de música eletrônica em Florianópolis e região. Ela mostra festas, noites de clube, festivais e sets de DJ em bares nos próximos 14 dias.
 
 ## Como a agenda é feita
 
@@ -14,7 +14,7 @@ O **Tuts Tuts** é uma agenda de música eletrônica em São Paulo. Ela mostra f
 
 ## Entra na agenda quando
 
-1. Acontece na cidade de São Paulo.
+1. Acontece na Grande Florianópolis ou no litoral de Camboriú e Balneário Camboriú.
 2. A música eletrônica é a atração principal, ou um DJ é anunciado pelo nome.
 3. É aberto ao público, grátis ou com ingresso.
 4. Data, local e uma fonte pública são conhecidos.
