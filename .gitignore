@@ -4,7 +4,13 @@ resources/
 
 # Local and planning files: kept out of the public repository (owner decision pending)
 .claude/
+.handoffs/
 SPEC.md
 BUILD-PLAN.md
 PRODUCT.md
+SURVEY-FLORIANOPOLIS.md
+INSTAGRAM-ROUTE.md
 anvil.yaml
+
+# Secrets: never commit
+.env

@@ -2,10 +2,10 @@
 # Noites recorrentes: uma entrada para cada data.
 #
 # Campos obrigatórios: id, nome, data, inicio, local, lineup, fontes, verificado_em, status
-# Campos opcionais: fim, bairro, endereco, preco, ingressos, notas
+# Campos opcionais: fim, bairro, cidade, endereco, preco, ingressos, notas
 #
 # Formatos:
-#   id            letras minúsculas, números e hífens. Ex.: "dedge-2026-11-28"
+#   id            letras minúsculas, números e hífens. Ex.: "terraza-beltran-2026-12-27"
 #   data          "AAAA-MM-DD", entre aspas
 #   inicio, fim   "HH:MM", entre aspas (24 horas)
 #   verificado_em "AAAA-MM-DD", entre aspas
@@ -15,55 +15,399 @@
 #
 # Regras: só fatos, escritos pelo Tuts Tuts. Nada copiado. Nenhuma imagem.
 
-# --- EXEMPLOS INVENTADOS (passo 1). Serão apagados no passo 4. ---
-
-- id: exemplo-clube-2026-11-27
-  nome: "Noite Exemplo"
-  data: "2026-11-27"
-  inicio: "23:00"
-  fim: "06:00"
-  local: "Clube Exemplo"
-  bairro: "Barra Funda"
-  endereco: "Rua Exemplo, 100"
+- id: akura-secret-sessions-2026-12-19
+  nome: "Akura Secret Sessions"
+  data: "2026-12-19"
+  inicio: "18:00"
+  fim: "01:00"
+  local: "Boulevard Tree House Bar"
+  bairro: "Lagoa da Conceição"
+  cidade: "Florianópolis"
+  endereco: "Rua Henrique Veras do Nascimento, 255"
   lineup:
-    - "DJ Exemplo A"
-    - "DJ Exemplo B"
-    - "DJ Exemplo C"
-    - "DJ Exemplo D"
-  preco: "R$ 60 a R$ 120"
+    - "DJ Amaro"
+    - "DJ Lange"
+    - "DJ Angelli"
   fontes:
-    - "https://example.com/noite-exemplo"
-  ingressos: "https://example.org/ingressos/noite-exemplo"
-  verificado_em: "2026-11-18"
+    - "https://www.pensanoevento.com.br/eventos/115350/akura-secret-sessions-tree-house-bar"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115350/akura-secret-sessions-tree-house-bar"
+  verificado_em: "2026-12-15"
   status: confirmado
-  notas: "18+. Evento inventado para teste."
+  notas: "Sets a partir das 20:00. House, soul, hip hop e surf music."
 
-- id: exemplo-festival-2026-11-28
-  nome: "Festival Exemplo"
-  data: "2026-11-28"
-  inicio: "14:00"
-  fim: "23:59"
-  local: "Parque Exemplo"
-  bairro: "Mooca"
+- id: nidus-house-groove-2026-12-19
+  nome: "House Groove"
+  data: "2026-12-19"
+  inicio: "19:00"
+  fim: "03:00"
+  local: "Nidus Bar"
+  bairro: "Rio Tavares"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Dr. Antônio Luiz Moura Gonzaga, 4381"
   lineup:
-    - "Artista Exemplo"
-    - "Coletivo Exemplo"
+    - "Jivago"
+    - "Iuri"
+    - "Dids"
   fontes:
-    - "https://example.com/festival-exemplo"
-    - "https://example.net/post-festival"
-  verificado_em: "2026-11-18"
-  status: esgotado
+    - "https://www.pensanoevento.com.br/eventos/115310/house-groove"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115310/house-groove"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Deep house, house e progressive house."
 
-- id: exemplo-bar-2026-11-28
-  nome: "Sessão Exemplo no Bar"
-  data: "2026-11-28"
-  inicio: "20:00"
-  local: "Bar Exemplo"
-  bairro: "Pinheiros"
+- id: terraza-leo-janeiro-2026-12-19
+  nome: "Terraza Music Park: Leo Janeiro, Vivi Seixas e Kaká Franco"
+  data: "2026-12-19"
+  inicio: "23:00"
+  local: "Terraza Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
   lineup:
-    - "DJ Exemplo E"
-  preco: "gratuito"
+    - "Leo Janeiro"
+    - "Vivi Seixas"
+    - "Kaká Franco"
+  preco: "a partir de R$ 50 (+ taxa)"
   fontes:
-    - "https://example.com/bar-exemplo"
-  verificado_em: "2026-11-18"
+    - "https://www.blueticket.com.br/evento/42113"
+  ingressos: "https://www.blueticket.com.br/evento/42113"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+."
+
+- id: conca-mil-e-uma-noites-2026-12-19
+  nome: "Mil e Uma Noites"
+  data: "2026-12-19"
+  inicio: "23:59"
+  fim: "07:59"
+  local: "Conca Club"
+  bairro: "Centro"
+  cidade: "Florianópolis"
+  endereco: "Av. Rio Branco, 729"
+  lineup:
+    - "DJs residentes (ver na fonte)"
+  preco: "R$ 40 (com lista até 01:00)"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/113833/mil-e-uma-noites"
+  ingressos: "https://www.pensanoevento.com.br/eventos/113833/mil-e-uma-noites"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Tribal house e eletrônica. Lista de desconto aberta até sábado às 18:00."
+
+- id: bfl-party-stage-2026-12-20
+  nome: "BFL Party: Margot e Tari"
+  data: "2026-12-20"
+  inicio: "23:00"
+  fim: "05:00"
+  local: "Stage Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  lineup:
+    - "Margot"
+    - "Tari"
+    - "Bárbara Petik"
+    - "N4T"
+    - "Ventidue"
+  preco: "R$ 120 (+ taxa)"
+  fontes:
+    - "https://www.blueticket.com.br/evento/42439"
+  ingressos: "https://www.blueticket.com.br/evento/42439"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "16+. House, tech house e minimal."
+
+- id: under-bass-christmas-2026-12-24
+  nome: "Under Bass: Christmas Edition"
+  data: "2026-12-24"
+  inicio: "23:59"
+  fim: "06:00"
+  local: "Arena Fafa"
+  cidade: "Biguaçu"
+  endereco: "BR-101, km 193"
+  lineup:
+    - "Call Dantas"
+    - "Kalle"
+    - "Finco"
+    - "Emide"
+    - "Vizzion"
+    - "Ventidue"
+    - "Richard Weed"
+    - "Maibee"
+    - "Leozn"
+    - "Erhardtt"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/115150/under-bass-christmas-edition"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115150/under-bass-christmas-edition"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Edição de Natal da cena eletrônica regional."
+
+- id: dhun-summer-2026-12-26
+  nome: "Dhun Summer: FatSync, Fezzo, Devochka b2b Groove Delight"
+  data: "2026-12-26"
+  inicio: "22:00"
+  fim: "06:00"
+  local: "Dhun Club"
+  bairro: "Barreiros"
+  cidade: "São José"
+  endereco: "Rua Heriberto Hulse, 3536"
+  lineup:
+    - "FatSync"
+    - "Fezzo"
+    - "Devochka b2b Groove Delight"
+    - "Bárbara Petik"
+    - "Tazky"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/114416/dhun-summer-fatsync-fezzo-devochka-groove-delight"
+  ingressos: "https://www.pensanoevento.com.br/eventos/114416/dhun-summer-fatsync-fezzo-devochka-groove-delight"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Abertura da temporada de verão da Dhun Club."
+
+- id: greenvalley-charlotte-de-witte-2026-12-26
+  nome: "Charlotte de Witte no Greenvalley Summer"
+  data: "2026-12-26"
+  inicio: "23:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  lineup:
+    - "Charlotte de Witte"
+  preco: "a partir de R$ 130 (+ taxa)"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/charlotte-de-witte-no-greenvalley-summer_57141"
+  ingressos: "https://www.guicheweb.com.br/charlotte-de-witte-no-greenvalley-summer_57141"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Data extra de abertura do Greenvalley Summer."
+
+- id: posh-bruno-be-2026-12-26
+  nome: "Posh Club Season XXI: Bruno Be"
+  data: "2026-12-26"
+  inicio: "23:59"
+  local: "Posh Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  lineup:
+    - "Bruno Be"
+  preco: "R$ 150 (feminino) e R$ 300 (masculino), + taxa"
+  fontes:
+    - "https://www.blueticket.com.br/evento/41175"
+  ingressos: "https://www.blueticket.com.br/evento/41175"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+."
+
+- id: p12-dubdogz-2026-12-27
+  nome: "Dubdogz no P12"
+  data: "2026-12-27"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  lineup:
+    - "Dubdogz"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/dubdogz-p12-jurere/"
+  ingressos: "https://www.ingresse.com/dubdogz-p12-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: safari-beach-saraga-2026-12-27
+  nome: "Safari Beach: Saraga"
+  data: "2026-12-27"
+  inicio: "15:00"
+  local: "Recanto Xanahi"
+  cidade: "Governador Celso Ramos"
+  endereco: "Rua Gentil Moura de Carvalho, 2508, km 9"
+  lineup:
+    - "Saraga"
+    - "Hoo"
+    - "Guu Music"
+    - "Alaikke b2b Cris Hoefling"
+  preco: "R$ 90 (feminino) e R$ 220 (masculino), + taxa"
+  fontes:
+    - "https://www.blueticket.com.br/evento/41870/2712-saraga-safari-beach"
+  ingressos: "https://www.blueticket.com.br/evento/41870/2712-saraga-safari-beach"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+. Acesso por terra ou por mar."
+
+- id: surreal-5-years-2026-12-27
+  nome: "Surreal Park 5 Years Festival"
+  data: "2026-12-27"
+  inicio: "22:00"
+  local: "Surreal Park"
+  bairro: "Distrito Rio do Meio"
+  cidade: "Camboriú"
+  endereco: "Av. João da Costa, 3051"
+  lineup:
+    - "CamelPhat"
+    - "Adam Ten b2b Mita Gami"
+    - "James Zabiela"
+    - "Patrice Bäumel"
+    - "Toman"
+    - "Ranger Trucco"
+    - "Ratier"
+    - "Pacs"
+    - "Perote"
+    - "Sarah Stenzel"
+    - "Diogo Accioly b2b Sheldon"
+    - "Leticia Stempi"
+    - "Anønimat"
+    - "Tonaco"
+  fontes:
+    - "https://www.surreal.art.br/"
+    - "https://www.ingresse.com/27-dez-surreal-park-5-years-festival/"
+  ingressos: "https://www.ingresse.com/27-dez-surreal-park-5-years-festival/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+. Três pistas: Ritual, Nomad e Bells."
+
+- id: milk-12-years-etta-2026-12-27
+  nome: "Milk 12 Years: Etta"
+  data: "2026-12-27"
+  inicio: "23:00"
+  fim: "07:00"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  lineup:
+    - "Etta"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/113456/milk-12-years-etta-milk-jurere"
+    - "https://www.ingresse.com/milk-12-years-etta-milk-jurere/"
+  ingressos: "https://www.ingresse.com/milk-12-years-etta-milk-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: terraza-beltran-2026-12-27
+  nome: "Pré-Réveillon Terraza: Beltran"
+  data: "2026-12-27"
+  inicio: "23:00"
+  local: "Terraza Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  lineup:
+    - "Beltran"
+  preco: "a partir de R$ 100 (+ taxa)"
+  fontes:
+    - "https://www.blueticket.com.br/evento/41629"
+  ingressos: "https://www.blueticket.com.br/evento/41629"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+."
+
+- id: greenvalley-miss-monique-2026-12-28
+  nome: "Miss Monique no Greenvalley Summer"
+  data: "2026-12-28"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  lineup:
+    - "Miss Monique"
+  preco: "a partir de R$ 130 (+ taxa)"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/miss-monique-no-greenvalley-summer_56513"
+  ingressos: "https://www.guicheweb.com.br/miss-monique-no-greenvalley-summer_56513"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-vintage-culture-2026-12-29
+  nome: "Vintage Culture no P12"
+  data: "2026-12-29"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  lineup:
+    - "Vintage Culture"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/vintage-culture-p12/"
+  ingressos: "https://www.ingresse.com/vintage-culture-p12/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: greenvalley-monolink-2026-12-29
+  nome: "Monolink e Deep Dish no Greenvalley Summer"
+  data: "2026-12-29"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  lineup:
+    - "Monolink"
+    - "Deep Dish"
+    - "Rafael"
+    - "Volkoder"
+  preco: "a partir de R$ 130 (+ taxa)"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/monolink-no-greenvalley-summer_56521"
+  ingressos: "https://www.guicheweb.com.br/monolink-no-greenvalley-summer_56521"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: milk-non-stop-doozie-2026-12-29
+  nome: "Non Stop: Doozie na Milk"
+  data: "2026-12-29"
+  inicio: "22:30"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  lineup:
+    - "Doozie"
+  fontes:
+    - "https://www.ingresse.com/non-stop-doozie-milk-jurere/"
+  ingressos: "https://www.ingresse.com/non-stop-doozie-milk-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: dhun-tour-reveillon-2026-12-31
+  nome: "Dhun Tour Réveillon 2027"
+  data: "2026-12-31"
+  inicio: "21:00"
+  fim: "06:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"
+  ingressos: "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-reveillon-spettacolo-2026-12-31
+  nome: "Réveillon Spettacolo 2027: Mochakk"
+  data: "2026-12-31"
+  inicio: "22:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  lineup:
+    - "Mochakk"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/reveillon-spettacolo-2027-p12-jurere/"
+  ingressos: "https://www.ingresse.com/reveillon-spettacolo-2027-p12-jurere/"
+  verificado_em: "2026-12-15"
   status: confirmado
