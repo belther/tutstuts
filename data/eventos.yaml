@@ -2,7 +2,7 @@
 # Noites recorrentes: uma entrada para cada data.
 #
 # Campos obrigatórios: id, nome, data, inicio, local, lineup, fontes, verificado_em, status
-# Campos opcionais: fim, bairro, cidade, endereco, preco, ingressos, notas
+# Campos opcionais: fim, bairro, cidade, endereco, estilos, preco, ingressos, notas
 #
 # Formatos:
 #   id            letras minúsculas, números e hífens. Ex.: "terraza-beltran-2026-12-27"
@@ -11,6 +11,7 @@
 #   verificado_em "AAAA-MM-DD", entre aspas
 #   status        confirmado | esgotado | cancelado | adiado
 #   lineup        lista; atrações principais primeiro
+#   estilos       lista de estilos da noite (ex.: house, tech house, techno, melodic, progressive, tribal, minimal)
 #   fontes        lista de links (organizador, local, post)
 #
 # Regras: só fatos, escritos pelo Tuts Tuts. Nada copiado. Nenhuma imagem.
@@ -24,6 +25,8 @@
   bairro: "Lagoa da Conceição"
   cidade: "Florianópolis"
   endereco: "Rua Henrique Veras do Nascimento, 255"
+  estilos:
+    - "house"
   lineup:
     - "DJ Amaro"
     - "DJ Lange"
@@ -44,6 +47,10 @@
   bairro: "Rio Tavares"
   cidade: "Florianópolis"
   endereco: "Rodovia Dr. Antônio Luiz Moura Gonzaga, 4381"
+  estilos:
+    - "deep house"
+    - "house"
+    - "progressive"
   lineup:
     - "Jivago"
     - "Iuri"
@@ -63,6 +70,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "house"
+    - "tech house"
   lineup:
     - "Leo Janeiro"
     - "Vivi Seixas"
@@ -84,6 +94,9 @@
   bairro: "Centro"
   cidade: "Florianópolis"
   endereco: "Av. Rio Branco, 729"
+  estilos:
+    - "tribal"
+    - "house"
   lineup:
     - "DJs residentes (ver na fonte)"
   preco: "R$ 40 (com lista até 01:00)"
@@ -103,6 +116,10 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "house"
+    - "tech house"
+    - "minimal"
   lineup:
     - "Margot"
     - "Tari"
@@ -125,6 +142,9 @@
   local: "Arena Fafa"
   cidade: "Biguaçu"
   endereco: "BR-101, km 193"
+  estilos:
+    - "tech house"
+    - "house"
   lineup:
     - "Call Dantas"
     - "Kalle"
@@ -152,6 +172,9 @@
   bairro: "Barreiros"
   cidade: "São José"
   endereco: "Rua Heriberto Hulse, 3536"
+  estilos:
+    - "tech house"
+    - "techno"
   lineup:
     - "FatSync"
     - "Fezzo"
@@ -173,6 +196,8 @@
   bairro: "Rio Pequeno"
   cidade: "Camboriú"
   endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "techno"
   lineup:
     - "Charlotte de Witte"
   preco: "a partir de R$ 130 (+ taxa)"
@@ -192,6 +217,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "house"
+    - "deep house"
   lineup:
     - "Bruno Be"
   preco: "R$ 150 (feminino) e R$ 300 (masculino), + taxa"
@@ -210,6 +238,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "tech house"
   lineup:
     - "Dubdogz"
   fontes:
@@ -226,6 +257,9 @@
   local: "Recanto Xanahi"
   cidade: "Governador Celso Ramos"
   endereco: "Rua Gentil Moura de Carvalho, 2508, km 9"
+  estilos:
+    - "house"
+    - "melodic"
   lineup:
     - "Saraga"
     - "Hoo"
@@ -247,6 +281,11 @@
   bairro: "Distrito Rio do Meio"
   cidade: "Camboriú"
   endereco: "Av. João da Costa, 3051"
+  estilos:
+    - "melodic"
+    - "house"
+    - "tech house"
+    - "minimal"
   lineup:
     - "CamelPhat"
     - "Adam Ten b2b Mita Gami"
@@ -279,6 +318,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "house"
+    - "tech house"
   lineup:
     - "Etta"
   fontes:
@@ -296,6 +338,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "tech house"
+    - "minimal"
   lineup:
     - "Beltran"
   preco: "a partir de R$ 100 (+ taxa)"
@@ -314,6 +359,9 @@
   bairro: "Rio Pequeno"
   cidade: "Camboriú"
   endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "progressive"
+    - "melodic"
   lineup:
     - "Miss Monique"
   preco: "a partir de R$ 130 (+ taxa)"
@@ -332,6 +380,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "melodic"
   lineup:
     - "Vintage Culture"
   fontes:
@@ -349,6 +400,10 @@
   bairro: "Rio Pequeno"
   cidade: "Camboriú"
   endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "melodic"
+    - "progressive"
+    - "house"
   lineup:
     - "Monolink"
     - "Deep Dish"
@@ -370,6 +425,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "tech house"
+    - "house"
   lineup:
     - "Doozie"
   fontes:
@@ -387,6 +445,9 @@
   bairro: "Praia Mole"
   cidade: "Florianópolis"
   endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "tech house"
+    - "house"
   lineup:
     - "A confirmar na fonte"
   fontes:
@@ -403,6 +464,9 @@
   bairro: "Jurerê Internacional"
   cidade: "Florianópolis"
   endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "tech house"
+    - "house"
   lineup:
     - "Mochakk"
   fontes:

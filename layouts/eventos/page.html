@@ -20,6 +20,11 @@
     <dt>Onde</dt>
     <dd>{{ $e.local }}{{ with $e.bairro }}, {{ . }}{{ end }}{{ with $e.endereco }}<br>{{ . }}{{ end }}<br>{{ with $e.cidade }}{{ . }}{{ else }}Florianópolis{{ end }}, SC</dd>
 
+    {{- with $e.estilos }}
+    <dt>Estilos</dt>
+    <dd class="estilos">{{ range . }}<span class="estilo">{{ . }}</span>{{ end }}</dd>
+    {{- end }}
+
     {{- with $e.preco }}
     <dt>Preço</dt>
     <dd>{{ . }}</dd>

@@ -50,6 +50,24 @@ h2 { font-size: 1.4rem; margin: 2rem 0 0.75rem; }
 
 .resumo { color: var(--suave); margin-top: 0; }
 
+.filtros { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.25rem; }
+.filtro {
+  appearance: none; background: var(--superficie); color: var(--suave);
+  border: 1px solid var(--linha); border-radius: 3px; padding: 0.3rem 0.65rem;
+  font: 600 0.8rem/1.2 var(--corpo); text-transform: uppercase; letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.filtro:hover { color: var(--texto); border-color: var(--suave); }
+.filtro[aria-pressed="true"] { background: var(--destaque); color: #101012; border-color: var(--destaque); }
+
+.estilos { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
+.estilo {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--suave); background: var(--superficie); border: 1px solid var(--linha);
+  border-radius: 3px; padding: 0.08rem 0.4rem;
+}
+.evento[hidden], .dia[hidden] { display: none; }
+
 .dia h2 {
   border-bottom: 1px solid var(--linha); padding-bottom: 0.4rem;
   position: sticky; top: 0; background: var(--fundo); z-index: 1; padding-top: 0.5rem;

@@ -10,16 +10,31 @@
 {{- $fim := ((time.AsTime $hoje).AddDate 0 0 (sub site.Params.janelaDias 1)).Format "2006-01-02" -}}
 {{- $eventos := slice -}}
 {{- $datas := slice -}}
+{{- $estilos := slice -}}
 {{- range where site.RegularPages "Section" "eventos" -}}
   {{- $d := .Params.evento.data -}}
   {{- if and (ge $d $hoje) (le $d $fim) -}}
     {{- $eventos = $eventos | append . -}}
     {{- $datas = $datas | append $d -}}
+    {{- range .Params.evento.estilos -}}
+      {{- $estilos = $estilos | append (lower .) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- $estilosUnicos := $estilos | uniq | sort -}}
+{{- $periodo := printf "de %s a %s" (time.Format "2 de January" (time.AsTime $hoje)) (time.Format "2 de January" (time.AsTime $fim)) -}}
 
 <h1 class="titulo-lista">Florianópolis e região, próximos {{ site.Params.janelaDias }} dias</h1>
-<p class="resumo">{{ len $eventos }} {{ cond (eq (len $eventos) 1) "evento" "eventos" }} de {{ time.Format "2 de January" (time.AsTime $hoje) }} a {{ time.Format "2 de January" (time.AsTime $fim) }}.</p>
+<p class="resumo" data-periodo="{{ $periodo }}">{{ len $eventos }} {{ cond (eq (len $eventos) 1) "evento" "eventos" }} {{ $periodo }}.</p>
+
+{{- if $estilosUnicos }}
+<div class="filtros" role="group" aria-label="Filtrar por estilo">
+  <button type="button" class="filtro" data-estilo="todos" aria-pressed="true">Todos</button>
+  {{- range $estilosUnicos }}
+  <button type="button" class="filtro" data-estilo="{{ . }}" aria-pressed="false">{{ . }}</button>
+  {{- end }}
+</div>
+{{- end }}
 
 {{- if not $eventos }}
 <p>Nenhum evento na agenda para os próximos {{ site.Params.janelaDias }} dias.</p>
@@ -35,17 +50,61 @@
   <ul class="eventos">
     {{- range sort (where $eventos "Params.evento.data" $d) "Params.evento.inicio" }}
     {{- $e := .Params.evento }}
-    <li class="evento{{ if eq $e.status "cancelado" }} cancelado{{ end }}">
+    {{- $evEstilos := slice -}}
+    {{- range $e.estilos }}{{- $evEstilos = $evEstilos | append (lower .) -}}{{- end -}}
+    <li class="evento{{ if eq $e.status "cancelado" }} cancelado{{ end }}" data-estilos="{{ delimit $evEstilos "|" }}">
       <span class="hora">{{ $e.inicio }}</span>
       <div class="info">
         <a class="nome" href="{{ .RelPermalink }}">{{ $e.nome }}</a> {{ partial "status.html" $e.status }}
         <span class="local">{{ $e.local }}{{ with $e.bairro }} · {{ . }}{{ end }}{{ if and $e.cidade (ne $e.cidade "Florianópolis") }} · {{ $e.cidade }}{{ end }}</span>
         <span class="lineup">{{ delimit (first 3 $e.lineup) ", " }}{{ if gt (len $e.lineup) 3 }} e mais {{ sub (len $e.lineup) 3 }}{{ end }}</span>
+        {{- with $e.estilos }}
+        <span class="estilos">{{ range . }}<span class="estilo">{{ . }}</span>{{ end }}</span>
+        {{- end }}
       </div>
     </li>
     {{- end }}
   </ul>
 </section>
+{{- end }}
+
+{{- if $estilosUnicos }}
+<script>
+(function () {
+  var botoes = document.querySelectorAll('.filtro');
+  var itens = document.querySelectorAll('.evento');
+  var dias = document.querySelectorAll('.dia');
+  var resumo = document.querySelector('.resumo');
+  var periodo = resumo ? resumo.getAttribute('data-periodo') : '';
+
+  function aplicar(estilo) {
+    var visiveis = 0;
+    botoes.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-estilo') === estilo ? 'true' : 'false');
+    });
+    itens.forEach(function (li) {
+      var tags = (li.getAttribute('data-estilos') || '').split('|');
+      var ok = estilo === 'todos' || tags.indexOf(estilo) !== -1;
+      li.hidden = !ok;
+      if (ok) visiveis++;
+    });
+    dias.forEach(function (sec) {
+      sec.hidden = !sec.querySelector('.evento:not([hidden])');
+    });
+    if (resumo) {
+      var palavra = visiveis === 1 ? 'evento' : 'eventos';
+      var sufixo = estilo === 'todos' ? '' : ' de ' + estilo;
+      resumo.textContent = visiveis + ' ' + palavra + sufixo + ' ' + periodo + '.';
+    }
+  }
+
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      aplicar(b.getAttribute('data-estilo'));
+    });
+  });
+})();
+</script>
 {{- end }}
 {{- end }}
 {{ end }}

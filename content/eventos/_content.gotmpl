@@ -70,6 +70,13 @@
       {{- end -}}
     {{- end -}}
 
+    {{- with $e.estilos -}}
+      {{- if not (reflect.IsSlice .) -}}
+        {{- errorf "%s: estilos deve ser uma lista (linhas que começam com \"- \")." $ref -}}
+        {{- $ok = false -}}
+      {{- end -}}
+    {{- end -}}
+
     {{- if reflect.IsSlice $e.fontes -}}
       {{- range $e.fontes -}}
         {{- if not (hasPrefix (printf "%v" .) "https://") -}}
