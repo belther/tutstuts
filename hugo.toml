@@ -11,7 +11,7 @@ enableRobotsTXT = true
   # Dias mostrados na lista, contando hoje.
   janelaDias = 14
   # true: o site mostra só a página "em breve" (antes do lançamento).
-  emBreve = true
+  emBreve = false
 
 [languages.pt]
   label = "Português"
