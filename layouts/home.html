@@ -58,9 +58,7 @@
         <a class="nome" href="{{ .RelPermalink }}">{{ $e.nome }}</a> {{ partial "status.html" $e.status }}
         <span class="local">{{ $e.local }}{{ with $e.bairro }} · {{ . }}{{ end }}{{ if and $e.cidade (ne $e.cidade "Florianópolis") }} · {{ $e.cidade }}{{ end }}</span>
         <span class="lineup">{{ delimit (first 3 $e.lineup) ", " }}{{ if gt (len $e.lineup) 3 }} e mais {{ sub (len $e.lineup) 3 }}{{ end }}</span>
-        {{- with $e.estilos }}
-        <span class="estilos">{{ range . }}<span class="estilo">{{ . }}</span>{{ end }}</span>
-        {{- end }}
+        <span class="estilos">{{ partial "selos-evento.html" $e.lineup }}{{ range $e.estilos }}<span class="estilo">{{ . }}</span>{{ end }}</span>
       </div>
     </li>
     {{- end }}

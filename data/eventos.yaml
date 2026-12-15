@@ -77,9 +77,12 @@
     - "Leo Janeiro"
     - "Vivi Seixas"
     - "Kaká Franco"
+    - "Caio Castilhos"
+    - "Joaum"
   preco: "a partir de R$ 50 (+ taxa)"
   fontes:
     - "https://www.blueticket.com.br/evento/42113"
+    - "https://www.instagram.com/p/Dg_KJGvEe2b/"
   ingressos: "https://www.blueticket.com.br/evento/42113"
   verificado_em: "2026-12-15"
   status: confirmado
@@ -475,3 +478,431 @@
   ingressos: "https://www.ingresse.com/reveillon-spettacolo-2027-p12-jurere/"
   verificado_em: "2026-12-15"
   status: confirmado
+
+- id: bc-in-trance-reveillon-2026-12-31
+  nome: "BC in Trance Réveillon 2027"
+  data: "2026-12-31"
+  inicio: "15:00"
+  fim: "11:00"
+  local: "BC in Trance (ver local na fonte)"
+  cidade: "Balneário Camboriú"
+  estilos:
+    - "psytrance"
+  lineup:
+    - "Major7 x Noize"
+    - "Pragmatix"
+    - "Shigaon"
+    - "All in One"
+    - "Elemental Energy"
+    - "Konaefiz"
+    - "Solist"
+    - "Ale Vaz"
+    - "Koubik"
+    - "Fons3"
+    - "Sektorlogic"
+    - "Red Pulse"
+    - "Dedye"
+  fontes:
+    - "https://www.instagram.com/p/Dg-6soOSkMN/"
+  ingressos: "https://outgo.com.br/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "20 horas de psytrance."
+
+- id: greenvalley-reveillon-2026-12-31
+  nome: "Réveillon Greenvalley 2027"
+  data: "2026-12-31"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "house"
+    - "melodic"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/reveillon-greenvalley-2027_56354"
+  ingressos: "https://www.guicheweb.com.br/reveillon-greenvalley-2027_56354"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: surreal-reveillon-2026-12-31
+  nome: "Surreal New Year's Eve"
+  data: "2026-12-31"
+  inicio: "22:00"
+  local: "Surreal Park"
+  bairro: "Distrito Rio do Meio"
+  cidade: "Camboriú"
+  endereco: "Av. João da Costa, 3051"
+  estilos:
+    - "house"
+    - "melodic"
+    - "progressive"
+  lineup:
+    - "CJ Jeff"
+    - "Philou"
+    - "Ratier b2b Gromma"
+    - "Sweely"
+    - "Yamagucci"
+    - "ZAC"
+  fontes:
+    - "https://www.instagram.com/p/Dg-83kcFhv3/"
+    - "https://www.surreal.art.br/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+. Três pistas (Nomad, Bells e Church), 17 atrações."
+
+- id: troop-reveillon-2026-12-31
+  nome: "Réveillon TROOP 2027 (8th Edition)"
+  data: "2026-12-31"
+  inicio: "23:00"
+  fim: "10:00"
+  local: "Fazenda Alca"
+  bairro: "Campeche"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Aparício Ramos Cordeiro, 2750"
+  estilos:
+    - "house"
+    - "techno"
+  lineup:
+    - "Ney Faustini"
+  fontes:
+    - "https://www.instagram.com/p/Dg-e30nIG68/"
+    - "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
+  ingressos: "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Open bar e open air."
+
+- id: p12-monolink-2027-01-02
+  nome: "Monolink: P12 Jurerê 19 Years"
+  data: "2027-01-02"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "melodic"
+    - "progressive"
+  lineup:
+    - "Monolink"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/monolink-p12-jurere-19-years/"
+  ingressos: "https://www.ingresse.com/monolink-p12-jurere-19-years/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: greenvalley-artbat-2027-01-02
+  nome: "ARTBAT no Greenvalley Summer"
+  data: "2027-01-02"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "melodic"
+    - "techno"
+  lineup:
+    - "ARTBAT"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/artbat-no-greenvalley_54959"
+  ingressos: "https://www.guicheweb.com.br/artbat-no-greenvalley_54959"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-illusionize-2027-01-04
+  nome: "GoodTimes by Illusionize"
+  data: "2027-01-04"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "tech house"
+    - "house"
+  lineup:
+    - "Illusionize"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/goodtimes-by-illusionize-p12-jurere-04-01/"
+  ingressos: "https://www.ingresse.com/goodtimes-by-illusionize-p12-jurere-04-01/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: greenvalley-marco-carola-2027-01-06
+  nome: "Marco Carola e Franky Rizardo no Greenvalley Summer"
+  data: "2027-01-06"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "tech house"
+    - "techno"
+  lineup:
+    - "Marco Carola"
+    - "Franky Rizardo"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/marco-carola-e-franky-rizardo-no-greenvalley-summer_56525"
+  ingressos: "https://www.guicheweb.com.br/marco-carola-e-franky-rizardo-no-greenvalley-summer_56525"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: surreal-indira-paganotto-massano-2027-01-08
+  nome: "Ritual: Indira Paganotto e Massano"
+  data: "2027-01-08"
+  inicio: "22:00"
+  local: "Surreal Park"
+  bairro: "Distrito Rio do Meio"
+  cidade: "Camboriú"
+  endereco: "Av. João da Costa, 3051"
+  estilos:
+    - "techno"
+    - "melodic"
+  lineup:
+    - "Indira Paganotto"
+    - "Massano"
+  fontes:
+    - "https://www.instagram.com/p/Dg-83kcFhv3/"
+    - "https://www.surreal.art.br/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "18+. Palco Ritual (psytechno e melodic techno)."
+
+- id: p12-alok-2027-01-09
+  nome: "Alok: Rave The World"
+  data: "2027-01-09"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "melodic"
+  lineup:
+    - "Alok"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/alok-rave-the-world-p12-jurere/"
+  ingressos: "https://www.ingresse.com/alok-rave-the-world-p12-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: greenvalley-black-coffee-2027-01-09
+  nome: "Black Coffee no Greenvalley Summer"
+  data: "2027-01-09"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "house"
+    - "deep house"
+  lineup:
+    - "Black Coffee"
+    - "Ashibah"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/black-coffee-no-greenvalley-summer_56526"
+  ingressos: "https://www.guicheweb.com.br/black-coffee-no-greenvalley-summer_56526"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-joris-voorn-2027-01-15
+  nome: "Meet Day: Joris Voorn"
+  data: "2027-01-15"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "melodic"
+    - "techno"
+    - "house"
+  lineup:
+    - "Joris Voorn"
+    - "Chapa & Castelo"
+    - "Bob Tosh"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-joris-voorn-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-joris-voorn-p12-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-hernan-cattaneo-2027-01-22
+  nome: "Meet Day: Hernán Cattáneo"
+  data: "2027-01-22"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "progressive"
+  lineup:
+    - "Hernán Cattáneo"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/hernan-cattaneo-p12-jurere-22-01/"
+  ingressos: "https://www.ingresse.com/hernan-cattaneo-p12-jurere-22-01/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-sebastien-leger-2027-01-23
+  nome: "Meet Day: Sébastien Léger"
+  data: "2027-01-23"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "melodic"
+    - "progressive"
+  lineup:
+    - "Sébastien Léger"
+    - "Juan Hansen"
+    - "Temple Gate"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-sebastien-leger-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-sebastien-leger-p12-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+
+- id: p12-festa-fantasia-cat-dealers-2027-02-05
+  nome: "Festa à Fantasia: Cat Dealers e Petroski"
+  data: "2027-02-05"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Cat Dealers"
+    - "Petroski"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.pensanoevento.com.br/eventos/108046/festa-a-fantasia-do-p12-com-cat-dealers-e-petroski"
+  ingressos: "https://www.pensanoevento.com.br/eventos/108046/festa-a-fantasia-do-p12-com-cat-dealers-e-petroski"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Carnaval 2027."
+
+- id: p12-alesso-2027-02-06
+  nome: "Alesso no P12"
+  data: "2027-02-06"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "progressive"
+    - "house"
+  lineup:
+    - "Alesso"
+  fontes:
+    - "https://p12.ingresse.com"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Carnaval 2027."
+
+- id: greenvalley-adriatique-2027-02-06
+  nome: "Adriatique no Carnaval Greenvalley"
+  data: "2027-02-06"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "melodic"
+    - "techno"
+  lineup:
+    - "Adriatique"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/adriatique-no-carnaval-greenvalley_56527"
+  ingressos: "https://www.guicheweb.com.br/adriatique-no-carnaval-greenvalley_56527"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Carnaval 2027."
+
+- id: p12-bob-sinclar-2027-02-07
+  nome: "Bob Sinclar no P12"
+  data: "2027-02-07"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+  lineup:
+    - "Bob Sinclar"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/bob-sinclar-p12-jurere/"
+  ingressos: "https://www.ingresse.com/bob-sinclar-p12-jurere/"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Carnaval 2027."
+
+- id: greenvalley-fisher-2027-02-07
+  nome: "Fisher no Carnaval Greenvalley"
+  data: "2027-02-07"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "tech house"
+  lineup:
+    - "Fisher"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/fisher-no-carnaval-greenvalley_56529"
+  ingressos: "https://www.guicheweb.com.br/fisher-no-carnaval-greenvalley_56529"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Carnaval 2027."
+
+- id: greenvalley-vintage-culture-2027-02-08
+  nome: "Vintage Culture no Carnaval Greenvalley"
+  data: "2027-02-08"
+  inicio: "22:00"
+  local: "Greenvalley"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  endereco: "Rua Antônio Lopes Gonçalves Bastos, 1083"
+  estilos:
+    - "house"
+    - "melodic"
+  lineup:
+    - "Vintage Culture"
+  fontes:
+    - "https://greenvalleybr.com/"
+    - "https://www.guicheweb.com.br/vintage-culture-no-carnaval-greenvalley_56528"
+  ingressos: "https://www.guicheweb.com.br/vintage-culture-no-carnaval-greenvalley_56528"
+  verificado_em: "2026-12-15"
+  status: confirmado
+  notas: "Carnaval 2027."

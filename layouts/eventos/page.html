@@ -39,7 +39,7 @@
   <h2>Line-up</h2>
   <ul class="lineup-lista">
     {{- range $e.lineup }}
-    <li>{{ . }}</li>
+    <li>{{ . }} {{ partial "selos-artista.html" . }}</li>
     {{- end }}
   </ul>
 

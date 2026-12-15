@@ -1,0 +1,15 @@
+{{- /* Renderiza selos de um artista individual (ex.: na lista de line-up da página do evento). */ -}}
+{{- $artistas := hugo.Data.artistas | default dict -}}
+{{- $vistos := newScratch -}}
+{{- $partes := split (lower .) " b2b " -}}
+{{- range $partes -}}
+  {{- $chave := strings.TrimSpace . -}}
+  {{- with index $artistas $chave -}}
+    {{- range .selos -}}
+      {{- if not ($vistos.Get .texto) -}}
+        {{- $vistos.Set .texto true -}}
+        <span class="selo selo-{{ .tipo }}">{{ .texto }}</span>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

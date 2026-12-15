@@ -1,0 +1,20 @@
+{{- /* Renderiza selos únicos encontrados no line-up de um evento (para a lista principal). */ -}}
+{{- $artistas := hugo.Data.artistas | default dict -}}
+{{- $vistos := newScratch -}}
+{{- $selos := slice -}}
+{{- range . -}}
+  {{- range (split (lower .) " b2b ") -}}
+    {{- $chave := strings.TrimSpace . -}}
+    {{- with index $artistas $chave -}}
+      {{- range .selos -}}
+        {{- if not ($vistos.Get .texto) -}}
+          {{- $vistos.Set .texto true -}}
+          {{- $selos = $selos | append . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $selos -}}
+<span class="selo selo-{{ .tipo }}">{{ .texto }}</span>
+{{- end -}}

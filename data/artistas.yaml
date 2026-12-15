@@ -1,0 +1,181 @@
+# Destaques e reconhecimentos objetivos de artistas (chave em minúsculas).
+# Tipos de selo:
+#   ouro  — rankings internacionais (ex.: DJ Mag Top 100)
+#   prata — rankings nacionais (ex.: House Mag Top 50 BR)
+#   info  — origem / destaque factual (ex.: Internacional)
+
+"charlotte de witte":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"vintage culture":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"alok":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"mochakk":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"miss monique":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"black coffee":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"artbat":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"adriatique":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"fisher":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"alesso":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"camelphat":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"cat dealers":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"monolink":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"deep dish":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"marco carola":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"franky rizardo":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"bob sinclar":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"hernán cattáneo":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"joris voorn":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"sébastien léger":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"james zabiela":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"patrice bäumel":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
+
+"dubdogz":
+  selos:
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"illusionize":
+  selos:
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"bruno be":
+  selos:
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"beltran":
+  selos:
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"volkoder":
+  selos:
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"groove delight":
+  selos:
+    - texto: "House Mag Top 50 BR"
+      tipo: "prata"
+
+"indira paganotto":
+  selos:
+    - texto: "DJ Mag Top 100"
+      tipo: "ouro"
+    - texto: "Internacional"
+      tipo: "info"
+
+"massano":
+  selos:
+    - texto: "Internacional"
+      tipo: "info"
