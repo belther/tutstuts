@@ -6,29 +6,33 @@ Shared instructions for any AI agent (Antigravity, Claude, Codex) working on **T
 - **Tuts Tuts** is a Portuguese-only, text-only (no images, no flyers) static electronic music agenda for **Florianópolis and region** (Greater Florianópolis + Camboriú / Balneário Camboriú coast).
 - **Stack**: Hugo static site generator + single YAML data file (`data/eventos.yaml`) + GitHub Pages (`https://belther.github.io/tutstuts/`) with a daily 06:00 BRT rebuild via `.github/workflows/hugo.yml`.
 - **Preview vs. Production**:
-  - `hugo.toml` has `emBreve = true` until Nabo explicitly approves going live.
-  - `config/development/params.toml` overrides `emBreve = false`, so `hugo server -D` previews the full agenda locally at `http://localhost:1313/tutstuts/`.
+  - `hugo.toml` now has `emBreve = false` (site is **LIVE** at `https://belther.github.io/tutstuts/` as of 2026-12-15).
+  - `hugo server -D` previews locally at `http://localhost:1313/tutstuts/`.
 
 ## 2. Hard Rules & Guardrails
-- **Facts only, in Tuts Tuts's own words**: never copy promotional descriptions from sources. Never add images or flyers.
+- **Facts only, in Tuts Tuts's own words**: never copy promotional descriptions from sources. Never add images or flyers to the site.
 - **Approved sources only** (see `fontes.md`): no blind web crawling. New venues spotted on approved aggregators go to the triage section of `fontes.md` for Nabo to approve.
 - **Agenda Eletrônica is cross-check only**: never put `agendaeletronica.com.br` in `fontes` or `ingressos` — always link to the organizer, venue, or primary ticket platform.
-- **Secrets**: `FIRECRAWL_API_KEY` lives in `.env` (git-ignored). Read it programmatically; **never print, log, or commit it**.
-- **No VPN. No login** to Instagram, Facebook, or any ticket platform.
-- **Never send messages in Nabo's name** and never create new accounts without Nabo's explicit approval.
-- **Going live** (changing `emBreve = false` in `hugo.toml`) requires Nabo's explicit approval.
+- **Secrets**: `FIRECRAWL_API_KEY`, `META_ACCESS_TOKEN` (60-day long-lived token, expires 2027-02-13), `META_APP_ID`, `META_APP_SECRET`, `META_PAGE_ID`, and `META_IG_ID` live in `.env` (git-ignored). Read them programmatically; **never print, log, or commit them**.
+- **No VPN. No login** to Instagram, Facebook, or any ticket platform (use the official Meta Graph API via `scripts/coletar.py`).
+- **Never publish posts or send messages in Nabo's name** without Nabo's explicit approval of the exact draft (drafts live in `log/posts-rascunho.md`, git-ignored).
 
-## 3. Data & Build Verification
-- All events live in `data/eventos.yaml`. Required fields: `id`, `nome`, `data`, `inicio`, `local`, `lineup`, `fontes`, `verificado_em`, `status`. Optional: `fim`, `bairro`, `cidade`, `endereco`, `preco`, `ingressos`, `notas`.
-- `content/eventos/_content.gotmpl` validates every entry and fails the build on missing fields, invalid dates/times, non-`https://` links, or duplicate IDs.
+## 3. Data, Gathering & Build Verification
+- All events live in `data/eventos.yaml`. Required fields: `id`, `nome`, `data`, `inicio`, `local`, `lineup`, `fontes`, `verificado_em`, `status`. Optional: `fim`, `bairro`, `cidade`, `endereco`, `estilos`, `preco`, `ingressos`, `notas`.
+- DJ accolades live in `data/artistas.yaml` (keyed by lowercase artist name; `ouro` = DJ Mag Top 100, `prata` = House Mag Top 50 BR, `info` = Internacional).
+- Run `python scripts/coletar.py` to pull recent Instagram Business Discovery posts (approved SC handles), VibeIndex new-venue triage, and Agenda Eletrônica cross-check links into `log/ultima-coleta.md`.
+- `content/eventos/_content.gotmpl` validates every entry and fails the build on missing fields, invalid dates/times, non-list `estilos`/`lineup`/`fontes`, non-`https://` links, or duplicate IDs.
 - Always run both `hugo -e development` and `hugo` to verify zero errors before committing.
 
 ## 4. Iteration Workflow (Lightweight Anvil Structure)
 - Keep specs/decisions in `SPEC.md` and `BUILD-PLAN.md` (local-only, git-ignored).
-- Log gathering sessions in `log/tempo.md`.
+- Log gathering sessions in `log/tempo.md` and anonymized reader feedback in `log/leitores.md`.
 - Write a short handoff in `.handoffs/` whenever wrapping up a major milestone so any agent can resume cleanly.
-- **Current roadmap**:
-  - **Iteration 1**: Launch-ready MVP for Floripa summer (approved sources gathered, `fontes.md` + `AGENTS.md` created, templates cleaned up, ready for launch decision).
-  - **Iteration 2**: Event-level genre tags (`estilos`) + client-side filter chips on the home page + venue triage rules.
-  - **Iteration 3**: DJ accolades (`data/artistas.yaml` — DJ Mag Top 100, House Mag Top 50 BR, etc.) rendered as clean badges.
-  - **Iteration 4**: Repeatable gathering workflow + ~10-person reader feedback check (`log/leitores.md`).
+- **Completed milestones (2026-12-15)**:
+  - **Iteration 1**: Live launch (`emBreve = false`), initial Floripa gathering, `fontes.md`, `AGENTS.md`, template cleanup.
+  - **Iteration 2**: Event-level genre tags (`estilos`) + client-side filter chips.
+  - **Iteration 3**: Meta Instagram Business Discovery API (60-day token, `@tutstuts.agenda` + Tuts Tuts FB Page), 40 verified events, DJ accolades (`data/artistas.yaml`), and `/temporada/` tab for Réveillon/Summer/Carnival.
+  - **Iteration 4**: Repeatable gathering script (`scripts/coletar.py`), reader feedback template (`log/leitores.md`), and social launch post drafts (`log/posts-rascunho.md`).
+- **Next up**:
+  - Run the ~10-person reader check (`log/leitores.md`) and refine based on real feedback.
+  - Optional: approve & publish the first `@tutstuts.agenda` Instagram / Facebook launch post, add remaining handles (D-Edge, Guapo, Budah Tech, Divino), and consider recurring gathering via `/schedule`.

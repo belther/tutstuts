@@ -12,5 +12,7 @@ SURVEY-FLORIANOPOLIS.md
 INSTAGRAM-ROUTE.md
 anvil.yaml
 
-# Secrets: never commit
+# Secrets & local scratch logs: never commit
 .env
+log/ultima-coleta.md
+log/posts-rascunho.md
