@@ -906,3 +906,281 @@
   verificado_em: "2026-12-15"
   status: confirmado
   notas: "Carnaval 2027."
+
+
+- id: pista-clube-mihigh-2026-12-19
+  nome: "Pista Clube & Fratii.ro: Mihigh"
+  data: "2026-12-19"
+  inicio: "23:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  estilos:
+    - "minimal"
+    - "house"
+  lineup:
+    - "Mihigh"
+  fontes:
+    - "https://www.instagram.com/p/DhBqawYI60X/"
+    - "https://shotgun.live/en/venues/pista-clube"
+  ingressos: "https://shotgun.live/en/venues/pista-clube"
+  verificado_em: "2026-12-17"
+  status: confirmado
+  notas: "Noite assinada pela label Fratii.ro, com foco em rominimal."
+
+- id: budah-tech-viot-2026-12-20
+  nome: "Budah Tech na Praia: Viot"
+  data: "2026-12-20"
+  inicio: "15:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "tech house"
+    - "minimal"
+  lineup:
+    - "Viot"
+  fontes:
+    - "https://www.instagram.com/p/DhA57AIxhxU/"
+    - "https://linktr.ee/budahtechbio"
+  ingressos: "https://linktr.ee/budahtechbio"
+  verificado_em: "2026-12-17"
+  status: confirmado
+  notas: "Edição de domingo à beira-mar na Praia Mole."
+
+- id: pista-clube-rakim-under-2026-12-25
+  nome: "Pista Clube: Rakim Under"
+  data: "2026-12-25"
+  inicio: "23:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  estilos:
+    - "minimal"
+    - "techno"
+    - "house"
+  lineup:
+    - "Rakim Under"
+  fontes:
+    - "https://www.instagram.com/pista.clube/"
+    - "https://shotgun.live/en/venues/pista-clube"
+  ingressos: "https://shotgun.live/en/venues/pista-clube"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: milk-not-normal-2026-12-30
+  nome: "Not Normal Party na Milk"
+  data: "2026-12-30"
+  inicio: "23:00"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Not Normal Party (ver lineup na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/Dg8gn2QzEF3/"
+    - "https://beacons.ai/milkjurere"
+  ingressos: "https://beacons.ai/milkjurere"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: pista-clube-kebin-van-reeken-2026-12-30
+  nome: "Pista Clube: Kebin Van Reeken"
+  data: "2026-12-30"
+  inicio: "23:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  estilos:
+    - "progressive"
+    - "house"
+    - "minimal"
+  lineup:
+    - "Kebin Van Reeken"
+  fontes:
+    - "https://www.instagram.com/pista.clube/"
+    - "https://shotgun.live/en/venues/pista-clube"
+  ingressos: "https://shotgun.live/en/venues/pista-clube"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: posh-club-new-year-2027-01-01
+  nome: "Posh Club Season XXI: 1º de Janeiro"
+  data: "2027-01-01"
+  inicio: "23:59"
+  local: "Posh Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "house"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://www.instagram.com/p/Dg-kdkgtIig/"
+    - "https://poshclub.com.br/links"
+  ingressos: "https://poshclub.com.br/links"
+  verificado_em: "2026-12-17"
+  status: confirmado
+  notas: "18+. Temporada de verão Season XXI."
+
+- id: pista-clube-satoshi-tomiie-2027-01-02
+  nome: "Pista Clube: Satoshi Tomiie"
+  data: "2027-01-02"
+  inicio: "23:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  estilos:
+    - "house"
+    - "deep house"
+    - "minimal"
+  lineup:
+    - "Satoshi Tomiie"
+  fontes:
+    - "https://www.instagram.com/pista.clube/"
+    - "https://shotgun.live/en/venues/pista-clube"
+  ingressos: "https://shotgun.live/en/venues/pista-clube"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: milk-kolombo-2027-01-04
+  nome: "Kolombo na Milk"
+  data: "2027-01-04"
+  inicio: "23:00"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Kolombo"
+  fontes:
+    - "https://www.instagram.com/milkjurere/"
+    - "https://beacons.ai/milkjurere"
+  ingressos: "https://beacons.ai/milkjurere"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: pista-clube-bioma-sibil-2027-01-16
+  nome: "Pista Clube & BIOMA 5 Anos: Sibil"
+  data: "2027-01-16"
+  inicio: "23:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  estilos:
+    - "minimal"
+    - "house"
+    - "techno"
+  lineup:
+    - "Sibil"
+  fontes:
+    - "https://www.instagram.com/p/DhA4BXZo8xr/"
+    - "https://shotgun.live/events/pistaclube-sibil"
+  ingressos: "https://shotgun.live/events/pistaclube-sibil"
+  verificado_em: "2026-12-17"
+  status: confirmado
+  notas: "Celebração de 5 anos da label BIOMA no Pista Clube."
+
+- id: p12-meet-day-kolombo-2027-01-29
+  nome: "Meet Day: Kolombo"
+  data: "2027-01-29"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Kolombo"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-com-kolombo-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-com-kolombo-p12-jurere/"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: p12-meet-day-fran-bortolossi-2027-02-12
+  nome: "Meet Day: Fran Bortolossi"
+  data: "2027-02-12"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Fran Bortolossi"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-fran-bortolossi-p12-jurere-12-02/"
+  ingressos: "https://www.ingresse.com/meet-day-fran-bortolossi-p12-jurere-12-02/"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: p12-meet-day-loulou-players-2027-02-19
+  nome: "Meet Day: LouLou Players"
+  data: "2027-02-19"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "LouLou Players"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-loulou-players-p12-jurere-19-02/"
+  ingressos: "https://www.ingresse.com/meet-day-loulou-players-p12-jurere-19-02/"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: p12-meet-day-blancah-2027-03-05
+  nome: "Meet Day: BLANCAh"
+  data: "2027-03-05"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "melodic"
+    - "techno"
+  lineup:
+    - "BLANCAh"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-blancah-p12-jurere-05-03/"
+  ingressos: "https://www.ingresse.com/meet-day-blancah-p12-jurere-05-03/"
+  verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: p12-meet-day-albuquerque-2027-03-19
+  nome: "Meet Day: Albuquerque"
+  data: "2027-03-19"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "deep house"
+  lineup:
+    - "Albuquerque"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-albuquerque-p12-jurere-19-03/"
+  ingressos: "https://www.ingresse.com/meet-day-albuquerque-p12-jurere-19-03/"
+  verificado_em: "2026-12-17"
+  status: confirmado

@@ -5,16 +5,21 @@ Coleta repetível das fontes aprovadas do Tuts Tuts (Florianópolis e região).
 Lê segredos exclusivamente de .env (nunca imprime tokens).
 Gera um resumo em log/ultima-coleta.md para revisão e atualização de data/eventos.yaml.
 
+Perfis do Instagram são divididos em dois níveis:
+  - IG_HANDLES_ELETRONICA: foco principal em música eletrônica (todos os posts recentes).
+  - IG_HANDLES_MISTOS: programação mista (filtro automático por gênero eletrônico e DJs conhecidos).
+
 Uso:
     python scripts/coletar.py
     python scripts/coletar.py --dias 7
+    python scripts/coletar.py --todos-mistos
 """
 
 import argparse
 import datetime
 import json
 import re
-import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,26 +28,80 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = ROOT / ".env"
 OUT_PATH = ROOT / "log" / "ultima-coleta.md"
+RANKINGS_PATH = ROOT / "data" / "rankings.yaml"
+ARTISTAS_PATH = ROOT / "data" / "artistas.yaml"
 
-IG_HANDLES_SC = [
+# Nível A — Foco principal em música eletrônica (mostrar todos os posts recentes)
+IG_HANDLES_ELETRONICA = [
     "surreal.park",
-    "p12jurere",
     "greenvalleybr",
     "terrazamusicpark",
     "dhunclub",
     "concaclub",
     "bcintrance",
     "troopproject",
+    "pista.clube",
+    "poshcluboficial",
+    "milkjurere",
+    "budahtech",
+    "safaribeachbrazil",
+    "elfortinclub",
+    "warungbeachclub",
+]
+
+# Nível B — Programação mista (monitorar e filtrar automaticamente apenas noites eletrônicas)
+IG_HANDLES_MISTOS = [
+    "p12jurere",
+    "arenaopus",
+    "jivagosocialclub",
+    "stagemusicparkoficial",
+    "barderaiz",
+    "galeria.lama",
+    "nidus.bar",
+    "300jurere",
+    "acquajurere",
+    "hikebrava",
+    "tajbc",
+    "undrfloripa",
 ]
 
 KNOWN_VENUES = {
     "p12", "greenvalley", "surreal park", "terraza", "stage music park",
     "music park", "dhun club", "conca club", "posh club", "milk", "milk club",
     "arena opus", "safari beach", "recanto xanahi", "clássico da mole",
-    "fazenda alca", "boulevard", "nidus bar", "arena fafa",
+    "fazenda alca", "boulevard", "nidus bar", "nidus", "arena fafa",
+    "pista clube", "undr", "el fortin", "warung", "jivago", "deraiz",
+    "bar deraiz", "galeria lama", "300 cosmo", "acqua", "hike", "taj",
 }
 
+# Palavras-chave positivas (música eletrônica) — aplicadas sobre texto normalizado (sem acento, minúsculas)
+ELECTRONIC_PATTERNS = [
+    ("house", r"\b(tech\s*house|deep\s*house|afro\s*house|organic\s*house|melodic\s*house|tribal\s*house|progressive\s*house|house\s*music|house)\b"),
+    ("techno", r"\b(melodic\s*techno|hard\s*techno|dub\s*techno|acid\s*techno|techno)\b"),
+    ("minimal", r"\b(minimal\s*dark|minimal)\b"),
+    ("trance", r"\b(psy\s*trance|psytrance|progressive\s*trance|trance)\b"),
+    ("dnb/ukg", r"\b(drum\s*(?:and|&|n)\s*bass|dnb|d&b|uk\s*garage|ukg|jungle|breakbeat|breaks)\b"),
+    ("disco/electro", r"\b(nu\s*disco|italo\s*disco|electro|eletro|eletronica|electronic\s*music|e-music|edm|acid|indie\s*dance|synth)\b"),
+    ("club/dj", r"\b(b2b|all\s*night\s*long|long\s*set|extended\s*set|dj\s*set|boiler|rave|after\s*hours|afterhours|clubber|pistinha|pista\s*eletronica)\b"),
+]
+
+# Palavras-chave negativas (estilos não-eletrônicos ou posts de gastronomia/serviço)
+NON_ELECTRONIC_PATTERNS = [
+    ("sertanejo", r"\b(sertanejo|modao|dupla|violao)\b"),
+    ("pagode/samba", r"\b(pagode|samba|roda\s*de\s*samba|pagodinho)\b"),
+    ("funk/trap/rap", r"\b(baile\s*funk|funk|mc\s+[a-z]{3,}|trap|hip\s*hop|rap)\b"),
+    ("forro/piseiro", r"\b(forro|piseiro|arrocha|axe|mpb)\b"),
+    ("rock/reggae/jazz", r"\b(rock|punk|metal|hardcore|reggae|jazz|blues|bossa\s*nova)\b"),
+    ("gastronomia/outros", r"\b(cardapio|almoco|jantar|sushi|nikkei|feijoada|churrasco|karaoke|stand[\s-]*up|happy\s*hour|delivery|ifood)\b"),
+]
+
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+
+def normalize_text(text):
+    text = unicodedata.normalize("NFKD", text or "")
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return text.lower()
 
 
 def load_env():
@@ -55,6 +114,66 @@ def load_env():
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
     return env
+
+
+def load_known_djs():
+    """Carrega nomes de DJs de data/rankings.yaml (escopo artista) e data/artistas.yaml sem depender de PyYAML."""
+    djs = set()
+
+    if ARTISTAS_PATH.exists():
+        for line in ARTISTAS_PATH.read_text(encoding="utf-8").splitlines():
+            m = re.match(r'^"([^"]+)"\s*:', line)
+            if m:
+                name = normalize_text(m.group(1)).strip()
+                if len(name) >= 4:
+                    djs.add(name)
+
+    if RANKINGS_PATH.exists():
+        in_clube_scope = False
+        for line in RANKINGS_PATH.read_text(encoding="utf-8").splitlines():
+            if re.search(r'escopo:\s*"?clube"?', line):
+                in_clube_scope = True
+                continue
+            if re.search(r'escopo:\s*"?artista"?', line):
+                in_clube_scope = False
+                continue
+            if not in_clube_scope:
+                m = re.match(r'^\s+"([^"]+)"\s*:\s*\d+', line)
+                if m:
+                    name = normalize_text(m.group(1)).strip()
+                    if len(name) >= 4:
+                        djs.add(name)
+
+    return sorted(djs, key=len, reverse=True)
+
+
+def analyze_electronic_caption(caption, known_djs):
+    """Analisa se a legenda de uma casa mista indica evento de música eletrônica."""
+    norm = normalize_text(caption)
+    if not norm.strip():
+        return False, [], []
+
+    pos_hits = []
+    for label, pattern in ELECTRONIC_PATTERNS:
+        if re.search(pattern, norm):
+            pos_hits.append(label)
+
+    dj_hits = []
+    for dj in known_djs:
+        if re.search(r"(?<![a-z0-9])" + re.escape(dj) + r"(?![a-z0-9])", norm):
+            dj_hits.append(f"DJ:{dj}")
+            if len(dj_hits) >= 3:
+                break
+
+    neg_hits = []
+    for label, pattern in NON_ELECTRONIC_PATTERNS:
+        if re.search(pattern, norm):
+            neg_hits.append(label)
+
+    all_pos = dj_hits + pos_hits
+    # Se encontrou DJ conhecido ou gênero eletrônico explícito, manter (mesmo em casas com gastronomia)
+    is_electronic = len(all_pos) > 0
+    return is_electronic, all_pos, neg_hits
 
 
 def http_get_json(url, timeout=20):
@@ -86,18 +205,21 @@ def check_meta_token(token):
         return False, None, f"erro ({type(e).__name__})"
 
 
-def fetch_instagram(token, ig_id, days_back):
+def fetch_instagram(token, ig_id, handles, days_back, filter_mixed=False, known_djs=None, limit=6):
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days_back)
     results = []
-    for handle in IG_HANDLES_SC:
-        fields = f"business_discovery.username({handle}){{username,name,media.limit(5){{caption,timestamp,permalink}}}}"
+    known_djs = known_djs or []
+
+    for handle in handles:
+        fields = f"business_discovery.username({handle}){{username,name,media.limit({limit}){{caption,timestamp,permalink}}}}"
         url = f"https://graph.facebook.com/v27.0/{ig_id}?" + urllib.parse.urlencode({
             "fields": fields,
             "access_token": token,
         })
         try:
             bd = http_get_json(url).get("business_discovery", {})
-            posts = []
+            kept_posts = []
+            filtered_posts = []
             for m in bd.get("media", {}).get("data", []):
                 ts = m.get("timestamp", "")
                 try:
@@ -106,16 +228,28 @@ def fetch_instagram(token, ig_id, days_back):
                     dt = None
                 if dt is None or dt >= cutoff:
                     cap = re.sub(r"\s+", " ", m.get("caption") or "").strip()
-                    posts.append({
+                    post = {
                         "date": ts[:10],
                         "permalink": m.get("permalink", ""),
                         "caption": cap[:220],
-                    })
-            results.append((handle, posts, None))
+                        "matches": [],
+                        "neg_hits": [],
+                    }
+                    if filter_mixed:
+                        is_elec, pos_hits, neg_hits = analyze_electronic_caption(cap, known_djs)
+                        post["matches"] = pos_hits
+                        post["neg_hits"] = neg_hits
+                        if is_elec:
+                            kept_posts.append(post)
+                        else:
+                            filtered_posts.append(post)
+                    else:
+                        kept_posts.append(post)
+            results.append((handle, kept_posts, filtered_posts, None))
         except urllib.error.HTTPError as e:
-            results.append((handle, [], f"HTTP {e.code}"))
+            results.append((handle, [], [], f"HTTP {e.code}"))
         except Exception as e:
-            results.append((handle, [], type(e).__name__))
+            results.append((handle, [], [], type(e).__name__))
     return results
 
 
@@ -163,42 +297,74 @@ def fetch_agenda_eletronica():
 def main():
     parser = argparse.ArgumentParser(description="Coleta de fontes aprovadas do Tuts Tuts.")
     parser.add_argument("--dias", type=int, default=7, help="Janela de dias para posts recentes do Instagram (padrão: 7).")
+    parser.add_argument("--todos-mistos", action="store_true", help="Também listar os posts filtrados (não-eletrônicos) das casas mistas.")
     args = parser.parse_args()
 
     env = load_env()
+    known_djs = load_known_djs()
     now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     md = [f"# Última coleta — {now_str}", ""]
 
-    # 1. Instagram Business Discovery
+    # 1. Instagram Business Discovery (dois níveis)
     token = env.get("META_ACCESS_TOKEN")
     ig_id = env.get("META_IG_ID")
-    md.append("## 1. Instagram (fontes aprovadas SC)")
+    md.append("## 1. Instagram — Clubes e projetos eletrônicos (SC)")
     if token and ig_id:
         valid, days_left, exp_str = check_meta_token(token)
         status = f"válido até {exp_str} ({days_left} dias restantes)" if valid else f"INVÁLIDO ({exp_str})"
         md.append(f"- Status do token Meta: **{status}**")
+        md.append(f"- DJs conhecidos carregados para filtro: **{len(known_djs)}**")
         if valid and days_left is not None and days_left <= 10:
             md.append("- **AVISO**: Renove o token Meta em breve!")
         md.append("")
+
         if valid:
-            ig_res = fetch_instagram(token, ig_id, args.dias)
-            total_posts = 0
-            for handle, posts, err in ig_res:
+            # 1A. Foco eletrônico
+            ig_elec = fetch_instagram(token, ig_id, IG_HANDLES_ELETRONICA, args.dias, filter_mixed=False)
+            total_elec = 0
+            for handle, posts, _, err in ig_elec:
                 if err:
                     md.append(f"### @{handle} (erro: {err})")
                 else:
-                    total_posts += len(posts)
+                    total_elec += len(posts)
                     md.append(f"### @{handle} ({len(posts)} posts nos últimos {args.dias} dias)")
                     for p in posts:
                         md.append(f"- `{p['date']}` · {p['permalink']} — {p['caption']}")
-            print(f"[IG] {len(ig_res)} perfis lidos, {total_posts} posts recentes (token {status})")
+
+            # 1B. Casas mistas (com filtro eletrônico automático)
+            md.append("")
+            md.append("## 2. Instagram — Casas mistas monitoradas (filtro eletrônico automático)")
+            ig_mixed = fetch_instagram(token, ig_id, IG_HANDLES_MISTOS, args.dias, filter_mixed=True, known_djs=known_djs, limit=8)
+            total_mixed_kept = 0
+            total_mixed_skipped = 0
+            for handle, kept, skipped, err in ig_mixed:
+                if err:
+                    md.append(f"### @{handle} (erro: {err})")
+                else:
+                    total_mixed_kept += len(kept)
+                    total_mixed_skipped += len(skipped)
+                    md.append(f"### @{handle} ({len(kept)} eletrônicos · {len(skipped)} não-eletrônicos filtrados)")
+                    for p in kept:
+                        tags = ", ".join(p["matches"])
+                        warn = f" · aviso: {', '.join(p['neg_hits'])}" if p["neg_hits"] else ""
+                        md.append(f"- `{p['date']}` `[match: {tags}{warn}]` · {p['permalink']} — {p['caption']}")
+                    if args.todos_mistos and skipped:
+                        for p in skipped:
+                            reason = f" ({', '.join(p['neg_hits'])})" if p["neg_hits"] else " (sem sinal eletrônico)"
+                            md.append(f"  - ~~`{p['date']}`{reason} — {p['caption'][:120]}~~")
+
+            print(
+                f"[IG] {len(ig_elec)} eletrônicos ({total_elec} posts) + "
+                f"{len(ig_mixed)} mistos ({total_mixed_kept} eletrônicos mantidos, {total_mixed_skipped} filtrados) "
+                f"(token {status})"
+            )
     else:
         md.append("- `META_ACCESS_TOKEN` ou `META_IG_ID` não configurado em `.env`.")
         print("[IG] Pulado (META_ACCESS_TOKEN / META_IG_ID ausentes)")
 
-    # 2. VibeIndex + Descoberta assistida de novos locais
+    # 3. VibeIndex + Descoberta assistida de novos locais
     md.append("")
-    md.append("## 2. VibeIndex (Florianópolis) e descoberta assistida")
+    md.append("## 3. VibeIndex (Florianópolis) e descoberta assistida")
     vi_events, unseen, vi_err = fetch_vibeindex()
     if vi_err:
         md.append(f"- Erro: {vi_err}")
@@ -211,9 +377,9 @@ def main():
                 md.append(f"  - {v}")
         print(f"[VibeIndex] {len(vi_events)} eventos, {len(unseen)} locais novos para triagem")
 
-    # 3. Agenda Eletrônica (conferência cruzada apenas)
+    # 4. Agenda Eletrônica (conferência cruzada apenas)
     md.append("")
-    md.append("## 3. Agenda Eletrônica SC (conferência cruzada apenas)")
+    md.append("## 4. Agenda Eletrônica SC (conferência cruzada apenas)")
     ae_links, ae_err = fetch_agenda_eletronica()
     if ae_err:
         md.append(f"- Erro: {ae_err}")

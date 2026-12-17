@@ -131,6 +131,7 @@
   var inputInicio = document.getElementById('data-inicio');
   var inputFim = document.getElementById('data-fim');
   var btnTodos = document.getElementById('btn-periodo-todos');
+  var regiaoPill = document.getElementById('regiao-pill');
 
   function normalizar(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -192,6 +193,10 @@
               ? 'a partir de ' + formatarDataBR(estado.dataInicio)
               : 'até ' + formatarDataBR(estado.dataFim);
       resumo.textContent = visiveis + ' ' + palavra + ' ' + rotuloPeriodo + '.';
+    }
+    if (regiaoPill && selectCidade) {
+      var opt = selectCidade.options[selectCidade.selectedIndex];
+      regiaoPill.textContent = opt ? opt.textContent : 'Todas as cidades';
     }
     atualizarBotaoTodos();
   }

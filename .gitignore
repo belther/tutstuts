@@ -15,4 +15,8 @@ anvil.yaml
 # Secrets & local scratch logs: never commit
 .env
 log/ultima-coleta.md
+log/descobertas.md
 log/posts-rascunho.md
+log/flyers/
+__pycache__/
+*.pyc

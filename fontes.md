@@ -34,26 +34,44 @@ Regras:
 | **Conca Club** | Florianópolis (Centro) | `@concaclub` | https://www.pensanoevento.com.br/locais/519/conca-club | Tribal house, eletrônica |
 | **BC in Trance** | Balneário Camboriú | `@bcintrance` | Outgo / Instagram | Psytrance |
 | **TROOP Project** | Florianópolis | `@troopproject` | Sympla / Shotgun / Instagram | House, techno, disco |
+| **Pista Clube** | Balneário Camboriú | `@pista.clube` | https://shotgun.live/en/venues/pista-clube | Minimal, house, techno (underground) |
+| **Posh Club** | Florianópolis (Jurerê) | `@poshcluboficial` | https://poshclub.com.br/links + Blueticket | House (sazonal / temporada) |
+| **Milk Club** | Florianópolis (Jurerê) | `@milkjurere` | https://beacons.ai/milkjurere + Ingresse | House, tech house |
+| **Budah Tech** | Florianópolis (Praia Mole) | `@budahtech` | https://linktr.ee/budahtechbio | Tech house, minimal |
+| **Safari Beach** | Governador Celso Ramos | `@safaribeachbrazil` | https://safaribeach.com.br + Blueticket | Eletrônica, house |
+| **El Fortin Club** | Porto Belo | `@elfortinclub` | Instagram / Ingresse | Techno, tech house, house |
+| **Warung Beach Club** | Itajaí / Tour | `@warungbeachclub` | https://warungclub.com.br | House, techno (edições especiais / tour em SC) |
 
-### Incluir apenas noites eletrônicas (programação mista)
+### Incluir apenas noites eletrônicas (programação mista — filtro automático no `coletar.py`)
 
 | Casa | Cidade | Instagram (API) | Fonte principal | Notas |
 |---|---|---|---|---|
 | **P12 (Parador 12)** | Florianópolis (Jurerê) | `@p12jurere` | https://p12.ingresse.com | Filtrar sertanejo, pagode, funk |
 | **Arena Opus** | São José | `@arenaopus` | https://www.arenaopus.com (Firecrawl) | Filtrar shows não eletrônicos |
-| **Jivago Social Club** | Florianópolis (Centro) | — | A definir (Pensa no Evento / Sympla) | Maioria pop; incluir quando for eletrônica |
+| **Jivago Social Club** | Florianópolis (Centro) | `@jivagosocialclub` | https://linktr.ee/jivagosocialclub + Blueticket | Maioria pop; incluir quando for eletrônica |
+| **Stage Music Park** | Florianópolis (Jurerê) | `@stagemusicparkoficial` | https://linktr.ee/stagemusicparkof + Blueticket | Grandes festivais e shows; filtrar não eletrônicos |
+| **Bar DeRaiz** | Florianópolis (Lagoa) | `@barderaiz` | https://linktr.ee/barderaiz + Shotgun | Dias específicos de house, techno, UKG, DnB |
+| **Galeria Lama** | Florianópolis (Centro) | `@galeria.lama` | https://www.galerialama.com.br | Espaço cultural; filtrar apenas noites de house/eletrônica |
+| **Nidus Bar** | Florianópolis (Rio Tavares) | `@nidus.bar` | https://linktr.ee/nidusfloripa | Filtrar apenas sessões de house/eletrônica |
+| **300 Cosmo Beach Club** | Florianópolis (Jurerê) | `@300jurere` | https://linktr.ee/300_jurere | Restaurante/beach club; filtrar gastronomia |
+| **Acqua Jurerê** | Florianópolis (Jurerê) | `@acquajurere` | Instagram | Beach club; filtrar apenas programação eletrônica |
+| **Hike Praia Brava** | Itajaí (Praia Brava) | `@hikebrava` | https://linktr.ee/hikebrava | Beach bar; filtrar apenas sunsets/noites eletrônicas |
+| **TAJ Bar BC** | Balneário Camboriú | `@tajbc` | Instagram | Gastrobar; filtrar apenas noites/DJs de house/eletrônica |
+| **UNDR Floripa** | Florianópolis | `@undrfloripa` | https://linktr.ee/undrfloripa | Maioria pop/funk/karaokê; incluir só se houver noite eletrônica |
 
 ### Outras praças (prontas para expansão futura)
 
 Perfis já verificados na API do Instagram fora da Grande Florianópolis / Camboriú:
+- **Amazon Club** (`@amazonamazing`, Chapecó/SC — eletrônica)
+- **Matahari Music Stage** (`@mataharimusicstage`, Indaial/SC — eletrônica)
+- **UNDR Joinville** (`@undrjoinville`, Joinville/SC — underground)
 - **Laroc Club** (`@larocclub`, Valinhos/SP)
 - **Bigger Party** (`@biggerparty`, Rio de Janeiro / São Paulo)
 - **D-Edge** (São Paulo / Rio — confirmar handle oficial)
 
-### Em avaliação / descoberta assistida (vistos nos agregadores)
+### Em avaliação / sem API Business Discovery
 
-Casas encontradas nos agregadores ou sugeridas que aguardam confirmação do Nabo / handle oficial:
-- **Posh Club** (Jurerê Internacional — eletrônica/house, Blueticket)
-- **Milk Club** (Jurerê Internacional — eletrônica/house, Pensa no Evento / Ingresse)
-- **Safari Beach** (Governador Celso Ramos — eletrônica, Blueticket)
-- **Budah Tech**, **Guapo Fiesta**, **Divino**, **Under** (confirmar handles exatos no Instagram)
+Casas vistas nos agregadores ou online cujo Instagram não está acessível via Business Discovery (conta pessoal/creator ou handle alterado):
+- **Café de La Musique Floripa** (Jurerê Internacional — https://cafedelamusique.com.br)
+- **Ammo Beach** (Jurerê Internacional — https://ammobeach.com.br)
+- **Hakkô Club** (Porto Belo), **Habbitat** (Praia Brava), **Guapo Fiesta**, **Divino**
