@@ -22,7 +22,7 @@
 
     {{- with $e.estilos }}
     <dt>Estilos</dt>
-    <dd class="estilos">{{ range . }}<span class="estilo">{{ . }}</span>{{ end }}</dd>
+    <dd class="estilos">{{ range . }}<span class="estilo" data-g="{{ lower . }}">{{ . }}</span>{{ end }}</dd>
     {{- end }}
 
     {{- with $e.preco }}

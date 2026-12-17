@@ -2,63 +2,107 @@
 {{- if site.Params.emBreve }}
 <section class="em-breve">
   <h1>Em breve</h1>
-  <p>Uma agenda de música eletrônica em Florianópolis e região: festas, clubes e festivais dos próximos 14 dias.</p>
+  <p>Uma agenda de música eletrônica: festas, clubes e festivais confirmados, só com fatos e link oficial.</p>
 </section>
 {{- else }}
 {{- $hoje := partial "hoje.html" . -}}
 {{- $amanha := ((time.AsTime $hoje).AddDate 0 0 1).Format "2006-01-02" -}}
-{{- $fim := ((time.AsTime $hoje).AddDate 0 0 (sub site.Params.janelaDias 1)).Format "2006-01-02" -}}
+{{- $fim14 := ((time.AsTime $hoje).AddDate 0 0 (sub site.Params.janelaDias 1)).Format "2006-01-02" -}}
 {{- $eventos := slice -}}
 {{- $datas := slice -}}
+{{- $meses := slice -}}
+{{- $cidades := slice -}}
 {{- $estilos := slice -}}
 {{- range where site.RegularPages "Section" "eventos" -}}
   {{- $d := .Params.evento.data -}}
-  {{- if and (ge $d $hoje) (le $d $fim) -}}
+  {{- if ge $d $hoje -}}
     {{- $eventos = $eventos | append . -}}
     {{- $datas = $datas | append $d -}}
+    {{- $meses = $meses | append (substr $d 0 7) -}}
+    {{- $cid := .Params.evento.cidade | default "Florianópolis" -}}
+    {{- $cidades = $cidades | append $cid -}}
     {{- range .Params.evento.estilos -}}
       {{- $estilos = $estilos | append (lower .) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- $mesesUnicos := $meses | uniq | sort -}}
+{{- $cidadesUnicas := $cidades | uniq | sort -}}
 {{- $estilosUnicos := $estilos | uniq | sort -}}
-{{- $periodo := printf "de %s a %s" (time.Format "2 de January" (time.AsTime $hoje)) (time.Format "2 de January" (time.AsTime $fim)) -}}
 
-<h1 class="titulo-lista">Florianópolis e região, próximos {{ site.Params.janelaDias }} dias</h1>
-<p class="resumo" data-periodo="{{ $periodo }}">{{ len $eventos }} {{ cond (eq (len $eventos) 1) "evento" "eventos" }} {{ $periodo }}.</p>
+<h1 class="titulo-lista">Agenda eletrônica</h1>
+<p class="resumo" data-total="{{ len $eventos }}">{{ len $eventos }} eventos confirmados no calendário.</p>
 
-{{- if $estilosUnicos }}
-<div class="filtros" role="group" aria-label="Filtrar por estilo">
-  <button type="button" class="filtro" data-estilo="todos" aria-pressed="true">Todos</button>
-  {{- range $estilosUnicos }}
-  <button type="button" class="filtro" data-estilo="{{ . }}" aria-pressed="false">{{ . }}</button>
+<section class="painel-filtros" aria-label="Filtros da agenda">
+  <div class="busca-linha">
+    <input type="search" id="busca-agenda" class="busca-input" placeholder="Buscar DJ, festa, clube ou bairro…" aria-label="Buscar DJ, festa, clube ou bairro">
+  </div>
+
+  <div class="filtro-grupo" role="group" aria-label="Filtrar por período ou mês">
+    <span class="filtro-rotulo">Período</span>
+    <button type="button" class="filtro filtro-periodo" data-periodo="14d" aria-pressed="true">Próximos {{ site.Params.janelaDias }} dias</button>
+    <button type="button" class="filtro filtro-periodo" data-periodo="todos" aria-pressed="false">Calendário todo</button>
+    {{- range $m := $mesesUnicos }}
+    {{- $mt := time.AsTime (printf "%s-01" $m) }}
+    <button type="button" class="filtro filtro-periodo" data-periodo="{{ $m }}" aria-pressed="false">{{ time.Format "Jan 2006" $mt }}</button>
+    {{- end }}
+  </div>
+
+  {{- if gt (len $cidadesUnicas) 1 }}
+  <div class="filtro-grupo" role="group" aria-label="Filtrar por cidade">
+    <span class="filtro-rotulo">Cidade</span>
+    <button type="button" class="filtro filtro-cidade" data-cidade="todas" aria-pressed="true">Todas</button>
+    {{- range $cidadesUnicas }}
+    <button type="button" class="filtro filtro-cidade" data-cidade="{{ lower . }}" aria-pressed="false">{{ . }}</button>
+    {{- end }}
+  </div>
   {{- end }}
-</div>
-{{- end }}
+
+  {{- if $estilosUnicos }}
+  <div class="filtro-grupo" role="group" aria-label="Filtrar por estilo">
+    <span class="filtro-rotulo">Estilo</span>
+    <button type="button" class="filtro filtro-estilo" data-estilo="todos" aria-pressed="true">Todos</button>
+    {{- range $estilosUnicos }}
+    <button type="button" class="filtro filtro-estilo" data-estilo="{{ . }}" aria-pressed="false">{{ . }}</button>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>
 
 {{- if not $eventos }}
-<p>Nenhum evento na agenda para os próximos {{ site.Params.janelaDias }} dias.</p>
+<p>Nenhum evento confirmado na agenda ainda.</p>
 {{- end }}
 
 {{- range $d := $datas | uniq | sort }}
 {{- $t := time.AsTime $d }}
-<section class="dia" aria-labelledby="dia-{{ $d }}">
+<section class="dia" aria-labelledby="dia-{{ $d }}" data-dia="{{ $d }}">
   <h2 id="dia-{{ $d }}">
     {{- if eq $d $hoje }}<span class="rel">Hoje</span> {{ else if eq $d $amanha }}<span class="rel">Amanhã</span> {{ end -}}
-    {{ time.Format "Monday, 2 de January" $t }}
+    {{ time.Format "Monday, 2 de January" $t }}{{ if ne (substr $d 0 4) (substr $hoje 0 4) }} de {{ substr $d 0 4 }}{{ end }}
   </h2>
   <ul class="eventos">
     {{- range sort (where $eventos "Params.evento.data" $d) "Params.evento.inicio" }}
     {{- $e := .Params.evento }}
+    {{- $cid := $e.cidade | default "Florianópolis" -}}
     {{- $evEstilos := slice -}}
     {{- range $e.estilos }}{{- $evEstilos = $evEstilos | append (lower .) -}}{{- end -}}
-    <li class="evento{{ if eq $e.status "cancelado" }} cancelado{{ end }}" data-estilos="{{ delimit $evEstilos "|" }}">
+    {{- $buscaTexto := lower (printf "%s %s %s %s %s %s" $e.nome $e.local ($e.bairro | default "") $cid (delimit $e.lineup " ") (delimit $evEstilos " ")) -}}
+    <li class="evento{{ if eq $e.status "cancelado" }} cancelado{{ end }}"
+        data-data="{{ $e.data }}"
+        data-mes="{{ substr $e.data 0 7 }}"
+        data-cidade="{{ lower $cid }}"
+        data-estilos="{{ delimit $evEstilos "|" }}"
+        data-busca="{{ $buscaTexto }}">
       <span class="hora">{{ $e.inicio }}</span>
       <div class="info">
-        <a class="nome" href="{{ .RelPermalink }}">{{ $e.nome }}</a> {{ partial "status.html" $e.status }}
-        <span class="local">{{ $e.local }}{{ with $e.bairro }} · {{ . }}{{ end }}{{ if and $e.cidade (ne $e.cidade "Florianópolis") }} · {{ $e.cidade }}{{ end }}</span>
-        <span class="lineup">{{ delimit (first 3 $e.lineup) ", " }}{{ if gt (len $e.lineup) 3 }} e mais {{ sub (len $e.lineup) 3 }}{{ end }}</span>
-        <span class="estilos">{{ partial "selos-evento.html" $e.lineup }}{{ range $e.estilos }}<span class="estilo">{{ . }}</span>{{ end }}</span>
+        <div class="linha-topo">
+          <a class="nome" href="{{ .RelPermalink }}">{{ $e.nome }}</a>
+          <span class="cidade-tag">{{ $cid }}</span>
+        </div>
+        {{- if ne $e.status "confirmado" }}<div>{{ partial "status.html" $e.status }}</div>{{ end -}}
+        <span class="local">{{ $e.local }}{{ with $e.bairro }} · {{ . }}{{ end }}</span>
+        <span class="lineup">{{ delimit (first 4 $e.lineup) ", " }}{{ if gt (len $e.lineup) 4 }} e mais {{ sub (len $e.lineup) 4 }}{{ end }}</span>
+        <span class="estilos">{{ partial "selos-evento.html" $e.lineup }}{{ range $e.estilos }}<span class="estilo" data-g="{{ lower . }}">{{ . }}</span>{{ end }}</span>
       </div>
     </li>
     {{- end }}
@@ -66,43 +110,92 @@
 </section>
 {{- end }}
 
-{{- if $estilosUnicos }}
+<p class="vazio-filtro" id="vazio-filtro" hidden>Nenhum evento encontrado com esses filtros. Experimente mudar o período, a cidade ou o estilo.</p>
+
 <script>
 (function () {
-  var botoes = document.querySelectorAll('.filtro');
-  var itens = document.querySelectorAll('.evento');
-  var dias = document.querySelectorAll('.dia');
+  var fim14 = "{{ $fim14 }}";
+  var estado = { periodo: "14d", cidade: "todas", estilo: "todos", busca: "" };
+  var itens = Array.prototype.slice.call(document.querySelectorAll('.evento'));
+  var dias = Array.prototype.slice.call(document.querySelectorAll('.dia'));
   var resumo = document.querySelector('.resumo');
-  var periodo = resumo ? resumo.getAttribute('data-periodo') : '';
+  var vazio = document.getElementById('vazio-filtro');
+  var inputBusca = document.getElementById('busca-agenda');
 
-  function aplicar(estilo) {
-    var visiveis = 0;
-    botoes.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-estilo') === estilo ? 'true' : 'false');
+  function normalizar(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function atualizarBotoes(seletor, attr, valor) {
+    document.querySelectorAll(seletor).forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === valor ? 'true' : 'false');
     });
+  }
+
+  function aplicar() {
+    var visiveis = 0;
+    var q = normalizar(estado.busca.trim());
     itens.forEach(function (li) {
+      var d = li.getAttribute('data-data');
+      var m = li.getAttribute('data-mes');
+      var c = li.getAttribute('data-cidade');
       var tags = (li.getAttribute('data-estilos') || '').split('|');
-      var ok = estilo === 'todos' || tags.indexOf(estilo) !== -1;
+      var texto = normalizar(li.getAttribute('data-busca'));
+
+      var okPeriodo = estado.periodo === 'todos' || (estado.periodo === '14d' ? d <= fim14 : m === estado.periodo);
+      var okCidade = estado.cidade === 'todas' || c === estado.cidade;
+      var okEstilo = estado.estilo === 'todos' || tags.indexOf(estado.estilo) !== -1;
+      var okBusca = !q || texto.indexOf(q) !== -1;
+
+      var ok = okPeriodo && okCidade && okEstilo && okBusca;
       li.hidden = !ok;
       if (ok) visiveis++;
     });
+
     dias.forEach(function (sec) {
       sec.hidden = !sec.querySelector('.evento:not([hidden])');
     });
+
+    if (vazio) vazio.hidden = visiveis > 0;
     if (resumo) {
       var palavra = visiveis === 1 ? 'evento' : 'eventos';
-      var sufixo = estilo === 'todos' ? '' : ' de ' + estilo;
-      resumo.textContent = visiveis + ' ' + palavra + sufixo + ' ' + periodo + '.';
+      var rotuloPeriodo = estado.periodo === '14d' ? 'nos próximos {{ site.Params.janelaDias }} dias'
+        : estado.periodo === 'todos' ? 'em todo o calendário'
+        : 'em ' + document.querySelector('.filtro-periodo[data-periodo="' + estado.periodo + '"]').textContent;
+      resumo.textContent = visiveis + ' ' + palavra + ' ' + rotuloPeriodo + '.';
     }
   }
 
-  botoes.forEach(function (b) {
+  document.querySelectorAll('.filtro-periodo').forEach(function (b) {
     b.addEventListener('click', function () {
-      aplicar(b.getAttribute('data-estilo'));
+      estado.periodo = b.getAttribute('data-periodo');
+      atualizarBotoes('.filtro-periodo', 'data-periodo', estado.periodo);
+      aplicar();
     });
   });
+  document.querySelectorAll('.filtro-cidade').forEach(function (b) {
+    b.addEventListener('click', function () {
+      estado.cidade = b.getAttribute('data-cidade');
+      atualizarBotoes('.filtro-cidade', 'data-cidade', estado.cidade);
+      aplicar();
+    });
+  });
+  document.querySelectorAll('.filtro-estilo').forEach(function (b) {
+    b.addEventListener('click', function () {
+      estado.estilo = b.getAttribute('data-estilo');
+      atualizarBotoes('.filtro-estilo', 'data-estilo', estado.estilo);
+      aplicar();
+    });
+  });
+  if (inputBusca) {
+    inputBusca.addEventListener('input', function () {
+      estado.busca = inputBusca.value;
+      aplicar();
+    });
+  }
+
+  aplicar();
 })();
 </script>
-{{- end }}
 {{- end }}
 {{ end }}

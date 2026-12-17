@@ -33,6 +33,10 @@ Shared instructions for any AI agent (Antigravity, Claude, Codex) working on **T
   - **Iteration 2**: Event-level genre tags (`estilos`) + client-side filter chips.
   - **Iteration 3**: Meta Instagram Business Discovery API (60-day token, `@tutstuts.agenda` + Tuts Tuts FB Page), 40 verified events, DJ accolades (`data/artistas.yaml`), and `/temporada/` tab for Réveillon/Summer/Carnival.
   - **Iteration 4**: Repeatable gathering script (`scripts/coletar.py`), reader feedback template (`log/leitores.md`), and social launch post drafts (`log/posts-rascunho.md`).
+  - **Iteration 5**: Editorial serif redesign (`Fraunces` + `Inter` + `JetBrains Mono`, color-coded genre pills, subtle radial glow & card hierarchy) and unified full-year filterable calendar (search + period/month + city + genre filters).
+- **Content & social cadence**:
+  - **Website**: Text-only, no flyers, full-year confirmed calendar filterable by date/month, city, genre, and search; Brazil-ready framing starting with Florianópolis & SC.
+  - **Instagram (`@tutstuts.agenda`) & Facebook Page**: Visual/flyer-style editorial posts (generated original graphics, never stolen club flyers) — weekly agenda post every **Wednesday** + spotlight posts for major shows; data updates run **twice a week**.
 - **Next up**:
+  - Publish the approved city-agnostic launch post to `@tutstuts.agenda` & Tuts Tuts Facebook Page.
   - Run the ~10-person reader check (`log/leitores.md`) and refine based on real feedback.
-  - Optional: approve & publish the first `@tutstuts.agenda` Instagram / Facebook launch post, add remaining handles (D-Edge, Guapo, Budah Tech, Divino), and consider recurring gathering via `/schedule`.
