@@ -1,20 +1,37 @@
-{{- /* Renderiza selos únicos encontrados no line-up de um evento (para a lista principal). */ -}}
+{{- /* Renderiza selos únicos encontrados no line-up de um evento (para a lista principal). Para cada ranking, exibe apenas o ano mais recente encontrado no line-up. */ -}}
+{{- $rankings := (hugo.Data.rankings.listas) | default slice -}}
 {{- $artistas := hugo.Data.artistas | default dict -}}
-{{- $vistos := newScratch -}}
-{{- $selos := slice -}}
+{{- $chaves := slice -}}
 {{- range . -}}
   {{- range (split (lower .) " b2b ") -}}
-    {{- $chave := strings.TrimSpace . -}}
-    {{- with index $artistas $chave -}}
-      {{- range .selos -}}
-        {{- if not ($vistos.Get .texto) -}}
-          {{- $vistos.Set .texto true -}}
-          {{- $selos = $selos | append . -}}
+    {{- $chaves = $chaves | append (strings.TrimSpace .) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $r := $rankings -}}
+  {{- if eq $r.escopo "artista" -}}
+    {{- $achou := false -}}
+    {{- range $ed := $r.edicoes -}}
+      {{- if not $achou -}}
+        {{- range $c := $chaves -}}
+          {{- if and (not $achou) (ne (index $ed.entradas $c) nil) -}}
+            {{- $achou = true -}}
+            <a class="selo selo-{{ $r.tipo }}" href="{{ "rankings/" | relURL }}#{{ $r.id }}" title="{{ $r.nome }} {{ $ed.ano }} — ver lista oficial">{{ $r.rotulo }} {{ $ed.ano }}</a>
+          {{- end -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- range $selos -}}
-<span class="selo selo-{{ .tipo }}">{{ .texto }}</span>
+{{- $temInfo := false -}}
+{{- range $c := $chaves -}}
+  {{- if not $temInfo -}}
+    {{- with index $artistas $c -}}
+      {{- range .selos -}}
+        {{- if eq .texto "Internacional" -}}
+          {{- $temInfo = true -}}
+          <span class="selo selo-{{ .tipo }}">{{ .texto }}</span>
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}

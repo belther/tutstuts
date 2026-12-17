@@ -1,9 +1,28 @@
-{{- /* Renderiza selos de um artista individual (ex.: na lista de line-up da página do evento). */ -}}
+{{- /* Renderiza selos de um artista individual: rankings (apenas ano mais recente por lista) + fatos objetivos. */ -}}
+{{- $rankings := (hugo.Data.rankings.listas) | default slice -}}
 {{- $artistas := hugo.Data.artistas | default dict -}}
 {{- $vistos := newScratch -}}
 {{- $partes := split (lower .) " b2b " -}}
 {{- range $partes -}}
   {{- $chave := strings.TrimSpace . -}}
+  {{- range $r := $rankings -}}
+    {{- if eq $r.escopo "artista" -}}
+      {{- $achou := false -}}
+      {{- range $ed := $r.edicoes -}}
+        {{- if not $achou -}}
+          {{- $pos := index $ed.entradas $chave -}}
+          {{- if ne $pos nil -}}
+            {{- $achou = true -}}
+            {{- $idSelo := printf "%s-%d" $r.id $ed.ano -}}
+            {{- if not ($vistos.Get $idSelo) -}}
+              {{- $vistos.Set $idSelo true -}}
+              <a class="selo selo-{{ $r.tipo }}" href="{{ "rankings/" | relURL }}#{{ $r.id }}" title="{{ $r.nome }} {{ $ed.ano }}{{ if gt (int $pos) 0 }} (#{{ $pos }}){{ end }} — ver fonte oficial">{{ $r.rotulo }} {{ $ed.ano }}{{ if gt (int $pos) 0 }} · #{{ $pos }}{{ end }}</a>
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
   {{- with index $artistas $chave -}}
     {{- range .selos -}}
       {{- if not ($vistos.Get .texto) -}}

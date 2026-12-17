@@ -76,20 +76,41 @@ h2 { font-size: 1.45rem; margin: 2.25rem 0 0.85rem; font-variation-settings: "op
 /* Painel de busca e filtros */
 .painel-filtros {
   background: var(--superficie); border: 1px solid var(--linha); border-radius: 10px;
-  padding: 1rem 1.1rem; margin: 1.25rem 0 1.75rem; display: flex; flex-direction: column; gap: 0.85rem;
+  padding: 1rem 1.1rem; margin: 1.25rem 0 1.75rem; display: flex; flex-direction: column; gap: 0.9rem;
 }
-.busca-linha { display: flex; gap: 0.6rem; align-items: center; }
-.busca-input {
+.controles-topo {
+  display: grid; grid-template-columns: minmax(12rem, 1.3fr) minmax(10rem, 0.85fr) auto;
+  gap: 0.75rem; align-items: end;
+}
+.campo-controle { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.controle-rotulo {
+  font: 700 0.68rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--suave);
+}
+.controle-input {
   width: 100%; background: var(--fundo); color: var(--texto); border: 1px solid var(--linha);
-  border-radius: 7px; padding: 0.6rem 0.85rem; font: 400 0.95rem/1.3 var(--corpo);
+  border-radius: 7px; padding: 0.52rem 0.75rem; font: 400 0.9rem/1.3 var(--corpo);
+  color-scheme: dark;
 }
-.busca-input::placeholder { color: var(--suave); }
-.busca-input:focus { border-color: var(--destaque); outline: none; }
+.controle-input::placeholder { color: var(--suave); }
+.controle-input:focus { border-color: var(--destaque); outline: none; }
+.controle-select { cursor: pointer; }
+.datas-par { display: flex; align-items: center; gap: 0.4rem; flex-wrap: nowrap; }
+.controle-data { width: auto; min-width: 8.6rem; padding: 0.48rem 0.55rem; font: 500 0.8rem/1.3 var(--mono); }
+.datas-sep { font: 500 0.72rem/1 var(--mono); color: var(--suave); }
+.btn-datas {
+  appearance: none; background: rgba(255, 255, 255, 0.04); color: var(--suave);
+  border: 1px solid var(--linha); border-radius: 7px; padding: 0.52rem 0.7rem;
+  font: 600 0.74rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s ease;
+}
+.btn-datas:hover { color: var(--texto); border-color: var(--suave); background: var(--superficie-hover); }
+.btn-datas[aria-pressed="true"] { background: var(--roxo); color: #0d0d11; border-color: var(--roxo); }
 
-.filtro-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.filtro-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding-top: 0.15rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .filtro-rotulo {
   font: 700 0.7rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em;
-  color: var(--suave); margin-right: 0.25rem; min-width: 4.2rem;
+  color: var(--suave); margin-right: 0.25rem; min-width: 3.6rem;
 }
 .filtros { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 1.25rem; }
 .filtro {
@@ -100,8 +121,6 @@ h2 { font-size: 1.45rem; margin: 2.25rem 0 0.85rem; font-variation-settings: "op
 }
 .filtro:hover { color: var(--texto); border-color: var(--suave); background: var(--superficie-hover); }
 .filtro[aria-pressed="true"] { background: var(--destaque); color: #0d0d11; border-color: var(--destaque); font-weight: 700; }
-.filtro-periodo[aria-pressed="true"] { background: var(--roxo); color: #0d0d11; border-color: var(--roxo); }
-.filtro-cidade[aria-pressed="true"] { background: var(--ceu); color: #0d0d11; border-color: var(--ceu); }
 
 /* Lista por dia */
 .dia { margin-top: 1.75rem; }
@@ -161,11 +180,13 @@ h2 { font-size: 1.45rem; margin: 2.25rem 0 0.85rem; font-variation-settings: "op
 .selo {
   display: inline-block; font: 700 0.67rem/1 var(--mono); text-transform: uppercase;
   letter-spacing: 0.05em; border-radius: 4px; padding: 0.2rem 0.45rem; border: 1px solid currentColor;
-  vertical-align: middle;
+  vertical-align: middle; text-decoration: none;
 }
+a.selo:hover { filter: brightness(1.15); color: inherit; }
 .selo-ouro { color: var(--ouro); background: rgba(255, 209, 102, 0.12); }
 .selo-prata { color: var(--menta); background: rgba(110, 231, 183, 0.11); }
 .selo-info { color: var(--ceu); background: rgba(125, 211, 252, 0.11); }
+.selo-clube { margin-left: 0.35rem; }
 .lineup-lista .selo { margin-left: 0.4rem; }
 
 .status {
@@ -205,13 +226,35 @@ h2 { font-size: 1.45rem; margin: 2.25rem 0 0.85rem; font-variation-settings: "op
 .verificado { color: var(--suave); font-size: 0.88rem; border-top: 1px solid var(--linha); padding-top: 1rem; margin-top: 2rem; }
 
 .texto h2 { color: var(--destaque); }
+.rankings-lista { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+.ranking-card {
+  background: var(--superficie); border: 1px solid var(--linha); border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+.ranking-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.ranking-topo h2 { margin: 0; font-size: 1.3rem; color: var(--texto); }
+.ranking-desc { color: var(--suave); margin: 0.55rem 0 0.9rem; font-size: 0.94rem; }
+.ranking-edicoes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.ranking-edicoes li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; }
+.ranking-ano {
+  font: 700 0.76rem/1 var(--mono); color: var(--texto); background: var(--fundo);
+  border: 1px solid var(--linha); border-radius: 5px; padding: 0.25rem 0.5rem;
+}
 .em-breve { padding: 3.5rem 0; }
 .em-breve h1 { font-size: 3rem; color: var(--destaque); }
 
 .rodape { color: var(--suave); font-size: 0.84rem; border-top: 1px solid var(--linha); margin-top: 3.5rem; padding-top: 1.25rem; padding-bottom: 2.5rem; }
 
+@media (max-width: 48rem) {
+  .controles-topo { grid-template-columns: 1fr 1fr; }
+  .campo-periodo { grid-column: 1 / -1; }
+  .datas-par { flex-wrap: wrap; }
+}
+
 @media (max-width: 36rem) {
   .topo { padding-top: 1.15rem; }
+  .controles-topo { grid-template-columns: 1fr; }
+  .controle-data { flex: 1 1 8rem; }
   .evento { grid-template-columns: 3.6rem 1fr; gap: 0.65rem; padding: 0.8rem 0.85rem; }
   .nome { font-size: 1.1rem; }
   .fatos { grid-template-columns: 1fr; gap: 0.2rem; padding: 1rem; }

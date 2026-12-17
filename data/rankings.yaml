@@ -1,0 +1,221 @@
+# Rankings oficiais de DJs, produtores e clubes usados nos selos do Tuts Tuts.
+# Regra de exibição: mantemos janela de 3 anos (mais recente primeiro).
+# Para um mesmo ranking, mostramos apenas o ano mais recente em que o artista/clube entrou.
+# Todos os selos apontam para /rankings/ com o link oficial da lista para conferência.
+
+listas:
+  - id: djmag-top-100-djs
+    nome: "DJ Mag Top 100 DJs"
+    rotulo: "DJ Mag Top 100"
+    tipo: "ouro"
+    escopo: "artista"
+    descricao: "Votação pública anual da revista britânica DJ Mag com os 100 DJs mais votados do mundo."
+    edicoes:
+      - ano: 2026
+        url: "https://djmag.com/top100djs"
+        entradas:
+          "david guetta": 1
+          "martin garrix": 2
+          "anyma": 3
+          "alok": 4
+          "dimitri vegas & like mike": 5
+          "charlotte de witte": 6
+          "armin van buuren": 7
+          "timmy trumpet": 8
+          "fisher": 9
+          "vintage culture": 10
+          "calvin harris": 11
+          "don diablo": 12
+          "peggy gou": 13
+          "black coffee": 14
+          "afrojack": 15
+          "fred again..": 16
+          "lost frequencies": 17
+          "steve aoki": 18
+          "kshmr": 19
+          "w&w": 20
+          "reinier zonneveld": 21
+          "tiësto": 22
+          "carl cox": 23
+          "john summit": 24
+          "skrillex": 25
+          "indira paganotto": 26
+          "nicky romero": 27
+          "the martinez brothers": 28
+          "hardwell": 29
+          "illenium": 30
+          "keinemusik": 31
+          "alan walker": 32
+          "jamie jones": 33
+          "swedish house mafia": 34
+          "paul van dyk": 35
+          "korolova": 36
+          "michael bibi": 37
+          "dom dolla": 38
+          "oliver heldens": 39
+          "josh baker": 40
+          "solomun": 41
+          "mahmut orhan": 42
+          "claptone": 43
+          "joel corry": 44
+          "r3hab": 45
+          "mochakk": 46
+          "amelie lens": 47
+          "hugel": 48
+          "lilly palmer": 49
+          "gordo": 50
+          "james hype": 51
+          "maddix": 52
+          "marshmello": 53
+          "zedd": 54
+          "mau p": 55
+          "alesso": 56
+          "boris brejcha": 57
+          "bassjackers": 58
+          "chris stussy": 59
+          "dj snake": 60
+          "miss monique": 61
+          "eric prydz": 62
+          "atb": 63
+          "sara landry": 64
+          "kölsch": 65
+          "ben nicky": 66
+          "sub zero project": 67
+          "joseph capriati": 68
+          "liu": 69
+          "artbat": 70
+          "vini vici": 71
+          "wade": 72
+          "nora en pure": 73
+          "b jones": 74
+          "shimza": 75
+          "quintino": 76
+          "lucas & steve": 77
+          "giuseppe ottaviani": 78
+          "padre guilherme": 79
+          "sonny fodera": 80
+          "deborah de luca": 81
+          "nico moreno": 82
+          "ferry corsten": 83
+          "cloonee": 84
+          "mosimann": 85
+          "pawsa": 86
+          "above & beyond": 87
+          "marnik": 88
+          "the chainsmokers": 89
+          "plastik funk": 90
+          "deadmau5": 91
+          "mattn": 92
+          "nils van zandt": 93
+          "prospa": 94
+          "cuebrick": 96
+          "marlon hoffstadt": 97
+          "honey dijon": 98
+          "dubvision": 99
+          "ki/ki": 100
+      - ano: 2025
+        url: "https://djmag.com/top100djs"
+        entradas:
+          "david guetta": 1
+          "martin garrix": 2
+          "alok": 3
+          "dimitri vegas & like mike": 4
+          "armin van buuren": 5
+          "timmy trumpet": 6
+          "anyma": 7
+          "fisher": 8
+          "charlotte de witte": 9
+          "vintage culture": 10
+          "indira paganotto": 36
+          "michael bibi": 48
+          "hugel": 54
+          "solomun": 55
+          "lilly palmer": 57
+          "nico moreno": 67
+          "pawsa": 69
+          "artbat": 73
+          "miss monique": 75
+          "i hate models": 79
+          "chris stussy": 81
+          "fantasm": 93
+          "nils van zandt": 98
+          "marlon hoffstadt": 100
+      - ano: 2024
+        url: "https://djmag.com/top100djs"
+        entradas:
+          "martin garrix": 1
+          "alesso": 43
+          "indira paganotto": 49
+          "mochakk": 61
+          "dubdogz": 62
+          "cat dealers": 77
+
+  - id: 1001tracklists-top-101
+    nome: "1001Tracklists Top 101 Producers"
+    rotulo: "1001Tracklists Top 101"
+    tipo: "prata"
+    escopo: "artista"
+    descricao: "Ranking anual baseado em dados reais de suporte de DJs (faixas mais tocadas em sets ao vivo e rádios no mundo)."
+    edicoes:
+      - ano: 2026
+        url: "https://www.1001tracklists.com/cbc/2026/index.html"
+        entradas:
+          "david guetta": 1
+          "vintage culture": 4
+          "artbat": 8
+          "camelphat": 15
+          "adriatique": 50
+          "massano": 62
+      - ano: 2025
+        url: "https://www.1001tracklists.com/cbc/2025/index.html"
+        entradas:
+          "max styler": 1
+          "artbat": 2
+          "vintage culture": 16
+          "massano": 18
+          "camelphat": 24
+          "fisher": 41
+      - ano: 2024
+        url: "https://www.1001tracklists.com/cbc/2024/index.html"
+        entradas:
+          "john summit": 1
+
+  - id: 1001tracklists-future-of-dance
+    nome: "1001Tracklists Future of Dance"
+    rotulo: "Future of Dance"
+    tipo: "prata"
+    escopo: "artista"
+    descricao: "Seleção anual da 1001Tracklists com produtores em ascensão de maior destaque na cena eletrônica global."
+    edicoes:
+      - ano: 2025
+        url: "https://www.1001tracklists.com/future-of-dance/"
+        entradas:
+          "beltran": 0
+
+  - id: djmag-top-100-clubs
+    nome: "DJ Mag Top 100 Clubs"
+    rotulo: "DJ Mag Top 100 Clubs"
+    tipo: "ouro"
+    escopo: "clube"
+    descricao: "Votação anual da DJ Mag com os 100 melhores clubes de música eletrônica do mundo."
+    edicoes:
+      - ano: 2026
+        url: "https://djmag.com/top100clubs"
+        entradas:
+          "greenvalley": 2
+          "green valley": 2
+          "laroc club": 7
+          "surreal park": 10
+      - ano: 2025
+        url: "https://djmag.com/top100clubs"
+        entradas:
+          "greenvalley": 2
+          "green valley": 2
+          "laroc club": 8
+          "surreal park": 0
+      - ano: 2024
+        url: "https://djmag.com/top100clubs"
+        entradas:
+          "greenvalley": 2
+          "green valley": 2
+          "surreal park": 23

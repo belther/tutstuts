@@ -26,6 +26,9 @@
       {{- with site.GetPage "/temporada" }}
       <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Temporada</a>
       {{- end }}
+      {{- with site.GetPage "/rankings" }}
+      <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Rankings</a>
+      {{- end }}
       {{- with site.GetPage "/sobre" }}
       <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Sobre</a>
       {{- end }}

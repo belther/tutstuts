@@ -1,0 +1,17 @@
+{{- /* Renderiza selo de ranking para um clube/local (apenas o ano mais recente). */ -}}
+{{- $rankings := (hugo.Data.rankings.listas) | default slice -}}
+{{- $chave := strings.TrimSpace (lower .) -}}
+{{- range $r := $rankings -}}
+  {{- if eq $r.escopo "clube" -}}
+    {{- $achou := false -}}
+    {{- range $ed := $r.edicoes -}}
+      {{- if not $achou -}}
+        {{- $pos := index $ed.entradas $chave -}}
+        {{- if ne $pos nil -}}
+          {{- $achou = true -}}
+          <a class="selo selo-{{ $r.tipo }} selo-clube" href="{{ "rankings/" | relURL }}#{{ $r.id }}" title="{{ $r.nome }} {{ $ed.ano }}{{ if gt (int $pos) 0 }} (#{{ $pos }}){{ end }} — ver fonte oficial">{{ $r.rotulo }} {{ $ed.ano }}{{ if gt (int $pos) 0 }} · #{{ $pos }}{{ end }}</a>
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

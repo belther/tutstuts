@@ -18,7 +18,7 @@
     <dd>{{ time.Format "Monday, 2 de January de 2006" (time.AsTime $e.data) }}, das {{ $e.inicio }}{{ with $e.fim }} às {{ . }}{{ else }} em diante{{ end }}</dd>
 
     <dt>Onde</dt>
-    <dd>{{ $e.local }}{{ with $e.bairro }}, {{ . }}{{ end }}{{ with $e.endereco }}<br>{{ . }}{{ end }}<br>{{ with $e.cidade }}{{ . }}{{ else }}Florianópolis{{ end }}, SC</dd>
+    <dd>{{ $e.local }} {{ partial "selos-clube.html" $e.local }}{{ with $e.bairro }}, {{ . }}{{ end }}{{ with $e.endereco }}<br>{{ . }}{{ end }}<br>{{ with $e.cidade }}{{ . }}{{ else }}Florianópolis{{ end }}, SC</dd>
 
     {{- with $e.estilos }}
     <dt>Estilos</dt>

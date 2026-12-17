@@ -34,29 +34,34 @@
 <p class="resumo" data-total="{{ len $eventos }}">{{ len $eventos }} eventos confirmados no calendário.</p>
 
 <section class="painel-filtros" aria-label="Filtros da agenda">
-  <div class="busca-linha">
-    <input type="search" id="busca-agenda" class="busca-input" placeholder="Buscar DJ, festa, clube ou bairro…" aria-label="Buscar DJ, festa, clube ou bairro">
-  </div>
+  <div class="controles-topo">
+    <div class="campo-controle campo-busca">
+      <label class="controle-rotulo" for="busca-agenda">Buscar</label>
+      <input type="search" id="busca-agenda" class="controle-input" placeholder="DJ, festa, clube ou bairro…" aria-label="Buscar DJ, festa, clube ou bairro">
+    </div>
 
-  <div class="filtro-grupo" role="group" aria-label="Filtrar por período ou mês">
-    <span class="filtro-rotulo">Período</span>
-    <button type="button" class="filtro filtro-periodo" data-periodo="14d" aria-pressed="true">Próximos {{ site.Params.janelaDias }} dias</button>
-    <button type="button" class="filtro filtro-periodo" data-periodo="todos" aria-pressed="false">Calendário todo</button>
-    {{- range $m := $mesesUnicos }}
-    {{- $mt := time.AsTime (printf "%s-01" $m) }}
-    <button type="button" class="filtro filtro-periodo" data-periodo="{{ $m }}" aria-pressed="false">{{ time.Format "Jan 2006" $mt }}</button>
+    {{- if gt (len $cidadesUnicas) 1 }}
+    <div class="campo-controle campo-cidade">
+      <label class="controle-rotulo" for="filtro-cidade">Cidade</label>
+      <select id="filtro-cidade" class="controle-input controle-select">
+        <option value="todas">Todas as cidades</option>
+        {{- range $cidadesUnicas }}
+        <option value="{{ lower . }}">{{ . }}</option>
+        {{- end }}
+      </select>
+    </div>
     {{- end }}
-  </div>
 
-  {{- if gt (len $cidadesUnicas) 1 }}
-  <div class="filtro-grupo" role="group" aria-label="Filtrar por cidade">
-    <span class="filtro-rotulo">Cidade</span>
-    <button type="button" class="filtro filtro-cidade" data-cidade="todas" aria-pressed="true">Todas</button>
-    {{- range $cidadesUnicas }}
-    <button type="button" class="filtro filtro-cidade" data-cidade="{{ lower . }}" aria-pressed="false">{{ . }}</button>
-    {{- end }}
+    <div class="campo-controle campo-periodo">
+      <span class="controle-rotulo">Período</span>
+      <div class="datas-par">
+        <input type="date" id="data-inicio" class="controle-input controle-data" value="{{ $hoje }}" aria-label="Data inicial">
+        <span class="datas-sep" aria-hidden="true">até</span>
+        <input type="date" id="data-fim" class="controle-input controle-data" value="{{ $fim14 }}" aria-label="Data final">
+        <button type="button" id="btn-periodo-todos" class="btn-datas" title="Mostrar todos os eventos do calendário">Tudo</button>
+      </div>
+    </div>
   </div>
-  {{- end }}
 
   {{- if $estilosUnicos }}
   <div class="filtro-grupo" role="group" aria-label="Filtrar por estilo">
@@ -114,16 +119,27 @@
 
 <script>
 (function () {
+  var hoje = "{{ $hoje }}";
   var fim14 = "{{ $fim14 }}";
-  var estado = { periodo: "14d", cidade: "todas", estilo: "todos", busca: "" };
+  var estado = { dataInicio: hoje, dataFim: fim14, cidade: "todas", estilo: "todos", busca: "" };
   var itens = Array.prototype.slice.call(document.querySelectorAll('.evento'));
   var dias = Array.prototype.slice.call(document.querySelectorAll('.dia'));
   var resumo = document.querySelector('.resumo');
   var vazio = document.getElementById('vazio-filtro');
   var inputBusca = document.getElementById('busca-agenda');
+  var selectCidade = document.getElementById('filtro-cidade');
+  var inputInicio = document.getElementById('data-inicio');
+  var inputFim = document.getElementById('data-fim');
+  var btnTodos = document.getElementById('btn-periodo-todos');
 
   function normalizar(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function formatarDataBR(iso) {
+    if (!iso || iso.length < 10) return iso;
+    var p = iso.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
   }
 
   function atualizarBotoes(seletor, attr, valor) {
@@ -132,22 +148,29 @@
     });
   }
 
+  function atualizarBotaoTodos() {
+    if (!btnTodos) return;
+    var mostrandoTudo = !estado.dataInicio && !estado.dataFim;
+    btnTodos.textContent = mostrandoTudo ? '{{ site.Params.janelaDias }} dias' : 'Tudo';
+    btnTodos.setAttribute('aria-pressed', mostrandoTudo ? 'true' : 'false');
+  }
+
   function aplicar() {
     var visiveis = 0;
     var q = normalizar(estado.busca.trim());
     itens.forEach(function (li) {
       var d = li.getAttribute('data-data');
-      var m = li.getAttribute('data-mes');
       var c = li.getAttribute('data-cidade');
       var tags = (li.getAttribute('data-estilos') || '').split('|');
       var texto = normalizar(li.getAttribute('data-busca'));
 
-      var okPeriodo = estado.periodo === 'todos' || (estado.periodo === '14d' ? d <= fim14 : m === estado.periodo);
+      var okInicio = !estado.dataInicio || d >= estado.dataInicio;
+      var okFim = !estado.dataFim || d <= estado.dataFim;
       var okCidade = estado.cidade === 'todas' || c === estado.cidade;
       var okEstilo = estado.estilo === 'todos' || tags.indexOf(estado.estilo) !== -1;
       var okBusca = !q || texto.indexOf(q) !== -1;
 
-      var ok = okPeriodo && okCidade && okEstilo && okBusca;
+      var ok = okInicio && okFim && okCidade && okEstilo && okBusca;
       li.hidden = !ok;
       if (ok) visiveis++;
     });
@@ -159,27 +182,52 @@
     if (vazio) vazio.hidden = visiveis > 0;
     if (resumo) {
       var palavra = visiveis === 1 ? 'evento' : 'eventos';
-      var rotuloPeriodo = estado.periodo === '14d' ? 'nos próximos {{ site.Params.janelaDias }} dias'
-        : estado.periodo === 'todos' ? 'em todo o calendário'
-        : 'em ' + document.querySelector('.filtro-periodo[data-periodo="' + estado.periodo + '"]').textContent;
+      var rotuloPeriodo = (!estado.dataInicio && !estado.dataFim)
+        ? 'em todo o calendário'
+        : (estado.dataInicio === hoje && estado.dataFim === fim14)
+          ? 'nos próximos {{ site.Params.janelaDias }} dias'
+          : (estado.dataInicio && estado.dataFim)
+            ? 'entre ' + formatarDataBR(estado.dataInicio) + ' e ' + formatarDataBR(estado.dataFim)
+            : estado.dataInicio
+              ? 'a partir de ' + formatarDataBR(estado.dataInicio)
+              : 'até ' + formatarDataBR(estado.dataFim);
       resumo.textContent = visiveis + ' ' + palavra + ' ' + rotuloPeriodo + '.';
     }
+    atualizarBotaoTodos();
   }
 
-  document.querySelectorAll('.filtro-periodo').forEach(function (b) {
-    b.addEventListener('click', function () {
-      estado.periodo = b.getAttribute('data-periodo');
-      atualizarBotoes('.filtro-periodo', 'data-periodo', estado.periodo);
+  if (selectCidade) {
+    selectCidade.addEventListener('change', function () {
+      estado.cidade = selectCidade.value;
       aplicar();
     });
-  });
-  document.querySelectorAll('.filtro-cidade').forEach(function (b) {
-    b.addEventListener('click', function () {
-      estado.cidade = b.getAttribute('data-cidade');
-      atualizarBotoes('.filtro-cidade', 'data-cidade', estado.cidade);
+  }
+  if (inputInicio) {
+    inputInicio.addEventListener('change', function () {
+      estado.dataInicio = inputInicio.value;
       aplicar();
     });
-  });
+  }
+  if (inputFim) {
+    inputFim.addEventListener('change', function () {
+      estado.dataFim = inputFim.value;
+      aplicar();
+    });
+  }
+  if (btnTodos) {
+    btnTodos.addEventListener('click', function () {
+      if (!estado.dataInicio && !estado.dataFim) {
+        estado.dataInicio = hoje;
+        estado.dataFim = fim14;
+      } else {
+        estado.dataInicio = '';
+        estado.dataFim = '';
+      }
+      if (inputInicio) inputInicio.value = estado.dataInicio;
+      if (inputFim) inputFim.value = estado.dataFim;
+      aplicar();
+    });
+  }
   document.querySelectorAll('.filtro-estilo').forEach(function (b) {
     b.addEventListener('click', function () {
       estado.estilo = b.getAttribute('data-estilo');

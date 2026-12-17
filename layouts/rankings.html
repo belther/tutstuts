@@ -1,0 +1,34 @@
+{{ define "main" }}
+<article class="texto">
+  <h1>Rankings e selos</h1>
+  <p class="resumo">Todos os selos de ranking mostrados na agenda vêm de listas públicas e verificáveis. Mantemos uma janela dos últimos 3 anos e exibimos apenas a edição mais recente de cada prêmio em que o artista ou clube entrou.</p>
+
+  <div class="rankings-lista">
+    {{- range $r := hugo.Data.rankings.listas }}
+    <section class="ranking-card" id="{{ $r.id }}">
+      <div class="ranking-topo">
+        <h2>{{ $r.nome }}</h2>
+        <span class="selo selo-{{ $r.tipo }}">{{ $r.rotulo }}</span>
+      </div>
+      <p class="ranking-desc">{{ $r.descricao }}</p>
+      <ul class="ranking-edicoes">
+        {{- range $ed := $r.edicoes }}
+        <li>
+          <span class="ranking-ano">{{ $ed.ano }}</span>
+          <a href="{{ $ed.url }}" rel="noopener noreferrer" target="_blank">Conferir lista oficial ({{ $ed.ano }}) ↗</a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+
+  <section class="ranking-card" id="internacional">
+    <div class="ranking-topo">
+      <h2>Outros selos</h2>
+      <span class="selo selo-info">Internacional</span>
+    </div>
+    <p class="ranking-desc">Indica artista baseado fora do Brasil anunciado na programação oficial do evento.</p>
+  </section>
+</article>
+{{ end }}

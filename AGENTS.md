@@ -19,7 +19,7 @@ Shared instructions for any AI agent (Antigravity, Claude, Codex) working on **T
 
 ## 3. Data, Gathering & Build Verification
 - All events live in `data/eventos.yaml`. Required fields: `id`, `nome`, `data`, `inicio`, `local`, `lineup`, `fontes`, `verificado_em`, `status`. Optional: `fim`, `bairro`, `cidade`, `endereco`, `estilos`, `preco`, `ingressos`, `notas`.
-- DJ accolades live in `data/artistas.yaml` (keyed by lowercase artist name; `ouro` = DJ Mag Top 100, `prata` = House Mag Top 50 BR, `info` = Internacional).
+- DJ & club rankings live in `data/rankings.yaml` (3-year window, newest year first per ranking family, with official source URLs; rendered on `/rankings/` and deduplicated to the most recent year per award on events). Factual non-ranking artist tags (e.g., `Internacional`) live in `data/artistas.yaml`.
 - Run `python scripts/coletar.py` to pull recent Instagram Business Discovery posts (approved SC handles), VibeIndex new-venue triage, and Agenda Eletrônica cross-check links into `log/ultima-coleta.md`.
 - `content/eventos/_content.gotmpl` validates every entry and fails the build on missing fields, invalid dates/times, non-list `estilos`/`lineup`/`fontes`, non-`https://` links, or duplicate IDs.
 - Always run both `hugo -e development` and `hugo` to verify zero errors before committing.
@@ -34,9 +34,12 @@ Shared instructions for any AI agent (Antigravity, Claude, Codex) working on **T
   - **Iteration 3**: Meta Instagram Business Discovery API (60-day token, `@tutstuts.agenda` + Tuts Tuts FB Page), 40 verified events, DJ accolades (`data/artistas.yaml`), and `/temporada/` tab for Réveillon/Summer/Carnival.
   - **Iteration 4**: Repeatable gathering script (`scripts/coletar.py`), reader feedback template (`log/leitores.md`), and social launch post drafts (`log/posts-rascunho.md`).
   - **Iteration 5**: Editorial serif redesign (`Fraunces` + `Inter` + `JetBrains Mono`, color-coded genre pills, subtle radial glow & card hierarchy) and unified full-year filterable calendar (search + period/month + city + genre filters).
+  - **Iteration 6 (2026-12-17)**: Cleaner filter bar (City dropdown + `De`/`Até` Period calendar picker + Style pills), trimmed `/sobre/` page, 3-year verifiable DJ & club rankings (`data/rankings.yaml`, newest-year-only deduplication per award, `/rankings/` transparency page with official source links, discontinued `House Mag Top 50 BR` removed), Instagram single-post best practices saved to RNabo Vault, and first `1080×1350` launch flyer drafted.
 - **Content & social cadence**:
-  - **Website**: Text-only, no flyers, full-year confirmed calendar filterable by date/month, city, genre, and search; Brazil-ready framing starting with Florianópolis & SC.
-  - **Instagram (`@tutstuts.agenda`) & Facebook Page**: Visual/flyer-style editorial posts (generated original graphics, never stolen club flyers) — weekly agenda post every **Wednesday** + spotlight posts for major shows; data updates run **twice a week**.
-- **Next up**:
-  - Publish the approved city-agnostic launch post to `@tutstuts.agenda` & Tuts Tuts Facebook Page.
-  - Run the ~10-person reader check (`log/leitores.md`) and refine based on real feedback.
+  - **Website**: Text-only, no flyers, full-year confirmed calendar filterable by date range, city, genre, and search; Brazil-ready framing starting with Florianópolis & SC.
+  - **Instagram (`@tutstuts.agenda`) & Facebook Page**: Single-image, one-topic-per-post editorial flyers (`1080×1350` 4:5 PNG, original graphics matching the site's typography/palette — never stolen club flyers) rotated across days by city/period/theme; data updates run **twice a week**.
+- **Next up (Iteration 7)**:
+  - Publish Iteration 6 website updates to GitHub Pages (`git commit` + `git push`).
+  - Build a reusable single-image flyer generator script (`scripts/gerar_flyer.py`) for `1080×1350` posts (launch, city weekend agenda, period/festival spotlight, single-style post).
+  - Approve & publish Post 01 (launch) + first city agenda post on `@tutstuts.agenda` & Tuts Tuts Facebook Page.
+  - Run the ~10-person reader check (`log/leitores.md`) to validate proof points P2/P3.
