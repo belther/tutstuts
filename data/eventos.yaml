@@ -203,12 +203,17 @@
     - "techno"
   lineup:
     - "Charlotte de Witte"
+    - "Acid Asian"
+    - "Alex Stein"
+    - "Blazy"
+    - "Becker"
   preco: "a partir de R$ 130 (+ taxa)"
   fontes:
     - "https://greenvalleybr.com/"
     - "https://www.guicheweb.com.br/charlotte-de-witte-no-greenvalley-summer_57141"
+    - "https://www.instagram.com/reel/DhNwCWORbez/"
   ingressos: "https://www.guicheweb.com.br/charlotte-de-witte-no-greenvalley-summer_57141"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-21"
   status: confirmado
   notas: "Data extra de abertura do Greenvalley Summer."
 
@@ -246,11 +251,13 @@
     - "tech house"
   lineup:
     - "Dubdogz"
+    - "Etta"
   fontes:
     - "https://p12.ingresse.com"
     - "https://www.ingresse.com/dubdogz-p12-jurere/"
+    - "https://www.instagram.com/reel/DhMAN0hRGjH/"
   ingressos: "https://www.ingresse.com/dubdogz-p12-jurere/"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-21"
   status: confirmado
 
 - id: safari-beach-saraga-2026-12-27
@@ -326,11 +333,13 @@
     - "tech house"
   lineup:
     - "Etta"
+    - "Diego Druck"
   fontes:
     - "https://www.pensanoevento.com.br/eventos/113456/milk-12-years-etta-milk-jurere"
     - "https://www.ingresse.com/milk-12-years-etta-milk-jurere/"
+    - "https://www.instagram.com/p/DhDPEyEtNpu/"
   ingressos: "https://www.ingresse.com/milk-12-years-etta-milk-jurere/"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-21"
   status: confirmado
 
 - id: terraza-beltran-2026-12-27
@@ -346,11 +355,15 @@
     - "minimal"
   lineup:
     - "Beltran"
+    - "Aninha"
+    - "Laza"
+    - "Alaikke"
   preco: "a partir de R$ 100 (+ taxa)"
   fontes:
     - "https://www.blueticket.com.br/evento/41629"
+    - "https://www.instagram.com/p/DhKRYvlDmmu/"
   ingressos: "https://www.blueticket.com.br/evento/41629"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-21"
   status: confirmado
   notas: "18+."
 
@@ -433,10 +446,13 @@
     - "house"
   lineup:
     - "Doozie"
+    - "Fabpepe"
+    - "Diego Druck"
   fontes:
     - "https://www.ingresse.com/non-stop-doozie-milk-jurere/"
+    - "https://www.instagram.com/p/DhNiQfYh76m/"
   ingressos: "https://www.ingresse.com/non-stop-doozie-milk-jurere/"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-21"
   status: confirmado
 
 - id: dhun-tour-reveillon-2026-12-31
@@ -1183,4 +1199,166 @@
     - "https://www.ingresse.com/meet-day-albuquerque-p12-jurere-19-03/"
   ingressos: "https://www.ingresse.com/meet-day-albuquerque-p12-jurere-19-03/"
   verificado_em: "2026-12-17"
+  status: confirmado
+
+- id: conca-zodiac-capricornio-2026-12-26
+  nome: "Zodiac: Capricórnio"
+  data: "2026-12-26"
+  inicio: "23:59"
+  fim: "07:59"
+  local: "Conca Club"
+  bairro: "Centro"
+  cidade: "Florianópolis"
+  endereco: "Av. Rio Branco, 729"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes (ver na fonte)"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/114970/zodiac-capricornio"
+  ingressos: "https://www.pensanoevento.com.br/eventos/114970/zodiac-capricornio"
+  verificado_em: "2026-12-21"
+  status: confirmado
+
+- id: safari-beach-reveillon-2026-12-31
+  nome: "Safari Beach Réveillon 2027"
+  data: "2026-12-31"
+  inicio: "22:00"
+  local: "Recanto Xanahi"
+  cidade: "Governador Celso Ramos"
+  endereco: "Rua Gentil Moura de Carvalho, 2508, km 9"
+  estilos:
+    - "house"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://safaribeach.com.br/"
+    - "https://www.blueticket.com.br/evento/41058"
+    - "https://www.instagram.com/reel/DhBhvNkBTgP/"
+  ingressos: "https://www.blueticket.com.br/evento/41058"
+  verificado_em: "2026-12-21"
+  status: confirmado
+  notas: "18+. Open bar premium e open food à beira-mar; acesso por terra ou por mar."
+
+- id: conca-new-age-2027-01-01
+  nome: "New Age 2027"
+  data: "2027-01-01"
+  inicio: "23:59"
+  fim: "07:59"
+  local: "Conca Club"
+  bairro: "Centro"
+  cidade: "Florianópolis"
+  endereco: "Av. Rio Branco, 729"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes (ver na fonte)"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/115121/new-age-2027"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115121/new-age-2027"
+  verificado_em: "2026-12-21"
+  status: confirmado
+
+- id: conca-premier-2027-01-02
+  nome: "Premier"
+  data: "2027-01-02"
+  inicio: "23:59"
+  fim: "07:59"
+  local: "Conca Club"
+  bairro: "Centro"
+  cidade: "Florianópolis"
+  endereco: "Av. Rio Branco, 729"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes (ver na fonte)"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/115593/premier"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115593/premier"
+  verificado_em: "2026-12-21"
+  status: confirmado
+
+- id: conca-sunshine-2027-01-09
+  nome: "Sunshine"
+  data: "2027-01-09"
+  inicio: "23:59"
+  fim: "07:59"
+  local: "Conca Club"
+  bairro: "Centro"
+  cidade: "Florianópolis"
+  endereco: "Av. Rio Branco, 729"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes (ver na fonte)"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/115587/sunshine"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115587/sunshine"
+  verificado_em: "2026-12-21"
+  status: confirmado
+
+- id: p12-meet-day-mila-journee-2027-02-26
+  nome: "Meet Day: Mila Journée"
+  data: "2027-02-26"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "melodic"
+    - "house"
+  lineup:
+    - "Mila Journée"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-mila-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-mila-p12-jurere/"
+  verificado_em: "2026-12-21"
+  status: confirmado
+
+- id: p12-meet-day-tpe-agency-ubbah-teclas-2027-03-12
+  nome: "Meet Day: TPE Agency Showcase"
+  data: "2027-03-12"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "melodic"
+    - "progressive"
+  lineup:
+    - "Ubbah"
+    - "Teclas"
+    - "NAHS"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-ubbah-e-teclas-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-ubbah-e-teclas-p12-jurere/"
+  verificado_em: "2026-12-21"
+  status: confirmado
+
+- id: p12-meet-day-sharam-jey-2027-03-26
+  nome: "Meet Day: Sharam Jey"
+  data: "2027-03-26"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Sharam Jey"
+  fontes:
+    - "https://p12.ingresse.com"
+    - "https://www.ingresse.com/meet-day-sharam-jey-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-sharam-jey-p12-jurere/"
+  verificado_em: "2026-12-21"
   status: confirmado
