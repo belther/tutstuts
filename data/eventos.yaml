@@ -574,8 +574,8 @@
 - id: troop-reveillon-2026-12-31
   nome: "Réveillon TROOP 2027 (8th Edition)"
   data: "2026-12-31"
-  inicio: "23:00"
-  fim: "10:00"
+  inicio: "21:00"
+  fim: "08:00"
   local: "Fazenda Alca"
   bairro: "Campeche"
   cidade: "Florianópolis"
@@ -586,12 +586,13 @@
   lineup:
     - "Ney Faustini"
   fontes:
+    - "https://www.instagram.com/p/DhQvdlzoNod/"
     - "https://www.instagram.com/p/Dg-e30nIG68/"
     - "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
   ingressos: "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-22"
   status: confirmado
-  notas: "Open bar e open air."
+  notas: "11 horas de festa, open bar premium e open air."
 
 - id: p12-monolink-2027-01-02
   nome: "Monolink: P12 Jurerê 19 Years"
@@ -1362,3 +1363,130 @@
   ingressos: "https://www.ingresse.com/meet-day-sharam-jey-p12-jurere/"
   verificado_em: "2026-12-21"
   status: confirmado
+
+- id: budah-tech-gabe-2026-12-27
+  nome: "Budah Tech na Praia: Gabe"
+  data: "2026-12-27"
+  inicio: "13:00"
+  fim: "23:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "tech house"
+    - "house"
+  lineup:
+    - "Gabe"
+  fontes:
+    - "https://www.instagram.com/p/DhRKP8ymXE2/"
+    - "https://www.instagram.com/p/DhQXeRyR5Cj/"
+  ingressos: "https://linktr.ee/budahtechbio"
+  verificado_em: "2026-12-22"
+  status: confirmado
+  notas: "Última edição do ano na areia do Clássico da Mole. Ingressos via Pensa no Evento (link na bio)."
+
+- id: dna-art-car-camboriu-2026-12-30
+  nome: "DNA Art Car Camboriú: Vintage Culture"
+  data: "2026-12-30"
+  inicio: "21:00"
+  local: "Arena Open Camboriú"
+  bairro: "Rio Pequeno"
+  cidade: "Camboriú"
+  estilos:
+    - "house"
+    - "tech house"
+    - "melodic"
+  lineup:
+    - "Vintage Culture"
+  fontes:
+    - "https://www.guicheweb.com.br/dna-art-car-balneario-camboriu_52462"
+  ingressos: "https://www.guicheweb.com.br/dna-art-car-balneario-camboriu_52462"
+  verificado_em: "2026-12-22"
+  status: confirmado
+  notas: "Long set de Vintage Culture na programação Greenvalley Summer, com estruturas Art Car. Abertura Deep Dive às 19:00."
+
+- id: milk-spot-people-2027-01-05
+  nome: "Baccio Presents: Spot People Brasil na Milk"
+  data: "2027-01-05"
+  inicio: "23:00"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Spot People Brasil (ver lineup na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhOjq4zT0cT/"
+  verificado_em: "2026-12-22"
+  status: confirmado
+  notas: "Ingressos via Ingresse."
+
+- id: p12-meet-day-sebastien-leger-2027-01-23
+  nome: "Meet Day: Sébastien Léger"
+  data: "2027-01-23"
+  inicio: "12:00"
+  local: "P12"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, s/n"
+  estilos:
+    - "house"
+    - "progressive"
+    - "melodic"
+  lineup:
+    - "Sébastien Léger"
+    - "Juan Hansen"
+    - "Temple Gate"
+  fontes:
+    - "https://www.ingresse.com/meet-day-sebastien-leger-p12-jurere/"
+  ingressos: "https://www.ingresse.com/meet-day-sebastien-leger-p12-jurere/"
+  verificado_em: "2026-12-22"
+  status: confirmado
+
+- id: terraza-carnaval-ben-sterling-2027-02-06
+  nome: "Carnaval Terraza: Ben Sterling, Andhim e Eli Iwasa"
+  data: "2027-02-06"
+  inicio: "23:00"
+  local: "Terraza Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "house"
+    - "tech house"
+    - "techno"
+  lineup:
+    - "Ben Sterling"
+    - "Andhim"
+    - "Eli Iwasa"
+    - "Ricardo Lin"
+    - "Alaikke"
+  fontes:
+    - "https://www.instagram.com/p/DhRGPrTRJa_/"
+    - "https://www.blueticket.com.br/terraza"
+  ingressos: "https://www.blueticket.com.br/terraza"
+  verificado_em: "2026-12-22"
+  status: confirmado
+
+- id: milk-ownboss-2027-02-07
+  nome: "Öwnboss na Milk"
+  data: "2027-02-07"
+  inicio: "23:00"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Öwnboss"
+  fontes:
+    - "https://www.instagram.com/reel/DhQ-CGmhGd7/"
+  verificado_em: "2026-12-22"
+  status: confirmado
+  notas: "Ingressos via Ingresse."
