@@ -44,6 +44,7 @@ IG_HANDLES_ELETRONICA = [
     "floripabardodeca",
     "bcintrance",
     "suntribeprodutora",
+    "floripaintrance",
     "troopproject",
     "pista.clube",
     "poshcluboficial",

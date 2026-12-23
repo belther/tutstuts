@@ -36,6 +36,7 @@ Regras:
 | **Bar do Deca** | Florianópolis (Praia Mole) | `@floripabardodeca` | https://linktr.ee/bardodeca.floripa | Tribal house, house (beach bar / sunset) |
 | **BC in Trance** | Balneário Camboriú | `@bcintrance` | Outgo / Instagram | Psytrance |
 | **SunTribe Produtora** | Florianópolis (Campeche) | `@suntribeprodutora` | https://uticket.com.br/suntribeprodutora | Psytrance, progressive |
+| **Floripa In Trance** | Florianópolis | `@floripaintrance` | https://uticket.com.br/suntribeprodutora | Psytrance (Open Air / festas) |
 | **TROOP Project** | Florianópolis | `@troopproject` | Sympla / Shotgun / Instagram | House, techno, disco |
 | **Pista Clube** | Balneário Camboriú | `@pista.clube` | https://shotgun.live/en/venues/pista-clube | Minimal, house, techno (underground) |
 | **Posh Club** | Florianópolis (Jurerê) | `@poshcluboficial` | https://poshclub.com.br/links + Blueticket | House (sazonal / temporada) |
