@@ -32,6 +32,8 @@ Regras:
 | **Terraza Music Park** | Florianópolis (Jurerê) | `@terrazamusicpark` | https://terrazamusicpark.com.br + Blueticket | House, tech house, techno |
 | **Dhun Club** | São José (Barreiros) | `@dhunclub` | https://www.pensanoevento.com.br/locais/2261/dhun-club | Techno, tech house |
 | **Conca Club** | Florianópolis (Centro) | `@concaclub` | https://www.pensanoevento.com.br/locais/519/conca-club | Tribal house, eletrônica |
+| **E*Joy** | Florianópolis (Lagoa / Centro) | `@ejoybrasil` | https://www.blueticket.com.br/ejoy27 | Tribal house, circuit, house |
+| **Bar do Deca** | Florianópolis (Praia Mole) | `@floripabardodeca` | https://linktr.ee/bardodeca.floripa | Tribal house, house (beach bar / sunset) |
 | **BC in Trance** | Balneário Camboriú | `@bcintrance` | Outgo / Instagram | Psytrance |
 | **TROOP Project** | Florianópolis | `@troopproject` | Sympla / Shotgun / Instagram | House, techno, disco |
 | **Pista Clube** | Balneário Camboriú | `@pista.clube` | https://shotgun.live/en/venues/pista-clube | Minimal, house, techno (underground) |
@@ -41,6 +43,7 @@ Regras:
 | **Safari Beach** | Governador Celso Ramos | `@safaribeachbrazil` | https://safaribeach.com.br + Blueticket | Eletrônica, house |
 | **El Fortin Club** | Porto Belo | `@elfortinclub` | Instagram / Ingresse | Techno, tech house, house |
 | **Warung Beach Club** | Itajaí / Tour | `@warungbeachclub` | https://warungclub.com.br | House, techno (edições especiais / tour em SC) |
+| **ISLA Restaurante & Club** | Itajaí (Praia Brava) | `@islapraiabrava` | https://islapraiabrava.com.br/ | Progressive, melodic, house |
 
 ### Incluir apenas noites eletrônicas (programação mista — filtro automático no `coletar.py`)
 
@@ -58,6 +61,10 @@ Regras:
 | **Hike Praia Brava** | Itajaí (Praia Brava) | `@hikebrava` | https://linktr.ee/hikebrava | Beach bar; filtrar apenas sunsets/noites eletrônicas |
 | **TAJ Bar BC** | Balneário Camboriú | `@tajbc` | Instagram | Gastrobar; filtrar apenas noites/DJs de house/eletrônica |
 | **UNDR Floripa** | Florianópolis | `@undrfloripa` | https://linktr.ee/undrfloripa | Maioria pop/funk/karaokê; incluir só se houver noite eletrônica |
+| **Clássico da Mole** | Florianópolis (Praia Mole) | `@classicodamole` | Instagram | Bar/restaurante na areia; incluir noites/sunsets eletrônicos |
+| **The Search House** | Florianópolis (Barra da Lagoa) | `@thesearchhouse` | Instagram | Surf house/bar; filtrar apenas sunsets e noites eletrônicas |
+| **Vila dos Araçás** | Florianópolis (Lagoa) | `@viladosaracas` | Instagram | Espaço de eventos; filtrar casamentos e incluir festas eletrônicas |
+| **The Forest / Belvedere BC** | Camboriú / BC | `@belvederebc` | Instagram | Grandes shows mistos; filtrar apenas eletrônica |
 
 ### Outras praças (prontas para expansão futura)
 

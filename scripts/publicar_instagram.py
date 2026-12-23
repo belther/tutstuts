@@ -78,10 +78,15 @@ def upload_temp_photo(page_id: str, page_token: str, jpg_path: Path) -> str:
     return images[0]["source"]
 
 
-def publish_ig_photo(ig_id: str, user_token: str, image_url: str, caption: str) -> dict:
+def publish_ig_photo(ig_id: str, user_token: str, image_url: str, caption: str, is_story: bool = False) -> dict:
+    payload = {"image_url": image_url, "access_token": user_token}
+    if is_story:
+        payload["media_type"] = "STORIES"
+    else:
+        payload["caption"] = caption
     r = requests.post(
         f"{GRAPH}/{ig_id}/media",
-        data={"image_url": image_url, "caption": caption, "access_token": user_token},
+        data=payload,
         timeout=60,
     )
     r.raise_for_status()
@@ -118,23 +123,41 @@ def publish_ig_photo(ig_id: str, user_token: str, image_url: str, caption: str) 
     return info.json()
 
 
+def publish_fb_photo(page_id: str, page_token: str, jpg_path: Path, caption: str) -> dict:
+    with jpg_path.open("rb") as fh:
+        r = requests.post(
+            f"{GRAPH}/{page_id}/photos",
+            data={"caption": caption, "published": "true", "access_token": page_token},
+            files={"source": (jpg_path.name, fh, "image/jpeg")},
+            timeout=60,
+        )
+    r.raise_for_status()
+    return r.json()
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Publica imagem única no Instagram via Meta Graph API.")
+    parser = argparse.ArgumentParser(description="Publica imagem no Instagram (Feed/Story) e/ou Facebook Page via Meta Graph API.")
     parser.add_argument("--imagem", required=True, help="Caminho para PNG/JPG local.")
-    parser.add_argument("--legenda-arquivo", required=True, help="Arquivo UTF-8 com a legenda.")
+    parser.add_argument("--legenda-arquivo", help="Arquivo UTF-8 com a legenda (obrigatório para feed; opcional para --story).")
+    parser.add_argument("--canal", choices=["instagram", "facebook", "ambos"], default="instagram", help="Onde publicar (padrão: instagram).")
+    parser.add_argument("--story", action="store_true", help="Publica como Story no Instagram (1080x1920).")
     parser.add_argument("--confirmar", action="store_true", help="Obrigatório para realmente publicar.")
     args = parser.parse_args()
 
     img_path = Path(args.imagem)
-    cap_path = Path(args.legenda_arquivo)
     if not img_path.exists():
         raise SystemExit(f"Imagem não encontrada: {img_path}")
-    caption = cap_path.read_text(encoding="utf-8").strip()
+    if args.story and args.canal != "instagram":
+        raise SystemExit("--story só é suportado com --canal instagram.")
+    if not args.story and not args.legenda_arquivo:
+        raise SystemExit("--legenda-arquivo é obrigatório para posts de feed.")
+    caption = Path(args.legenda_arquivo).read_text(encoding="utf-8").strip() if args.legenda_arquivo else ""
 
     if not args.confirmar:
-        print("[DRY-RUN] Nada publicado. Passe --confirmar para publicar.")
+        print(f"[DRY-RUN] Nada publicado. Canal: {args.canal} | Story: {args.story}. Passe --confirmar para publicar.")
         print(f"Imagem: {img_path}")
-        print(f"Legenda ({len(caption)} chars):\n{caption}")
+        if caption:
+            print(f"Legenda ({len(caption)} chars):\n{caption}")
         return
 
     env = load_env(ENV_PATH)
@@ -142,16 +165,24 @@ def main() -> None:
     page_id = env["META_PAGE_ID"]
     ig_id = env["META_IG_ID"]
 
-    with tempfile.TemporaryDirectory(prefix="tutstuts-ig-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="tutstuts-meta-") as tmp:
         jpg = ensure_jpeg(img_path, Path(tmp) / f"{img_path.stem}.jpg")
         page_token = get_page_token(page_id, user_token)
-        image_url = upload_temp_photo(page_id, page_token, jpg)
-        result = publish_ig_photo(ig_id, user_token, image_url, caption)
 
-    print("PUBLICADO COM SUCESSO!")
-    print("ID:", result.get("id"))
-    print("Permalink:", result.get("permalink"))
-    print("Timestamp:", result.get("timestamp"))
+        if args.canal in ("instagram", "ambos"):
+            image_url = upload_temp_photo(page_id, page_token, jpg)
+            result = publish_ig_photo(ig_id, user_token, image_url, caption, is_story=args.story)
+            tipo = "IG STORY" if args.story else "INSTAGRAM"
+            print(f"PUBLICADO ({tipo}) COM SUCESSO!")
+            print("ID:", result.get("id"))
+            print("Permalink:", result.get("permalink"))
+            print("Timestamp:", result.get("timestamp"))
+
+        if args.canal in ("facebook", "ambos"):
+            fb_res = publish_fb_photo(page_id, page_token, jpg, caption)
+            print("PUBLICADO (FACEBOOK PAGE) COM SUCESSO!")
+            print("Photo ID:", fb_res.get("id"))
+            print("Post ID:", fb_res.get("post_id"))
 
 
 if __name__ == "__main__":

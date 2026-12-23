@@ -468,11 +468,11 @@
     - "tech house"
     - "house"
   lineup:
-    - "A confirmar na fonte"
+    - "Elekfantz"
   fontes:
     - "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"
   ingressos: "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-23"
   status: confirmado
 
 - id: p12-reveillon-spettacolo-2026-12-31
@@ -537,12 +537,15 @@
     - "house"
     - "melodic"
   lineup:
-    - "A confirmar na fonte"
+    - "Jean Claude Ades"
+    - "MBALLA"
+    - "South Birds"
+    - "Tiago Kuhnen"
   fontes:
     - "https://greenvalleybr.com/"
     - "https://www.guicheweb.com.br/reveillon-greenvalley-2027_56354"
   ingressos: "https://www.guicheweb.com.br/reveillon-greenvalley-2027_56354"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-23"
   status: confirmado
 
 - id: surreal-reveillon-2026-12-31
@@ -584,13 +587,18 @@
     - "house"
     - "techno"
   lineup:
+    - "Daniel Bell"
+    - "Aninha"
     - "Ney Faustini"
+    - "Caetano"
+    - "Eduard"
+    - "Edu & She"
   fontes:
     - "https://www.instagram.com/p/DhQvdlzoNod/"
     - "https://www.instagram.com/p/Dg-e30nIG68/"
     - "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
   ingressos: "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
-  verificado_em: "2026-12-22"
+  verificado_em: "2026-12-23"
   status: confirmado
   notas: "11 horas de festa, open bar premium e open air."
 
@@ -1468,3 +1476,277 @@
   verificado_em: "2026-12-22"
   status: confirmado
   notas: "Ingressos via Ingresse."
+
+- id: ejoy-pre-reveillon-2026-12-26
+  nome: "Pré-Réveillon EJOY 2027"
+  data: "2026-12-26"
+  inicio: "22:30"
+  local: "Vila dos Araçás"
+  bairro: "Lagoa da Conceição"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "Anne Louise"
+    - "Gra Ferreira"
+    - "Rey Riviera"
+    - "Valenga"
+  fontes:
+    - "https://www.instagram.com/p/DhJc4KORI01/"
+    - "https://www.blueticket.com.br/ejoy27"
+  ingressos: "https://www.blueticket.com.br/ejoy27"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Pista indoor e deck open air na Lagoa da Conceição."
+
+- id: ejoy-reveillon-2026-12-31
+  nome: "Réveillon EJOY 2027"
+  data: "2026-12-31"
+  inicio: "22:00"
+  local: "Lagoa Iate Clube (LIC)"
+  bairro: "Lagoa da Conceição"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://www.instagram.com/reel/DeQHbAHxyXK/"
+    - "https://www.blueticket.com.br/ejoy27"
+  ingressos: "https://www.blueticket.com.br/ejoy27"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Festa da virada às margens da Lagoa da Conceição."
+
+- id: bar-do-deca-decalovers-2026-12-26
+  nome: "Bar do Deca: Decalovers"
+  data: "2026-12-26"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhBXjdllIF8/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Maratona de fim de ano na Praia Mole."
+
+- id: bar-do-deca-diversity-2026-12-27
+  nome: "Bar do Deca: Diversity"
+  data: "2026-12-27"
+  inicio: "09:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhBtKhplJNZ/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Edição de domingo a partir das 09:00 na Praia Mole."
+
+- id: bar-do-deca-oasis-2026-12-28
+  nome: "Bar do Deca: Oasis"
+  data: "2026-12-28"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhDFTZYlLRJ/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+
+- id: bar-do-deca-paradise-2026-12-29
+  nome: "Bar do Deca: Paradise"
+  data: "2026-12-29"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhDb9xFFA7P/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+
+- id: bar-do-deca-countdown-2026-12-30
+  nome: "Bar do Deca: Countdown"
+  data: "2026-12-30"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhD3FfIlLx5/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+
+- id: bar-do-deca-epilogo-2026-12-31
+  nome: "Bar do Deca: Epílogo (Sunset 31/12)"
+  data: "2026-12-31"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhEiSLrlMCk/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Último pôr do sol do ano na Praia Mole."
+
+- id: bar-do-deca-ascend-2027-01-02
+  nome: "Bar do Deca: Ascend"
+  data: "2027-01-02"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhFrMz-lJe-/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+
+- id: bar-do-deca-performers-2027-01-03
+  nome: "Bar do Deca: Performers"
+  data: "2027-01-03"
+  inicio: "09:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhGBaWVFEkU/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+
+- id: bar-do-deca-station-2027-01-04
+  nome: "Bar do Deca: Deca Station"
+  data: "2027-01-04"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhGgHK0lNvh/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+
+- id: bar-do-deca-fresh-start-2027-01-05
+  nome: "Bar do Deca: Fresh Start"
+  data: "2027-01-05"
+  inicio: "12:00"
+  local: "Bar do Deca"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  estilos:
+    - "tribal"
+    - "house"
+  lineup:
+    - "DJs residentes e convidados (ver na fonte)"
+  fontes:
+    - "https://www.instagram.com/p/DhGskYuEQRp/"
+    - "https://linktr.ee/bardodeca.floripa"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Encerramento da maratona de Réveillon na Praia Mole."
+
+- id: isla-dnox-2026-12-25
+  nome: "Natal no Isla: D-NOX (4h Extended Set)"
+  data: "2026-12-25"
+  inicio: "22:00"
+  local: "ISLA Restaurante & Club"
+  bairro: "Praia Brava"
+  cidade: "Itajaí"
+  estilos:
+    - "progressive"
+    - "melodic"
+    - "house"
+  lineup:
+    - "D-NOX"
+  fontes:
+    - "https://www.instagram.com/p/DhQVUGYm0qg/"
+    - "https://islapraiabrava.com.br/"
+  ingressos: "https://islapraiabrava.com.br/"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Extended set de 4 horas na noite de Natal."
+
+- id: isla-reveillon-2026-12-31
+  nome: "Réveillon Isla 2027"
+  data: "2026-12-31"
+  inicio: "20:00"
+  local: "ISLA Restaurante & Club"
+  bairro: "Praia Brava"
+  cidade: "Itajaí"
+  estilos:
+    - "house"
+    - "progressive"
+  lineup:
+    - "Albuquerque"
+    - "Fabrício Peçanha"
+    - "Léo Castro"
+    - "Clyssia"
+    - "Marcelo Mariussi"
+    - "Rodrigo Reuter"
+  fontes:
+    - "https://www.instagram.com/reel/DhRQg1uIA_z/"
+    - "https://www.instagram.com/p/Dg8a9NDm3jl/"
+    - "https://islapraiabrava.com.br/"
+  ingressos: "https://islapraiabrava.com.br/"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "Open bar premium com café da manhã ao amanhecer na Praia Brava."

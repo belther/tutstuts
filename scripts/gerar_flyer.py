@@ -32,6 +32,12 @@ DIAS_SEM_PT = {
     0: "SEG", 1: "TER", 2: "QUA", 3: "QUI", 4: "SEX", 5: "SÁB", 6: "DOM",
 }
 
+REGIOES = {
+    "grande-floripa": ["Florianópolis", "São José", "Palhoça", "Biguaçu", "Governador Celso Ramos"],
+    "litoral-norte": ["Camboriú", "Balneário Camboriú", "Itajaí", "Porto Belo"],
+    "sc": [],
+}
+
 ESTILO_COR = {
     "techno": ("#f472b6", "rgba(244, 114, 182, 0.35)", "rgba(244, 114, 182, 0.10)"),
     "melodic": ("#c084fc", "rgba(192, 132, 252, 0.35)", "rgba(192, 132, 252, 0.10)"),
@@ -334,7 +340,300 @@ def build_agenda_html(
 </body></html>"""
 
 
-def render_html_to_png(html_content: str, out_png: Path) -> None:
+def build_capa_fb_html() -> str:
+    pills = [
+        ("HOUSE", *ESTILO_COR["house"]),
+        ("TECH HOUSE", *ESTILO_COR["tech house"]),
+        ("TECHNO", *ESTILO_COR["techno"]),
+        ("MELODIC", *ESTILO_COR["melodic"]),
+        ("PROGRESSIVE", *ESTILO_COR["progressive"]),
+        ("PSYTRANCE", *ESTILO_COR["psytrance"]),
+        ("TRIBAL", *ESTILO_COR["tribal"]),
+    ]
+    pills_html = "".join(
+        f'<span class="pill" style="color:{fg};border-color:{bd};background:{bg};">{lbl}</span>'
+        for lbl, fg, bd, bg in pills
+    )
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1640px; height: 624px; overflow: hidden;
+    background: #0d0d11; color: #f5f0e6;
+    font-family: "Inter", system-ui, sans-serif;
+  }}
+  .cover {{
+    position: relative; width: 1640px; height: 624px;
+    padding: 56px 210px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 26px;
+    background:
+      radial-gradient(680px 420px at 18% 12%, rgba(255, 106, 61, 0.24), transparent 62%),
+      radial-gradient(660px 420px at 84% 18%, rgba(192, 132, 252, 0.20), transparent 62%),
+      radial-gradient(640px 360px at 50% 98%, rgba(125, 211, 252, 0.12), transparent 65%),
+      #0d0d11;
+  }}
+  .cover::before {{
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 92%);
+    pointer-events: none;
+  }}
+  .eyebrow {{
+    position: relative;
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 16px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #c084fc;
+    background: rgba(192, 132, 252, 0.12); border: 1px solid rgba(192, 132, 252, 0.35);
+    padding: 9px 22px; border-radius: 999px;
+  }}
+  .brand {{
+    position: relative;
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 108px;
+    letter-spacing: -0.03em; line-height: 0.96; font-variation-settings: "opsz" 144;
+    color: #f5f0e6;
+  }}
+  .brand .slash {{
+    font-family: "JetBrains Mono", monospace; font-size: 74px; color: #ff6a3d;
+    margin-left: 14px; letter-spacing: -0.1em;
+  }}
+  .sub {{
+    position: relative;
+    font-size: 25px; font-weight: 400; color: #d6d0c4; letter-spacing: -0.01em;
+    max-width: 1180px; line-height: 1.35;
+  }}
+  .pills {{
+    position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin-top: 2px;
+  }}
+  .pill {{
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 14px;
+    letter-spacing: 0.08em; padding: 7px 15px; border-radius: 999px; border: 1px solid;
+  }}
+  .url-bar {{
+    position: relative; margin-top: 6px;
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 20px;
+    letter-spacing: 0.06em; color: #0d0d11; background: #ff6a3d;
+    padding: 12px 28px; border-radius: 999px;
+  }}
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="eyebrow">FLORIANÓPOLIS · BALNEÁRIO CAMBORIÚ · SC</div>
+    <div class="brand">Tuts Tuts<span class="slash">//</span></div>
+    <div class="sub">Agenda independente de música eletrônica — só fatos confirmados, sem algoritmo.</div>
+    <div class="pills">{pills_html}</div>
+    <div class="url-bar">tutstuts.com.br</div>
+  </div>
+</body>
+</html>"""
+
+
+def _short_event_label(ev: dict[str, Any]) -> str:
+    local = str(ev.get("local") or "").strip()
+    nome = str(ev.get("nome") or "").strip()
+    lineup = [str(x).strip() for x in (ev.get("lineup") or []) if "confirmar" not in str(x).lower() and "ver na fonte" not in str(x).lower() and "residentes" not in str(x).lower()]
+    if "Bar do Deca" in local:
+        return f"Bar do Deca ({ev.get('inicio', '')[:2]}h)"
+    if "EJOY" in nome:
+        head = f" ({lineup[0]})" if lineup else ""
+        return f"{'Pré-Réveillon EJOY' if 'Pré' in nome else 'Réveillon EJOY'}{head}"
+    if "TROOP" in nome:
+        head = f" ({lineup[0]})" if lineup else ""
+        return f"TROOP{head}"
+    if "Dhun Tour" in nome:
+        head = f" ({lineup[0]})" if lineup else ""
+        return f"Dhun Tour{head}"
+    if "Budah Tech" in nome:
+        head = f" ({lineup[0]})" if lineup else ""
+        return f"Budah Tech{head}"
+    if "Safari Beach" in nome:
+        head = f" ({lineup[0]})" if lineup else ""
+        return f"Safari Beach{head}"
+    if "DNA Art Car" in nome:
+        head = f" ({lineup[0]})" if lineup else ""
+        return f"DNA Art Car{head}"
+    short_local = local.replace(" Music Park", "").replace(" (Speedway Music Park)", "").replace(" Restaurante & Club", "").replace(" Club", "")
+    if lineup:
+        return f"{short_local} ({lineup[0]})"
+    return short_local or nome
+
+
+def build_story_destaque_html(tema: str, eventos_all: list[dict[str, Any]], de: str | None = None, ate: str | None = None) -> tuple[str, list[dict[str, Any]]]:
+    matched: list[dict[str, Any]] = []
+    if tema == "como-funciona":
+        cfg = {
+            "eyebrow": "TUTS TUTS · COMO FUNCIONA",
+            "titulo": "Sem algoritmo.<br>Só o rolê.",
+            "sub": "Agenda independente de música eletrônica em Florianópolis, Balneário Camboriú e região.",
+            "cards": [
+                ("01 · FATOS CONFIRMADOS", "Data, horário, local, lineup e estilo — direto das fontes oficiais, sem enrolação."),
+                ("02 · FILTROS NO CALENDÁRIO", "Filtra por cidade, escolhe o período (De/Até) ou vai direto no seu estilo eletrônico."),
+                ("03 · LINK DIRETO", "Cada evento leva direto para o organizador ou tiqueteira oficial."),
+            ],
+        }
+    elif tema == "floripa":
+        d_ini, d_fim = de or "2026-12-26", ate or "2026-12-31"
+        matched = filter_events(eventos_all, REGIOES["grande-floripa"], d_ini, d_fim, None)
+        by_day: dict[str, list[str]] = {}
+        for ev in matched:
+            k = fmt_data_curta(ev["data"])
+            by_day.setdefault(k, []).append(_short_event_label(ev))
+        cards = [(k, " · ".join(v)) for k, v in by_day.items()]
+        cfg = {
+            "eyebrow": f"GRANDE FLORIPA · {fmt_periodo(d_ini, d_fim)}",
+            "titulo": "Agenda da Semana<br>em Floripa & Região",
+            "sub": f"{len(matched)} festas eletrônicas confirmadas na Ilha, São José e Governador Celso Ramos.",
+            "cards": cards,
+        }
+    elif tema == "camboriu":
+        d_ini, d_fim = de or "2026-12-26", ate or "2026-12-31"
+        matched = filter_events(eventos_all, REGIOES["litoral-norte"], d_ini, d_fim, None)
+        by_day = {}
+        for ev in matched:
+            k = fmt_data_curta(ev["data"])
+            by_day.setdefault(k, []).append(_short_event_label(ev))
+        cards = [(k, " · ".join(v)) for k, v in by_day.items()]
+        cfg = {
+            "eyebrow": f"LITORAL NORTE SC · {fmt_periodo(d_ini, d_fim)}",
+            "titulo": "Camboriú, BC<br>& Praia Brava",
+            "sub": f"{len(matched)} eventos eletrônicos confirmados em Camboriú, BC e Itajaí.",
+            "cards": cards,
+        }
+    else:  # reveillon
+        d_ini, d_fim = de or "2026-12-31", ate or "2026-12-31"
+        matched = filter_events(eventos_all, None, d_ini, d_fim, None)
+        by_city: dict[str, list[str]] = {}
+        for ev in matched:
+            cid = str(ev.get("cidade") or "Florianópolis").upper()
+            by_city.setdefault(cid, []).append(_short_event_label(ev))
+        cards = [(k, " · ".join(v)) for k, v in by_city.items()]
+        cfg = {
+            "eyebrow": "VIRADA 2026 → 2027 · SC",
+            "titulo": "Onde passar<br>o 31/12 em SC",
+            "sub": f"{len(matched)} festas eletrônicas confirmadas no dia 31/12 em Santa Catarina.",
+            "cards": cards,
+        }
+    compact = len(cfg["cards"]) >= 5
+    card_pad = "20px 28px" if compact else "28px 34px"
+    card_gap = "14px" if compact else "22px"
+    txt_size = "23px" if compact else "26px"
+    cards_html = "".join(
+        f'<div class="scard"><div class="stag">{html.escape(k)}</div><div class="stxt">{html.escape(v)}</div></div>'
+        for k, v in cfg["cards"]
+    )
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0d0d11; color: #f5f0e6;
+    font-family: "Inter", system-ui, sans-serif;
+  }}
+  .story {{
+    position: relative; width: 1080px; height: 1920px;
+    padding: 215px 80px 235px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background:
+      radial-gradient(760px 560px at 14% 8%, rgba(255, 106, 61, 0.24), transparent 62%),
+      radial-gradient(680px 560px at 90% 22%, rgba(192, 132, 252, 0.20), transparent 60%),
+      radial-gradient(660px 480px at 50% 92%, rgba(125, 211, 252, 0.12), transparent 65%),
+      #0d0d11;
+  }}
+  .story::before {{
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at 50% 48%, black 38%, transparent 92%);
+    pointer-events: none;
+  }}
+  .top {{ position: relative; display: flex; flex-direction: column; gap: 20px; }}
+  .brand-row {{ display: flex; align-items: center; justify-content: space-between; }}
+  .brand {{
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 44px;
+    letter-spacing: -0.025em; line-height: 1; font-variation-settings: "opsz" 72;
+  }}
+  .brand .slash {{
+    font-family: "JetBrains Mono", monospace; font-size: 30px; color: #ff6a3d;
+    margin-left: 8px; letter-spacing: -0.1em;
+  }}
+  .eyebrow {{
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 17px;
+    letter-spacing: 0.11em; text-transform: uppercase; color: #c084fc;
+    background: rgba(192, 132, 252, 0.12); border: 1px solid rgba(192, 132, 252, 0.35);
+    padding: 10px 18px; border-radius: 999px; align-self: flex-start;
+  }}
+  h1 {{
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 76px;
+    line-height: 1.02; letter-spacing: -0.03em; font-variation-settings: "opsz" 144;
+    color: #f5f0e6;
+  }}
+  .sub {{ font-size: 26px; line-height: 1.35; color: #c8c2b6; max-width: 890px; }}
+  .cards {{ position: relative; display: flex; flex-direction: column; gap: {card_gap}; }}
+  .scard {{
+    background: rgba(24, 24, 34, 0.86); border: 1px solid #2e2e3d;
+    border-radius: 20px; padding: {card_pad};
+    display: flex; flex-direction: column; gap: 7px;
+  }}
+  .stag {{
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 17px;
+    letter-spacing: 0.1em; color: #ff6a3d;
+  }}
+  .stxt {{ font-size: {txt_size}; line-height: 1.32; color: #f5f0e6; font-weight: 500; }}
+  .foot {{
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    padding-top: 24px; border-top: 1px solid #2b2b38;
+  }}
+  .foot-url {{
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 25px;
+    color: #7dd3fc; letter-spacing: 0.03em;
+  }}
+  .foot-cta {{
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 19px;
+    letter-spacing: 0.08em; color: #0d0d11; background: #ff6a3d;
+    padding: 15px 26px; border-radius: 999px;
+  }}
+</style>
+</head>
+<body>
+  <div class="story">
+    <div class="top">
+      <div class="brand-row">
+        <div class="brand">Tuts Tuts<span class="slash">//</span></div>
+      </div>
+      <div class="eyebrow">{cfg['eyebrow']}</div>
+      <h1>{cfg['titulo']}</h1>
+      <div class="sub">{cfg['sub']}</div>
+    </div>
+    <div class="cards">{cards_html}</div>
+    <div class="foot">
+      <div class="foot-url">tutstuts.com.br</div>
+      <div class="foot-cta">LINK NA BIO ↗</div>
+    </div>
+  </div>
+</body>
+</html>""", matched
+
+
+def render_html_to_png(html_content: str, out_png: Path, width: int = 1080, height: int = 1350) -> None:
     browser = find_browser()
     out_png.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="tutstuts-flyer-") as tmp:
@@ -350,7 +649,7 @@ def render_html_to_png(html_content: str, out_png: Path) -> None:
             f"--user-data-dir={prof_dir}",
             "--disable-gpu",
             "--hide-scrollbars",
-            "--window-size=1080,1350",
+            f"--window-size={width},{height}",
             "--force-device-scale-factor=1",
             "--virtual-time-budget=5000",
             f"--screenshot={out_png.resolve()}",
@@ -393,8 +692,10 @@ def filter_events(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Gerador de flyers 1080x1350 do Tuts Tuts.")
-    parser.add_argument("--modo", choices=["lancamento", "agenda"], required=True)
-    parser.add_argument("--cidade", help="Uma ou mais cidades separadas por vírgula.")
+    parser.add_argument("--modo", choices=["lancamento", "agenda", "capa-fb", "story-destaque"], required=True)
+    parser.add_argument("--tema", choices=["como-funciona", "floripa", "camboriu", "reveillon"], help="Tema para --modo story-destaque.")
+    parser.add_argument("--regiao", choices=list(REGIOES.keys()), help="Região canônica (grande-floripa, litoral-norte, sc).")
+    parser.add_argument("--cidade", help="Uma ou mais cidades separadas por vírgula (ignorado se --regiao for passado).")
     parser.add_argument("--de", help="Data inicial YYYY-MM-DD.")
     parser.add_argument("--ate", help="Data final YYYY-MM-DD.")
     parser.add_argument("--estilo", help="Filtrar por estilo (ex.: techno, house).")
@@ -411,10 +712,28 @@ def main() -> None:
         render_html_to_png(html_doc, out_png)
         print(f"OK: {out_png} (1080x1350, lancamento)")
         return
+    if args.modo == "capa-fb":
+        html_doc = build_capa_fb_html()
+        render_html_to_png(html_doc, out_png, width=1640, height=624)
+        print(f"OK: {out_png} (1640x624, capa-fb)")
+        return
+    if args.modo == "story-destaque":
+        if not args.tema:
+            raise SystemExit("Informe --tema para --modo story-destaque.")
+        eventos_all = load_yaml(EVENTOS_PATH) or []
+        html_doc, matched_story = build_story_destaque_html(args.tema, eventos_all, args.de, args.ate)
+        render_html_to_png(html_doc, out_png, width=1080, height=1920)
+        print(f"OK: {out_png} (1080x1920, story-destaque:{args.tema}, {len(matched_story)} eventos de eventos.yaml)")
+        for ev in matched_story:
+            print(f"  [MANIFESTO] {ev.get('data')} {ev.get('inicio')} | {ev.get('cidade')} | {ev.get('local')} — {ev.get('nome')}")
+        return
 
     eventos_all = load_yaml(EVENTOS_PATH) or []
     rankings = (load_yaml(RANKINGS_PATH) or {}).get("listas", [])
-    cidades = [c.strip() for c in args.cidade.split(",")] if args.cidade else None
+    if args.regiao:
+        cidades = REGIOES[args.regiao] or None
+    else:
+        cidades = [c.strip() for c in args.cidade.split(",")] if args.cidade else None
     matched = filter_events(eventos_all, cidades, args.de, args.ate, args.estilo)
     if not matched:
         raise SystemExit("Nenhum evento encontrado para os filtros informados.")

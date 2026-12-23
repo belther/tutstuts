@@ -4,10 +4,10 @@ Shared instructions for any AI agent (Antigravity, Claude, Codex) working on **T
 
 ## 1. What this project is
 - **Tuts Tuts** is a Portuguese-only, text-only (no images, no flyers) static electronic music agenda for **Florianópolis and region** (Greater Florianópolis + Camboriú / Balneário Camboriú coast).
-- **Stack**: Hugo static site generator + single YAML data file (`data/eventos.yaml`) + GitHub Pages (`https://belther.github.io/tutstuts/`) with a daily 06:00 BRT rebuild via `.github/workflows/hugo.yml`.
+- **Stack**: Hugo static site generator + single YAML data file (`data/eventos.yaml`) + **Cloudflare Workers Static Assets** (`https://tutstuts.com.br/`, `cloudflare.config.ts` + `package.json`, deployed via `cf deploy ./public`), with a daily 06:00 BRT rebuild via `.github/workflows/hugo.yml`.
 - **Preview vs. Production**:
-  - `hugo.toml` now has `emBreve = false` (site is **LIVE** at `https://belther.github.io/tutstuts/` as of 2026-12-15).
-  - `hugo server -D` previews locally at `http://localhost:1313/tutstuts/`.
+  - `hugo.toml` has `emBreve = false` and `baseURL = "https://tutstuts.com.br/"` (site is **LIVE** at `https://tutstuts.com.br/` and `https://www.tutstuts.com.br/`; `https://belther.github.io/tutstuts/` remains live in parallel during transition).
+  - `hugo server -D` previews locally at `http://localhost:1313/`.
 
 ## 2. Hard Rules & Guardrails
 - **Facts only, in Tuts Tuts's own words**: never copy promotional descriptions from sources. Never add images or flyers to the site.
@@ -20,7 +20,11 @@ Shared instructions for any AI agent (Antigravity, Claude, Codex) working on **T
 ## 3. Data, Gathering & Build Verification
 - All events live in `data/eventos.yaml`. Required fields: `id`, `nome`, `data`, `inicio`, `local`, `lineup`, `fontes`, `verificado_em`, `status`. Optional: `fim`, `bairro`, `cidade`, `endereco`, `estilos`, `preco`, `ingressos`, `notas`.
 - DJ & club rankings live in `data/rankings.yaml` (3-year window, newest year first per ranking family, with official source URLs; rendered on `/rankings/` and deduplicated to the most recent year per award on events). Factual non-ranking artist tags (e.g., `Internacional`) live in `data/artistas.yaml`.
-- Run `python scripts/coletar.py` to pull recent Instagram Business Discovery posts (approved SC handles), VibeIndex new-venue triage, and Agenda Eletrônica cross-check links into `log/ultima-coleta.md`.
+- Run `python scripts/coletar.py` to pull the **last 10 posts** of every approved SC Instagram handle (`fontes.md`), VibeIndex new-venue triage, and Agenda Eletrônica cross-check links into `log/ultima-coleta.md`.
+- **Zero-Miss Gathering & Flyer Protocol (mandatory before any flyer/Story/deploy)**:
+  1. **Check every `[NOVO — REVISAR]` post**: `coletar.py` cross-checks the last 10 posts of every approved profile against `data/eventos.yaml` (`fontes`) and `log/posts-revisados.txt`. Every `[NOVO — REVISAR]` post must be either added/updated in `data/eventos.yaml` (with its IG permalink in `fontes`) or explicitly logged in `log/posts-revisados.txt` if it is non-event content (giveaway, TBT, transfer, etc.). Never skip a post silently.
+  2. **Regional grouping (never drop neighboring cities)**: Any "Floripa" flyer or Story MUST use the `grande-floripa` region (`Florianópolis`, `São José`, `Palhoça`, `Biguaçu`, `Governador Celso Ramos` — so venues like **Dhun Club** in São José and **Safari Beach** in GCR are never omitted). Any "BC / Camboriú" flyer or Story MUST use `litoral-norte` (`Camboriú`, `Balneário Camboriú`, `Itajaí`, `Porto Belo` — including **ISLA** and **Warung**).
+  3. **Zero hand-typed flyers or Stories**: All event flyers and Stories MUST be generated dynamically from `data/eventos.yaml` via `scripts/gerar_flyer.py` (never hardcode event text), and the script's printed event manifest must be verified before publishing.
 - `content/eventos/_content.gotmpl` validates every entry and fails the build on missing fields, invalid dates/times, non-list `estilos`/`lineup`/`fontes`, non-`https://` links, or duplicate IDs.
 - Always run both `hugo -e development` and `hugo` to verify zero errors before committing.
 

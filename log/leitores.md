@@ -6,7 +6,7 @@ Objetivo: ouvir cerca de **10 pessoas da cena eletrônica de Florianópolis e re
 
 Regras:
 - **Sem nomes reais** neste arquivo: registre apenas como `Pessoa 1`, `Pessoa 2`, etc.
-- Envie o link **https://belther.github.io/tutstuts/** junto com as 5 perguntas curtas abaixo.
+- Envie o link **https://tutstuts.com.br/** junto com as 5 perguntas curtas abaixo.
 
 ---
 

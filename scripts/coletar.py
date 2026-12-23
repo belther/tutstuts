@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = ROOT / ".env"
 OUT_PATH = ROOT / "log" / "ultima-coleta.md"
+EVENTOS_PATH = ROOT / "data" / "eventos.yaml"
+REVISADOS_PATH = ROOT / "log" / "posts-revisados.txt"
 RANKINGS_PATH = ROOT / "data" / "rankings.yaml"
 ARTISTAS_PATH = ROOT / "data" / "artistas.yaml"
 
@@ -38,6 +40,8 @@ IG_HANDLES_ELETRONICA = [
     "terrazamusicpark",
     "dhunclub",
     "concaclub",
+    "ejoybrasil",
+    "floripabardodeca",
     "bcintrance",
     "troopproject",
     "pista.clube",
@@ -47,6 +51,7 @@ IG_HANDLES_ELETRONICA = [
     "safaribeachbrazil",
     "elfortinclub",
     "warungbeachclub",
+    "islapraiabrava",
 ]
 
 # Nível B — Programação mista (monitorar e filtrar automaticamente apenas noites eletrônicas)
@@ -63,6 +68,10 @@ IG_HANDLES_MISTOS = [
     "hikebrava",
     "tajbc",
     "undrfloripa",
+    "classicodamole",
+    "thesearchhouse",
+    "viladosaracas",
+    "belvederebc",
 ]
 
 KNOWN_VENUES = {
@@ -205,7 +214,22 @@ def check_meta_token(token):
         return False, None, f"erro ({type(e).__name__})"
 
 
-def fetch_instagram(token, ig_id, handles, days_back, filter_mixed=False, known_djs=None, limit=6):
+def load_tracked_urls():
+    """Carrega URLs já referenciadas em data/eventos.yaml e log/posts-revisados.txt."""
+    in_yaml = set()
+    if EVENTOS_PATH.exists():
+        for m in re.findall(r"https://[^\s\"']+", EVENTOS_PATH.read_text(encoding="utf-8")):
+            in_yaml.add(m.rstrip("/"))
+    reviewed = set()
+    if REVISADOS_PATH.exists():
+        for line in REVISADOS_PATH.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s and not s.startswith("#"):
+                reviewed.add(s.split()[0].rstrip("/"))
+    return in_yaml, reviewed
+
+
+def fetch_instagram(token, ig_id, handles, days_back, filter_mixed=False, known_djs=None, limit=10):
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days_back)
     results = []
     known_djs = known_djs or []
@@ -319,9 +343,20 @@ def main():
         md.append("")
 
         if valid:
-            # 1A. Foco eletrônico
-            ig_elec = fetch_instagram(token, ig_id, IG_HANDLES_ELETRONICA, args.dias, filter_mixed=False)
+            in_yaml_urls, reviewed_urls = load_tracked_urls()
+
+            def post_status_tag(permalink):
+                norm_u = (permalink or "").rstrip("/")
+                if norm_u in in_yaml_urls:
+                    return "[EM eventos.yaml]"
+                if norm_u in reviewed_urls:
+                    return "[REVISADO]"
+                return "**[NOVO — REVISAR]**"
+
+            # 1A. Foco eletrônico (sempre últimos 10 posts)
+            ig_elec = fetch_instagram(token, ig_id, IG_HANDLES_ELETRONICA, args.dias, filter_mixed=False, limit=10)
             total_elec = 0
+            total_new = 0
             for handle, posts, _, err in ig_elec:
                 if err:
                     md.append(f"### @{handle} (erro: {err})")
@@ -329,12 +364,15 @@ def main():
                     total_elec += len(posts)
                     md.append(f"### @{handle} ({len(posts)} posts nos últimos {args.dias} dias)")
                     for p in posts:
-                        md.append(f"- `{p['date']}` · {p['permalink']} — {p['caption']}")
+                        tag = post_status_tag(p["permalink"])
+                        if "NOVO" in tag:
+                            total_new += 1
+                        md.append(f"- {tag} `{p['date']}` · {p['permalink']} — {p['caption']}")
 
-            # 1B. Casas mistas (com filtro eletrônico automático)
+            # 1B. Casas mistas (com filtro eletrônico automático, últimos 10 posts)
             md.append("")
             md.append("## 2. Instagram — Casas mistas monitoradas (filtro eletrônico automático)")
-            ig_mixed = fetch_instagram(token, ig_id, IG_HANDLES_MISTOS, args.dias, filter_mixed=True, known_djs=known_djs, limit=8)
+            ig_mixed = fetch_instagram(token, ig_id, IG_HANDLES_MISTOS, args.dias, filter_mixed=True, known_djs=known_djs, limit=10)
             total_mixed_kept = 0
             total_mixed_skipped = 0
             for handle, kept, skipped, err in ig_mixed:
@@ -345,9 +383,12 @@ def main():
                     total_mixed_skipped += len(skipped)
                     md.append(f"### @{handle} ({len(kept)} eletrônicos · {len(skipped)} não-eletrônicos filtrados)")
                     for p in kept:
+                        tag = post_status_tag(p["permalink"])
+                        if "NOVO" in tag:
+                            total_new += 1
                         tags = ", ".join(p["matches"])
                         warn = f" · aviso: {', '.join(p['neg_hits'])}" if p["neg_hits"] else ""
-                        md.append(f"- `{p['date']}` `[match: {tags}{warn}]` · {p['permalink']} — {p['caption']}")
+                        md.append(f"- {tag} `{p['date']}` `[match: {tags}{warn}]` · {p['permalink']} — {p['caption']}")
                     if args.todos_mistos and skipped:
                         for p in skipped:
                             reason = f" ({', '.join(p['neg_hits'])})" if p["neg_hits"] else " (sem sinal eletrônico)"
@@ -355,8 +396,8 @@ def main():
 
             print(
                 f"[IG] {len(ig_elec)} eletrônicos ({total_elec} posts) + "
-                f"{len(ig_mixed)} mistos ({total_mixed_kept} eletrônicos mantidos, {total_mixed_skipped} filtrados) "
-                f"(token {status})"
+                f"{len(ig_mixed)} mistos ({total_mixed_kept} eletrônicos mantidos, {total_mixed_skipped} filtrados) | "
+                f"NOVOS para revisar: {total_new} (token {status})"
             )
     else:
         md.append("- `META_ACCESS_TOKEN` ou `META_IG_ID` não configurado em `.env`.")
