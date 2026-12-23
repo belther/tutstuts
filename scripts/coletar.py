@@ -43,6 +43,7 @@ IG_HANDLES_ELETRONICA = [
     "ejoybrasil",
     "floripabardodeca",
     "bcintrance",
+    "suntribeprodutora",
     "troopproject",
     "pista.clube",
     "poshcluboficial",

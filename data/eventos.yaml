@@ -1750,3 +1750,27 @@
   verificado_em: "2026-12-23"
   status: confirmado
   notas: "Open bar premium com café da manhã ao amanhecer na Praia Brava."
+
+- id: suntribe-day-party-2026-12-27
+  nome: "SunTribe Day Party (2ª Edição)"
+  data: "2026-12-27"
+  inicio: "08:00"
+  fim: "00:00"
+  local: "Alcateia Park"
+  bairro: "Campeche"
+  cidade: "Florianópolis"
+  estilos:
+    - "psytrance"
+    - "progressive"
+  lineup:
+    - "Zanon"
+    - "Besourosuco"
+    - "Caiado"
+  fontes:
+    - "https://www.instagram.com/p/DhGrDH0o7ze/"
+    - "https://www.instagram.com/p/DhQUxnvIm-G/"
+    - "https://uticket.com.br/suntribeprodutora"
+  ingressos: "https://uticket.com.br/suntribeprodutora"
+  verificado_em: "2026-12-23"
+  status: confirmado
+  notas: "16 horas de psytrance e progressive no Campeche."
