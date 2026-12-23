@@ -1,6 +1,8 @@
 public/
 resources/
 .hugo_build.lock
+node_modules/
+.cloudflare/
 
 # Local and planning files: kept out of the public repository (owner decision pending)
 .claude/

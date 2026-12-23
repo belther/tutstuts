@@ -1425,28 +1425,6 @@
   status: confirmado
   notas: "Ingressos via Ingresse."
 
-- id: p12-meet-day-sebastien-leger-2027-01-23
-  nome: "Meet Day: Sébastien Léger"
-  data: "2027-01-23"
-  inicio: "12:00"
-  local: "P12"
-  bairro: "Jurerê Internacional"
-  cidade: "Florianópolis"
-  endereco: "Servidão José Cardoso de Oliveira, s/n"
-  estilos:
-    - "house"
-    - "progressive"
-    - "melodic"
-  lineup:
-    - "Sébastien Léger"
-    - "Juan Hansen"
-    - "Temple Gate"
-  fontes:
-    - "https://www.ingresse.com/meet-day-sebastien-leger-p12-jurere/"
-  ingressos: "https://www.ingresse.com/meet-day-sebastien-leger-p12-jurere/"
-  verificado_em: "2026-12-22"
-  status: confirmado
-
 - id: terraza-carnaval-ben-sterling-2027-02-06
   nome: "Carnaval Terraza: Ben Sterling, Andhim e Eli Iwasa"
   data: "2027-02-06"
