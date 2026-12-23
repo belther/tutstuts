@@ -7,7 +7,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
 
 [params]
-  descricao = "Agenda de música eletrônica em Florianópolis e região: festas, clubes e festivais dos próximos 14 dias."
+  descricao = "Agenda de música eletrônica em Florianópolis, Balneário Camboriú e SC: festas, clubes e festivais confirmados, horários, line-up, estilos e links oficiais."
   # Dias mostrados na lista, contando hoje.
   janelaDias = 14
   # true: o site mostra só a página "em breve" (antes do lançamento).

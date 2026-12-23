@@ -3,8 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }} · Agenda eletrônica{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.descricao }}{{ end }}">
+  {{- $titulo := printf "%s · %s" .Title site.Title -}}
+  {{- if .IsHome -}}
+    {{- $titulo = printf "%s · Agenda de Música Eletrônica em Florianópolis, BC e SC" site.Title -}}
+  {{- end -}}
+  {{- $desc := site.Params.descricao -}}
+  {{- with .Description -}}
+    {{- $desc = . -}}
+  {{- else -}}
+    {{- with .Params.evento -}}
+      {{- $cid := .cidade | default "Florianópolis" -}}
+      {{- $desc = printf "%s em %s às %s no %s (%s, SC). Line-up, horários, estilos e ingressos oficiais no Tuts Tuts." .nome (time.Format "02/01/2006" (time.AsTime .data)) .inicio .local $cid -}}
+    {{- end -}}
+  {{- end -}}
+  <title>{{ $titulo }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:title" content="{{ $titulo }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ $titulo }}">
+  <meta name="twitter:description" content="{{ $desc }}">
   <meta name="color-scheme" content="dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +35,7 @@
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- block "head_extra" . }}{{ end }}
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>

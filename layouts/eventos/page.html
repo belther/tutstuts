@@ -1,3 +1,41 @@
+{{ define "head_extra" }}
+{{- $e := .Params.evento -}}
+{{- $cid := $e.cidade | default "Florianópolis" -}}
+{{- $statusSchema := "https://schema.org/EventScheduled" -}}
+{{- if eq $e.status "cancelado" -}}
+  {{- $statusSchema = "https://schema.org/EventCancelled" -}}
+{{- else if eq $e.status "adiado" -}}
+  {{- $statusSchema = "https://schema.org/EventPostponed" -}}
+{{- end -}}
+{{- $addr := dict "@type" "PostalAddress" "addressLocality" $cid "addressRegion" "SC" "addressCountry" "BR" -}}
+{{- with $e.endereco }}{{ $addr = merge $addr (dict "streetAddress" .) }}{{ end -}}
+{{- $loc := dict "@type" "Place" "name" $e.local "address" $addr -}}
+{{- $perfs := slice -}}
+{{- range $e.lineup -}}
+  {{- $l := lower . -}}
+  {{- if and (not (in $l "confirmar")) (not (in $l "ver na fonte")) (not (in $l "residentes")) -}}
+    {{- $perfs = $perfs | append (dict "@type" "MusicGroup" "name" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "MusicEvent"
+  "name" $e.nome
+  "startDate" (printf "%sT%s:00-03:00" $e.data $e.inicio)
+  "eventStatus" $statusSchema
+  "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+  "location" $loc
+  "url" .Permalink
+-}}
+{{- if gt (len $perfs) 0 }}{{ $ld = merge $ld (dict "performer" $perfs) }}{{ end -}}
+{{- with $e.ingressos }}
+  {{- $avail := "https://schema.org/InStock" -}}
+  {{- if eq $e.status "esgotado" }}{{ $avail = "https://schema.org/SoldOut" }}{{ end -}}
+  {{- $ld = merge $ld (dict "offers" (dict "@type" "Offer" "url" . "availability" $avail)) -}}
+{{- end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{ end }}
+
 {{ define "main" }}
 {{- $e := .Params.evento -}}
 {{- $hoje := partial "hoje.html" . -}}
