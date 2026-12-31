@@ -471,8 +471,9 @@
     - "Elekfantz"
   fontes:
     - "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"
+    - "https://www.instagram.com/reel/DhlXYJiB8yP/"
   ingressos: "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"
-  verificado_em: "2026-12-23"
+  verificado_em: "2026-12-31"
   status: confirmado
 
 - id: p12-reveillon-spettacolo-2026-12-31
@@ -516,12 +517,16 @@
     - "Koubik"
     - "Fons3"
     - "Sektorlogic"
+    - "Psylent Ninja"
+    - "Seveen"
+    - "Universe Mode"
     - "Red Pulse"
     - "Dedye"
   fontes:
     - "https://www.instagram.com/p/Dg-6soOSkMN/"
+    - "https://www.instagram.com/reel/Dhdzk0uJ35x/"
   ingressos: "https://outgo.com.br/"
-  verificado_em: "2026-12-15"
+  verificado_em: "2026-12-31"
   status: confirmado
   notas: "20 horas de psytrance."
 
@@ -596,9 +601,10 @@
   fontes:
     - "https://www.instagram.com/p/DhQvdlzoNod/"
     - "https://www.instagram.com/p/Dg-e30nIG68/"
+    - "https://www.instagram.com/p/DhndUpuoH65/"
     - "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
   ingressos: "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109"
-  verificado_em: "2026-12-23"
+  verificado_em: "2026-12-31"
   status: confirmado
   notas: "11 horas de festa, open bar premium e open air."
 
@@ -1054,20 +1060,22 @@
 - id: pista-clube-satoshi-tomiie-2027-01-02
   nome: "Pista Clube: Satoshi Tomiie"
   data: "2027-01-02"
-  inicio: "23:00"
+  inicio: "22:00"
   local: "Pista Clube (Speedway Music Park)"
   cidade: "Balneário Camboriú"
+  endereco: "Rua José Francisco Correia, 900"
   estilos:
     - "house"
     - "deep house"
     - "minimal"
   lineup:
     - "Satoshi Tomiie"
+  preco: "a partir de R$ 65"
   fontes:
-    - "https://www.instagram.com/pista.clube/"
-    - "https://shotgun.live/en/venues/pista-clube"
-  ingressos: "https://shotgun.live/en/venues/pista-clube"
-  verificado_em: "2026-12-17"
+    - "https://www.instagram.com/p/DhiubdGI5uj/"
+    - "https://shotgun.live/en/events/pistaclube-satoshi"
+  ingressos: "https://shotgun.live/en/events/pistaclube-satoshi"
+  verificado_em: "2026-12-31"
   status: confirmado
 
 - id: milk-kolombo-2027-01-04
@@ -1093,20 +1101,22 @@
 - id: pista-clube-bioma-sibil-2027-01-16
   nome: "Pista Clube & BIOMA 5 Anos: Sibil"
   data: "2027-01-16"
-  inicio: "23:00"
+  inicio: "22:00"
   local: "Pista Clube (Speedway Music Park)"
   cidade: "Balneário Camboriú"
+  endereco: "Rua José Francisco Correia, 900"
   estilos:
     - "minimal"
     - "house"
     - "techno"
   lineup:
     - "Sibil"
+  preco: "a partir de R$ 45"
   fontes:
     - "https://www.instagram.com/p/DhA4BXZo8xr/"
-    - "https://shotgun.live/events/pistaclube-sibil"
-  ingressos: "https://shotgun.live/events/pistaclube-sibil"
-  verificado_em: "2026-12-17"
+    - "https://shotgun.live/en/events/pistaclube-sibil"
+  ingressos: "https://shotgun.live/en/events/pistaclube-sibil"
+  verificado_em: "2026-12-31"
   status: confirmado
   notas: "Celebração de 5 anos da label BIOMA no Pista Clube."
 
@@ -1473,9 +1483,11 @@
     - "Öwnboss"
   fontes:
     - "https://www.instagram.com/reel/DhQ-CGmhGd7/"
-  verificado_em: "2026-12-22"
+    - "https://www.ingresse.com/non-stop-ownboss-milk-jurere-07-02-2027/"
+  ingressos: "https://www.ingresse.com/non-stop-ownboss-milk-jurere-07-02-2027/"
+  verificado_em: "2026-12-31"
   status: confirmado
-  notas: "Ingressos via Ingresse."
+  notas: "Edição Non Stop de Carnaval na Milk."
 
 - id: ejoy-pre-reveillon-2026-12-26
   nome: "Pré-Réveillon EJOY 2027"
@@ -1745,9 +1757,10 @@
   fontes:
     - "https://www.instagram.com/reel/DhRQg1uIA_z/"
     - "https://www.instagram.com/p/Dg8a9NDm3jl/"
+    - "https://www.instagram.com/reel/DhnZEapoBFd/"
     - "https://islapraiabrava.com.br/"
   ingressos: "https://islapraiabrava.com.br/"
-  verificado_em: "2026-12-23"
+  verificado_em: "2026-12-31"
   status: confirmado
   notas: "Open bar premium com café da manhã ao amanhecer na Praia Brava."
 
@@ -1774,3 +1787,296 @@
   verificado_em: "2026-12-23"
   status: confirmado
   notas: "16 horas de psytrance e progressive no Campeche."
+
+- id: terraza-after-reveillon-2027-01-01
+  nome: "Terraza After Oficial do Réveillon (Sunrise 2027)"
+  data: "2027-01-01"
+  inicio: "04:00"
+  local: "Terraza Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "house"
+    - "tech house"
+    - "progressive"
+  lineup:
+    - "Fabrício Peçanha"
+    - "Alaikke"
+    - "Cris Hoefling"
+    - "Ricardo Lin"
+  fontes:
+    - "https://www.instagram.com/p/DhlkwnCE9dt/"
+    - "https://www.blueticket.com.br/terraza"
+  ingressos: "https://www.blueticket.com.br/terraza"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "After oficial do Réveillon a partir das 04:00 da madrugada de 1º de janeiro."
+
+- id: budah-tech-organic-pieces-2027-01-03
+  nome: "Budah Tech na Praia: Organic Pieces"
+  data: "2027-01-03"
+  inicio: "13:00"
+  fim: "23:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "house"
+    - "tech house"
+    - "minimal"
+  lineup:
+    - "Clasmatic"
+    - "Marian"
+    - "Abbud"
+  fontes:
+    - "https://www.pensanoevento.com.br/eventos/115273/organic-pieces-clasmatic-marian-abbud"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115273/organic-pieces-clasmatic-marian-abbud"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "Edição diurna na areia da Praia Mole."
+
+- id: pista-clube-marcio-s-2027-01-09
+  nome: "Pista Clube: Marcio S."
+  data: "2027-01-09"
+  inicio: "22:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  endereco: "Rua José Francisco Correia, 900"
+  estilos:
+    - "house"
+    - "techno"
+  lineup:
+    - "Marcio S."
+    - "DJ Dan"
+    - "Edu M"
+    - "TiTi"
+  preco: "a partir de R$ 45"
+  fontes:
+    - "https://www.instagram.com/p/Dhdf9lcpdKN/"
+    - "https://shotgun.live/en/events/pistaclube-marcios"
+  ingressos: "https://shotgun.live/en/events/pistaclube-marcios"
+  verificado_em: "2026-12-31"
+  status: confirmado
+
+- id: budah-tech-victor-lou-2027-01-10
+  nome: "Budah Tech na Praia: Victor Lou"
+  data: "2027-01-10"
+  inicio: "13:00"
+  fim: "23:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "tech house"
+    - "house"
+  lineup:
+    - "Victor Lou"
+    - "Laura Solar"
+    - "Lomike"
+    - "Mirandxx"
+    - "Volpe"
+  fontes:
+    - "https://www.instagram.com/p/DhgipHGCbJb/"
+    - "https://www.pensanoevento.com.br/eventos/115274/budah-tech-na-praia-victor-lou"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115274/budah-tech-na-praia-victor-lou"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "Fase 02 da Agenda Summer na Praia Mole."
+
+- id: budah-tech-chinonegro-2027-01-17
+  nome: "Budah Tech na Praia: Chinonegro"
+  data: "2027-01-17"
+  inicio: "13:00"
+  fim: "23:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "tech house"
+    - "minimal"
+  lineup:
+    - "Chinonegro"
+    - "Trallez"
+    - "Greg Santos"
+    - "Anna Voig"
+    - "Costta"
+  fontes:
+    - "https://www.instagram.com/p/Dhixjo3mbur/"
+    - "https://www.pensanoevento.com.br/eventos/115275/budah-tech-na-praia-chinonegro"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115275/budah-tech-na-praia-chinonegro"
+  verificado_em: "2026-12-31"
+  status: confirmado
+
+- id: terraza-sasha-2027-01-22
+  nome: "Terraza Music Park: Sasha"
+  data: "2027-01-22"
+  inicio: "23:00"
+  local: "Terraza Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "progressive"
+    - "melodic"
+    - "house"
+  lineup:
+    - "Sasha"
+  fontes:
+    - "https://www.blueticket.com.br/evento/42274/terraza-music-park-sasha"
+  ingressos: "https://www.blueticket.com.br/evento/42274/terraza-music-park-sasha"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "18+."
+
+- id: pista-clube-chris-gorrie-2027-01-23
+  nome: "Pista Clube: Chris Gorrie"
+  data: "2027-01-23"
+  inicio: "22:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  endereco: "Rua José Francisco Correia, 900"
+  estilos:
+    - "minimal"
+    - "house"
+  lineup:
+    - "Chris Gorrie"
+  preco: "a partir de R$ 45"
+  fontes:
+    - "https://shotgun.live/en/events/pistaclube-chris"
+  ingressos: "https://shotgun.live/en/events/pistaclube-chris"
+  verificado_em: "2026-12-31"
+  status: confirmado
+
+- id: budah-tech-sun-times-2027-01-24
+  nome: "Budah Tech & Sun Times: Fatsync e Hot Bullet"
+  data: "2027-01-24"
+  inicio: "13:00"
+  fim: "23:00"
+  local: "Clássico da Mole"
+  bairro: "Praia Mole"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Manoel de Menezes, 1264"
+  estilos:
+    - "tech house"
+    - "house"
+  lineup:
+    - "Fatsync"
+    - "Hot Bullet"
+    - "Espindola"
+    - "Haai"
+    - "Junkees"
+    - "Maibee"
+  fontes:
+    - "https://www.instagram.com/p/Dhk4dX-HksB/"
+    - "https://www.pensanoevento.com.br/eventos/115276/sun-times-fatsync"
+  ingressos: "https://www.pensanoevento.com.br/eventos/115276/sun-times-fatsync"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "Encerramento da Fase 02 da Agenda Summer na Praia Mole."
+
+- id: pista-clube-radiola-2027-01-29
+  nome: "Pista Clube & Radiola"
+  data: "2027-01-29"
+  inicio: "22:00"
+  local: "Pista Clube (Speedway Music Park)"
+  cidade: "Balneário Camboriú"
+  endereco: "Rua José Francisco Correia, 900"
+  estilos:
+    - "house"
+    - "minimal"
+  lineup:
+    - "A confirmar na fonte"
+  preco: "a partir de R$ 45"
+  fontes:
+    - "https://shotgun.live/en/events/pistaclube-radiola"
+  ingressos: "https://shotgun.live/en/events/pistaclube-radiola"
+  verificado_em: "2026-12-31"
+  status: confirmado
+
+- id: surreal-carnaval-2027-02-07
+  nome: "Surreal Park Carnaval"
+  data: "2027-02-07"
+  inicio: "21:00"
+  local: "Surreal Park"
+  bairro: "Distrito Rio do Meio"
+  cidade: "Camboriú"
+  endereco: "Av. João da Costa, 3051"
+  estilos:
+    - "house"
+    - "melodic"
+    - "techno"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://www.ingresse.com/07-fev-surreal-park-carnaval/"
+  ingressos: "https://www.ingresse.com/07-fev-surreal-park-carnaval/"
+  verificado_em: "2026-12-31"
+  status: esgotado
+  notas: "18+. Vendas oficiais esgotadas na Ingresse."
+
+- id: milk-ariel-b-2027-02-08
+  nome: "Non Stop: Ariel B"
+  data: "2027-02-08"
+  inicio: "23:00"
+  local: "Milk Club"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Servidão José Cardoso de Oliveira, 1"
+  estilos:
+    - "house"
+    - "tech house"
+  lineup:
+    - "Ariel B"
+  fontes:
+    - "https://www.ingresse.com/non-stop-ariel-b-milk-jurere-08-02-2027/"
+  ingressos: "https://www.ingresse.com/non-stop-ariel-b-milk-jurere-08-02-2027/"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "18+. Edição Non Stop de Carnaval na Milk."
+
+- id: terraza-pocket-94a-eximir-2027-03-06
+  nome: "Terraza Pocket: 94A & Eximir"
+  data: "2027-03-06"
+  inicio: "23:00"
+  local: "Terraza Music Park"
+  bairro: "Jurerê Internacional"
+  cidade: "Florianópolis"
+  endereco: "Rodovia Jornalista Maurício Sirotsky Sobrinho, 1050"
+  estilos:
+    - "tech house"
+    - "minimal"
+  lineup:
+    - "Abbud"
+    - "Lomike"
+    - "Trallez"
+  fontes:
+    - "https://www.blueticket.com.br/evento/42190/terraza-pocket-94a-eximir-abbud-lomike-trallez"
+  ingressos: "https://www.blueticket.com.br/evento/42190/terraza-pocket-94a-eximir-abbud-lomike-trallez"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "18+."
+
+- id: surreal-house-mag-festival-2027-09-18
+  nome: "House Mag Festival 2027"
+  data: "2027-09-18"
+  inicio: "17:00"
+  local: "Surreal Park"
+  bairro: "Distrito Rio do Meio"
+  cidade: "Camboriú"
+  endereco: "Av. João da Costa, 3051"
+  estilos:
+    - "house"
+    - "tech house"
+    - "melodic"
+  lineup:
+    - "A confirmar na fonte"
+  fontes:
+    - "https://www.blueticket.com.br/evento/41873"
+  ingressos: "https://www.blueticket.com.br/evento/41873"
+  verificado_em: "2026-12-31"
+  status: confirmado
+  notas: "18+."
