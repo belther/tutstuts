@@ -119,8 +119,15 @@
 
 <script>
 (function () {
-  var hoje = "{{ $hoje }}";
-  var fim14 = "{{ $fim14 }}";
+  var janelaDias = {{ site.Params.janelaDias }};
+  function dataBRT(offsetDias) {
+    var agora = new Date();
+    var brt = new Date(agora.getTime() - 3 * 3600 * 1000 + (offsetDias || 0) * 86400 * 1000);
+    return brt.toISOString().slice(0, 10);
+  }
+  var hoje = dataBRT(0);
+  var amanha = dataBRT(1);
+  var fim14 = dataBRT(janelaDias - 1);
   var estado = { dataInicio: hoje, dataFim: fim14, cidade: "todas", estilo: "todos", busca: "" };
   var itens = Array.prototype.slice.call(document.querySelectorAll('.evento'));
   var dias = Array.prototype.slice.call(document.querySelectorAll('.dia'));
@@ -132,6 +139,30 @@
   var inputFim = document.getElementById('data-fim');
   var btnTodos = document.getElementById('btn-periodo-todos');
   var regiaoPill = document.getElementById('regiao-pill');
+
+  if (inputInicio) inputInicio.value = hoje;
+  if (inputFim) inputFim.value = fim14;
+
+  // Atualiza os selos "Hoje" e "Amanhã" com base no dia atual em Brasília (UTC-3)
+  dias.forEach(function (sec) {
+    var d = sec.getAttribute('data-dia');
+    var h2 = sec.querySelector('h2');
+    if (!h2) return;
+    var oldRel = h2.querySelector('.rel');
+    if (oldRel) {
+      if (oldRel.nextSibling && oldRel.nextSibling.nodeType === 3) {
+        oldRel.nextSibling.textContent = oldRel.nextSibling.textContent.replace(/^\s+/, '');
+      }
+      oldRel.remove();
+    }
+    if (d === hoje || d === amanha) {
+      var span = document.createElement('span');
+      span.className = 'rel';
+      span.textContent = d === hoje ? 'Hoje' : 'Amanhã';
+      h2.insertBefore(document.createTextNode(' '), h2.firstChild);
+      h2.insertBefore(span, h2.firstChild);
+    }
+  });
 
   function normalizar(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -151,8 +182,8 @@
 
   function atualizarBotaoTodos() {
     if (!btnTodos) return;
-    var mostrandoTudo = !estado.dataInicio && !estado.dataFim;
-    btnTodos.textContent = mostrandoTudo ? '{{ site.Params.janelaDias }} dias' : 'Tudo';
+    var mostrandoTudo = !estado.dataFim && (!estado.dataInicio || estado.dataInicio === hoje);
+    btnTodos.textContent = mostrandoTudo ? (janelaDias + ' dias') : 'Tudo';
     btnTodos.setAttribute('aria-pressed', mostrandoTudo ? 'true' : 'false');
   }
 
@@ -183,10 +214,10 @@
     if (vazio) vazio.hidden = visiveis > 0;
     if (resumo) {
       var palavra = visiveis === 1 ? 'evento' : 'eventos';
-      var rotuloPeriodo = (!estado.dataInicio && !estado.dataFim)
+      var rotuloPeriodo = (!estado.dataFim && (!estado.dataInicio || estado.dataInicio === hoje))
         ? 'em todo o calendário'
         : (estado.dataInicio === hoje && estado.dataFim === fim14)
-          ? 'nos próximos {{ site.Params.janelaDias }} dias'
+          ? 'nos próximos ' + janelaDias + ' dias'
           : (estado.dataInicio && estado.dataFim)
             ? 'entre ' + formatarDataBR(estado.dataInicio) + ' e ' + formatarDataBR(estado.dataFim)
             : estado.dataInicio
@@ -221,11 +252,12 @@
   }
   if (btnTodos) {
     btnTodos.addEventListener('click', function () {
-      if (!estado.dataInicio && !estado.dataFim) {
+      var mostrandoTudo = !estado.dataFim && (!estado.dataInicio || estado.dataInicio === hoje);
+      if (mostrandoTudo) {
         estado.dataInicio = hoje;
         estado.dataFim = fim14;
       } else {
-        estado.dataInicio = '';
+        estado.dataInicio = hoje;
         estado.dataFim = '';
       }
       if (inputInicio) inputInicio.value = estado.dataInicio;

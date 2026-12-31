@@ -34,7 +34,7 @@
 
 {{- range $d := $datas | uniq | sort }}
 {{- $t := time.AsTime $d }}
-<section class="dia" aria-labelledby="dia-{{ $d }}">
+<section class="dia" aria-labelledby="dia-{{ $d }}" data-dia="{{ $d }}">
   <h2 id="dia-{{ $d }}">{{ time.Format "Monday, 2 de January de 2006" $t }}</h2>
   <ul class="eventos">
     {{- range sort (where $eventos "Params.evento.data" $d) "Params.evento.inicio" }}
@@ -58,6 +58,8 @@
 {{- if $estilosUnicos }}
 <script>
 (function () {
+  var agora = new Date();
+  var hoje = new Date(agora.getTime() - 3 * 3600 * 1000).toISOString().slice(0, 10);
   var botoes = document.querySelectorAll('.filtro');
   var itens = document.querySelectorAll('.evento');
   var dias = document.querySelectorAll('.dia');
@@ -69,14 +71,18 @@
     botoes.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-estilo') === estilo ? 'true' : 'false');
     });
-    itens.forEach(function (li) {
-      var tags = (li.getAttribute('data-estilos') || '').split('|');
-      var ok = estilo === 'todos' || tags.indexOf(estilo) !== -1;
-      li.hidden = !ok;
-      if (ok) visiveis++;
-    });
     dias.forEach(function (sec) {
-      sec.hidden = !sec.querySelector('.evento:not([hidden])');
+      var dia = sec.getAttribute('data-dia') || '';
+      var passado = dia && dia < hoje;
+      var secItens = sec.querySelectorAll('.evento');
+      var visDia = 0;
+      secItens.forEach(function (li) {
+        var tags = (li.getAttribute('data-estilos') || '').split('|');
+        var ok = !passado && (estilo === 'todos' || tags.indexOf(estilo) !== -1);
+        li.hidden = !ok;
+        if (ok) { visiveis++; visDia++; }
+      });
+      sec.hidden = visDia === 0;
     });
     if (resumo) {
       var palavra = visiveis === 1 ? 'evento' : 'eventos';
@@ -90,6 +96,8 @@
       aplicar(b.getAttribute('data-estilo'));
     });
   });
+
+  aplicar('todos');
 })();
 </script>
 {{- end }}
