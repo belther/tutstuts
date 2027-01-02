@@ -641,12 +641,18 @@
     - "techno"
   lineup:
     - "ARTBAT"
+    - "Adam Sellouk"
+    - "Departamento"
+    - "Plastik Funk"
+    - "Röket"
   fontes:
     - "https://greenvalleybr.com/"
     - "https://www.guicheweb.com.br/artbat-no-greenvalley_54959"
+    - "https://www.instagram.com/reel/DhsU7BKRwuo/"
   ingressos: "https://www.guicheweb.com.br/artbat-no-greenvalley_54959"
-  verificado_em: "2026-12-15"
+  verificado_em: "2027-01-02"
   status: confirmado
+  notas: "Timetable: 22:00 Röket, 00:00 Plastik Funk, 01:30 Adam Sellouk, 03:00 ARTBAT, 04:30 Departamento, 06:00 Adam Sellouk b2b Departamento."
 
 - id: p12-illusionize-2027-01-04
   nome: "GoodTimes by Illusionize"
@@ -703,10 +709,13 @@
   lineup:
     - "Indira Paganotto"
     - "Massano"
+    - "HNGT"
+    - "Kaf3r"
   fontes:
     - "https://www.instagram.com/p/Dg-83kcFhv3/"
+    - "https://www.instagram.com/p/Dhs1hufJQ5x/"
     - "https://www.surreal.art.br/"
-  verificado_em: "2026-12-15"
+  verificado_em: "2027-01-02"
   status: confirmado
   notas: "18+. Palco Ritual (psytechno e melodic techno)."
 
@@ -1070,12 +1079,16 @@
     - "minimal"
   lineup:
     - "Satoshi Tomiie"
+    - "Ale Reis"
+    - "Aninha"
+    - "Borbi"
   preco: "a partir de R$ 65"
   fontes:
     - "https://www.instagram.com/p/DhiubdGI5uj/"
+    - "https://www.instagram.com/p/DhsmLEOF8bd/"
     - "https://shotgun.live/en/events/pistaclube-satoshi"
   ingressos: "https://shotgun.live/en/events/pistaclube-satoshi"
-  verificado_em: "2026-12-31"
+  verificado_em: "2027-01-02"
   status: confirmado
 
 - id: milk-kolombo-2027-01-04
